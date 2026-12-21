@@ -186,7 +186,7 @@ export default function Navbar() {
         <article className="flex-shrink-0 flex items-center justify-start">
           <ScrollLink to="hero" smooth={true} duration={600} className="items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity inline-flex group" tabIndex={0} aria-label="Navigate to Home">
             <div className="relative h-12 w-auto aspect-square rounded-lg overflow-hidden shadow-[0_0_7px_rgb(255,255,255,0.3)] group-hover:border-gray-200/60 transition-all duration-300">
-              <Image src={'/images/me.webp'} alt={`${personal.firstName} - Portfolio logo`} fill sizes="(max-width: 768px) 50vw, (max-width: 1200px) 100vw, 100vw" className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" />
+              <Image src={'/images/selfiezoom.webp'} alt={`${personal.firstName} - Portfolio logo`} fill sizes="(max-width: 768px) 50vw, (max-width: 1200px) 100vw, 100vw" className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" />
             </div>
             <span className="text-md uppercase md:text-xl font-bold bg-gradient-to-r from-white via-blue-100 to-cyan-100 bg-clip-text text-transparent">
               {personal.firstName}<br />{personal.lastName}

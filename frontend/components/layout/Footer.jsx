@@ -69,7 +69,7 @@ export default function Footer() {
             {/* Brand Section */}
             <div className="flex items-center gap-4">
               <div className="relative w-12 h-12 shrink-0 rounded-md overflow-hidden border-[1px] border-white/40 shadow-lg shadow-emerald-900/30">
-                <Image width={128} height={128} src='/images/me.webp' alt={`${personal.firstName} ${personal.lastName}`} className="w-full h-full object-cover group-hover:scale-110 transition-all duration-200" />
+                <Image width={128} height={128} src='/images/selfiezoom.webp' alt={`${personal.firstName} ${personal.lastName}`} className="w-full h-full object-cover group-hover:scale-110 transition-all duration-200" />
               </div>
               <h2 className="text-2xl sm:text-3xl uppercase font-bold text-white">
                 {personal.firstName} {personal.lastName}
