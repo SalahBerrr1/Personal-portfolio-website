@@ -10,6 +10,7 @@ import { NavbarSkeleton } from "../skeletons/Skeleton";
 
 const NAV_ITEMS = [
   { id: "hero", label: "About" },
+  { id: "media", label: "Media" },
   { id: "experience", label: "Experiences" },
   { id: "project", label: "Projects" },
   { id: "ready", label: "Contact" },

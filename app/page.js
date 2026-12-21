@@ -3,8 +3,10 @@ import MediumPriorityFallback from "@/frontend/components/fallbacks/MediumPriori
 import About from "@/frontend/components/sections/AboutSection";
 import Experience from "@/frontend/components/sections/ExperienceSection";
 import Hello from "@/frontend/components/sections/HelloSection";
+import Media from "@/frontend/components/sections/MediaSection";
 import Project from "@/frontend/components/sections/ProjectsSection";
 import ReadyToStart from "@/frontend/components/sections/ReadyToStart";
+import { MediaSkeleton } from "@/frontend/components/skeletons/Skeleton";
 import { Separator, ThreeDotsLoading } from "@/frontend/components/ui/UsedUis";
 import { Suspense } from "react";
 export default function HomeContent() {
@@ -15,6 +17,15 @@ export default function HomeContent() {
           <Hello />
         </ErrorBoundary>
       </div>
+
+      <div id="media" className="w-full grid content-center justify-items-center max-w-6xl">
+        <ErrorBoundary componentName="Media" fallback={<MediumPriorityFallback componentName="Media Section" />}>
+          <Suspense fallback={<MediaSkeleton />}>
+            <Media />
+          </Suspense>
+        </ErrorBoundary>
+      </div>
+      <Separator />
 
       <div id="about" className="w-full grid content-center justify-items-center max-w-6xl" >
         <ErrorBoundary componentName="About" fallback={<MediumPriorityFallback componentName="About Section" />}>

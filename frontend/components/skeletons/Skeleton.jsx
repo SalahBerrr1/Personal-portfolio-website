@@ -283,4 +283,45 @@ const ProjectSkeleton = memo(function ProjectSkeleton() {
 })
 ProjectSkeleton.displayName = "ProjectSkeleton";
 
-export { NavbarSkeleton, FooterSkeleton, HelloSkeleton, AboutSkeleton, ExperienceSkeleton, ProjectSkeleton };
+const MEDIA_SKELETON_SPANS = [
+    "col-span-2 row-span-2",
+    "col-span-1 row-span-1",
+    "col-span-1 row-span-2",
+    "col-span-1 row-span-1",
+    "col-span-2 row-span-1",
+    "col-span-1 row-span-1",
+];
+
+const MediaSkeleton = memo(function MediaSkeleton() {
+    return (
+        <section id="media-gallery" className="relative w-full px-6 py-10 grid content-center gap-7" aria-label="Loading Media Gallery">
+            <header className="w-full flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div className="space-y-3 text-start">
+                    <div className="h-6 w-48 rounded-md skeleton-shimmer" />
+                    <div className="h-12 w-40 rounded-md skeleton-shimmer" />
+                </div>
+                <div className="h-10 w-28 rounded-xl skeleton-shimmer" />
+            </header>
+
+            <div className="flex flex-wrap items-center justify-start md:justify-center gap-2 sm:gap-3 w-full">
+                {[1, 2, 3, 4, 5, 6].map((i) => (
+                    <div key={i} className="h-10 w-24 rounded-xl skeleton-shimmer border border-white/10" />
+                ))}
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 auto-rows-[150px] sm:auto-rows-[190px] lg:auto-rows-[210px] gap-3 sm:gap-4 grid-flow-dense w-full">
+                {MEDIA_SKELETON_SPANS.map((span, idx) => (
+                    <div
+                        key={idx}
+                        className={`relative overflow-hidden rounded-xl border border-white/15 skeleton-shimmer grid content-center justify-items-center ${span}`}
+                    >
+                        <ThreeDotsLoading />
+                    </div>
+                ))}
+            </div>
+        </section>
+    );
+});
+MediaSkeleton.displayName = "MediaSkeleton";
+
+export { NavbarSkeleton, FooterSkeleton, HelloSkeleton, AboutSkeleton, ExperienceSkeleton, ProjectSkeleton, MediaSkeleton };
