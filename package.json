@@ -1,0 +1,37 @@
+{
+  "name": "test-dev-salah",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portfolio website for the developement team- Creative modern Developers & Ai engineers",
+  "author": "Salah Berredjem",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/salahBerr1/nextjs-portfolio-template.git"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@emailjs/browser": "^4.4.1",
+    "@supabase/supabase-js": "^2.89.0",
+    "framer-motion": "^12.38.0",
+    "lucide-react": "^0.562.0",
+    "next": "16.1.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-scroll": "^1.9.3",
+    "react-tsparticles": "^2.12.2",
+    "tsparticles-slim": "^2.12.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.23",
+    "babel-plugin-react-compiler": "1.0.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.1.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.19"
+  }
+}

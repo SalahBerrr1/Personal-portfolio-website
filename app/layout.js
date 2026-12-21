@@ -1,0 +1,82 @@
+//frontend/app/layout.js
+import Footer from "@/frontend/components/layout/Footer";
+import "./globals.css";
+import Navbar from "@/frontend/components/layout/Navbar";
+import { Outfit } from "next/font/google";
+import ErrorBoundary from "@/frontend/components/fallbacks/ErrorBoundary";
+import HighPriorityFallback from "@/frontend/components/fallbacks/HighPriorityFallback";
+import StarsBackground from "@/frontend/components/backgrounds/StarsBackground";
+import LoadingOverlay from "@/frontend/components/LoadingOverlay";
+import ImagePreloader from "@/frontend/components/providers/ImagePreloader";
+
+const font = Outfit({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
+  display: 'swap',
+  preload: true,
+});
+
+export const metadata = {
+  title: "Salah Eddine Berredjem",
+  description: "Portfolio that showcasing my services and interactive experiences. Specializing in Developement & Machine learning/Deep learning.",
+  keywords: "portfolio, Developement, ai, machine learning, deep learning, web development, frontend developer, ai engineer, ml engineer, dl engineer",
+  authors: [{ name: "Salah Eddine Berredjem " }],
+  openGraph: {
+    title: "Salah Eddine Berredjem - Portfolio",
+    description: "Modern portfolio showcasing my services and interactive experiences.",
+    type: "website",
+    locale: "en_US",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  icons: {
+    icon: '/favicon.ico',
+    apple: '/me.png',
+  },
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en" className="scroll-smooth custom-web-scrollbar">
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              "name": "Salah Eddine Berredjem",
+              "jobTitle": "Web Frontend Developer & AI/ML Engineer",
+              "description": "Portfolio showcasing my services and interactive experiences",
+            })
+          }}
+        />
+        <meta property="og:site_name" content="Salah Eddine Berredjem Portfolio" />
+      </head>
+      <body className={`${font.variable} font-sans antialiased overflow-hidden`} suppressHydrationWarning>
+        {/* Background Video Container */}
+        <div className="fixed inset-0 -z-10 overflow-hidden grid content-center justify-items-center">
+          <img src='images/BWT.png' alt='Salah Eddine Berredjem' className="w-96 h-96 object-cover absolute z-0 top-32 opacity-[0.2]" />
+          <StarsBackground />
+        </div>
+
+        <ImagePreloader />
+
+        <ErrorBoundary componentName="Navigation" fallback={<HighPriorityFallback componentName="Navigation" />}>
+          <Navbar />
+        </ErrorBoundary>
+        <main className="min-h-screen relative z-30" id="main-content">
+          {children}
+          <LoadingOverlay />
+
+        </main>
+        <ErrorBoundary componentName="Footer" fallback={<HighPriorityFallback componentName="Footer" />}>
+          <Footer />
+        </ErrorBoundary>
+      </body>
+    </html>
+  );
+}
