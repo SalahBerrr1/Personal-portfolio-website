@@ -6,13 +6,10 @@ import { getAboutPersonalData } from '../data/personal';
 import { getTools } from '../data/tools';
 import { getProjectsCount } from '../data/projects';
 import { getTestimonialStats } from '../data/testimonials';
-import { getAboutServicesData } from '../data/services';
 
 export default function useAboutData() {
   const [data, setData] = useState({
     personal: null,
-    services: [],
-
     tools: [],
     stats: {
       projectCount: 0,
@@ -31,17 +28,14 @@ export default function useAboutData() {
 
   const loadAboutData = async () => {
     try {
-      const [personalData, services, tools, projectCount, testimonialStats] = await Promise.all([
+      const [personalData, tools, projectCount, testimonialStats] = await Promise.all([
         getAboutPersonalData(),
-        getAboutServicesData(),
         getTools(),
         getProjectsCount(),
         getTestimonialStats()
-
       ]);
       setData({
         personal: personalData,
-        services: services,
         tools,
         stats: {
           projectCount,

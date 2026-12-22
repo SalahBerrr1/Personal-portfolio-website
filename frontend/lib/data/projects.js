@@ -127,7 +127,40 @@ const staticProjects = [
     projSourceCodeLink: 'https://gitlab.com/SalahBerr/emotions_detector',
     order: 5
   },
-
+  {
+    _id: '6',
+    projTitle: 'PUI Pédagogie — AI University Platform (BitHack 2.0)',
+    projTagLine: "AI-Solved Timetables, QR Attendance & Course Resources — Best Pitch (1st / 21 Teams)",
+    projCategory: ['Artificial Intelligence', 'Hackathon'],
+    projTechStack: [1, 5, 6, 2, 28],
+    projPeriod: 'BitHack 2.0 (48h Hackathon)',
+    projDescription: 'A university platform featuring AI-solved automated timetables powered by OR-Tools, QR-code attendance tracking, and centralized course resources. Built in 48 hours with a team of 4 using Next.js, PostgreSQL, FastAPI, and OR-Tools. Judged the best pitch out of 21 competing teams.',
+    projImageUrls: [
+      { priority: 1, url: "/images/bithack/IMG_7894.webp" },
+      { priority: 2, url: "/images/bithack/IMG_0529.webp" },
+      { priority: 3, url: "/images/bithack/IMG_6056.webp" },
+    ],
+    projLinkedInLink: '',
+    projLiveDemoLink: '',
+    projSourceCodeLink: '',
+    order: 6
+  },
+  {
+    _id: '7',
+    projTitle: 'HelFi — Wildfire Emergency-Response Platform',
+    projTagLine: "48h Wildfire Emergency Platform — 4th Place Pan-African Hackathon (5 Countries)",
+    projCategory: ['Artificial Intelligence', 'Hackathon'],
+    projTechStack: [1, 6, 5, 21, 2],
+    projPeriod: 'Pan-African Hackathon (48h)',
+    projDescription: 'A wildfire emergency-response platform built in 48 hours to coordinate rapid detection, reporting, and response workflows. Placed 4th overall at a pan-African hackathon featuring teams from 5 countries.',
+    projImageUrls: [
+      { priority: 1, url: "/images/project.webp" },
+    ],
+    projLinkedInLink: '',
+    projLiveDemoLink: '',
+    projSourceCodeLink: '',
+    order: 7
+  },
 
 ];
 

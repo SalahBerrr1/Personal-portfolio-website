@@ -5,32 +5,24 @@ import ActionButton from "../ui/ActionButton";
 
 const NavbarSkeleton = memo(function NavbarSkeleton({ isScrolled }) {
     return (
-        <nav className={`fixed top-0 left-0 p-4 w-full z-50 transition-all duration-700 opacity-100 grid content-center justify-items-center `}>
-            <div className={`flex items-center justify-between h-20 w-full max-w-6xl px-6 rounded-2xl bg-black/70 backdrop-blur-md shadow-[0_0_5px_rgba(255,255,255,0.3)] border-[1px] border-white/50  transition-all duration-300  ${isScrolled ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-10'}`}>
-                {/* Logo + Name*/}
-                <article className="flex-shrink-0 flex items-center justify-start gap-3">
-                    <div className="relative h-12 w-auto aspect-square rounded-lg skeleton-shimmer grid content-center justify-items-center" >
-                        <ThreeDotsLoading />
+        <nav className="fixed top-0 left-0 w-full z-50 px-4 pt-3 sm:pt-4 flex justify-center">
+            <div className={`flex items-center justify-between h-16 w-full max-w-6xl px-4 sm:px-6 rounded-2xl transition-all duration-300 ${isScrolled ? 'bg-black/75 backdrop-blur-xl border border-white/15' : 'bg-black/25 backdrop-blur-md border border-white/[0.08]'}`}>
+                {/* Logo + Name */}
+                <div className="flex items-center gap-3 shrink-0">
+                    <div className="h-9 w-9 rounded-full skeleton-shimmer" />
+                    <div className="h-4 w-32 rounded-md skeleton-shimmer" />
+                </div>
+                <div className="hidden lg:flex items-center gap-2">
+                    {[1, 2, 3, 4, 5].map((item) => (
+                        <div key={item} className="w-16 h-7 rounded-lg skeleton-shimmer" />
+                    ))}
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                    <div className="hidden sm:block w-24 h-8 rounded-xl skeleton-shimmer" />
+                    <div className="lg:hidden p-2 text-white/60 rounded-xl border border-white/10">
+                        <Menu size={18} />
                     </div>
-                    <div className="grid content-center justify-items-center gap-1">
-                        {[1, 2].map((item) => (
-                            <div key={item} className="h-5 w-20 rounded-md skeleton-shimmer " />
-                        ))}
-                    </div>
-                </article>
-                <section className="flex items-center gap-2 flex-shrink-0">
-                    {[1, 2].map((item) => {
-                        return <div key={item} className="w-6 h-4 rounded-md skeleton-shimmer " />
-                    })}
-
-                    {/* Mobile Menu Button */}
-                    <div className="lg:hidden flex items-center gap-3">
-                        {/* Hamburger Menu */}
-                        <div className={`p-2 active:scale-90 transition-all duration-200 text-white hover:bg-white/10 rounded-lg `} aria-label="Toggle mobile menu" >
-                            {<Menu size={16} strokeWidth={3} />}
-                        </div>
-                    </div>
-                </section>
+                </div>
             </div>
         </nav>
     )
@@ -110,31 +102,32 @@ FooterSkeleton.displayName = "FooterSkeleton";
 
 const HelloSkeleton = memo(function HelloSkeleton({ techStack }) {
     return (
-        <main className="w-full px-5 grid content-center justify-items-center gap-5 pt-10">
-            <p className="text-[30px] ">
-                Hello World !
-            </p>
-            {/* Main greeting */}
-            <section className="w-full grid content-start justify-items-center text-center gap-5 mb-5">
-                <h1 className="text-4xl uppercase lg:text-7xl font-bold bg-gradient-to-r from-emerald-950 via-emerald-400 to-emerald-950 bg-clip-text text-transparent" style={{ textShadow: '0 0 10px rgba(16, 185, 129, 0.5)' }}>
-                    Salah Eddine Berredjem
-                </h1>
-
-                <h4 className="text-2xl sm:text-3xl font-bold">
-                    Software Engineer
-                </h4>
-            </section>
-
-            {/* Tech stack indicators */}
-            <section className="flex flex-wrap w-full items-start justify-center gap-4">
-                {techStack.map((tech, index) => (
-                    <article key={index} className="flex items-center gap-2 px-4 py-2 bg-black rounded-lg border border-white/20">
-                        <tech.icon className="w-4 h-4 text-white-400" />
-                        <span className="text-sm text-white">{tech.name}</span>
-                    </article>
-                ))}
-            </section>
-        </main>
+        <section className="relative w-full min-h-screen px-5 pt-24 pb-12 flex flex-col items-center justify-center text-center">
+            <div className="max-w-4xl w-full flex flex-col items-center gap-6">
+                <div className="h-7 w-60 rounded-full skeleton-shimmer border border-white/10" />
+                <div className="space-y-3 sm:space-y-4">
+                    <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08] text-white">
+                        Salah Eddine Berredjem
+                    </h1>
+                    <h2 className="text-xl sm:text-2xl lg:text-3xl font-medium tracking-tight text-neutral-200">
+                        AI &amp; Data science Engineer
+                    </h2>
+                </div>
+                <div className="h-5 w-full max-w-lg rounded-md skeleton-shimmer" />
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto pt-2">
+                    <div className="h-12 w-full sm:w-44 rounded-xl skeleton-shimmer" />
+                    <div className="h-12 w-full sm:w-40 rounded-xl skeleton-shimmer" />
+                </div>
+                <div className="pt-4 flex flex-wrap items-center justify-center gap-2 max-w-2xl">
+                    {techStack.map((tech, index) => (
+                        <span key={index} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/15 text-xs font-medium text-white/90">
+                            <tech.icon className="w-3.5 h-3.5 text-white/80" />
+                            {tech.name}
+                        </span>
+                    ))}
+                </div>
+            </div>
+        </section>
     )
 })
 HelloSkeleton.displayName = "HelloSkeleton";

@@ -1,11 +1,11 @@
 // frontend/lib/data/services.js
 
-//static services data
+// Static services data
 const staticServices = [
-  { name: "Real-time applications (Supabase WebSockets)" },
-  { name: "Mobile-responsive interfaces (Tailwind CSS)" },
-  { name: "Customer-facing platforms (ordering systems, booking, QR integrations)" },
-  { name: "Full deployment (Vercel, Gitlab CI/CD)" },
+  { name: "Deep Learning & Computer Vision (TensorFlow, CNNs, MediaPipe)" },
+  { name: "LLMs & AI Reporting Systems (Groq, Python, Automated Insights)" },
+  { name: "Data Pipelines & Systems Engineering (FastAPI, PostgreSQL, OR-Tools)" },
+  { name: "End-to-End AI & Real-Time Web Apps (Next.js, Supabase, Tailwind CSS)" },
 ];
 
 export async function getAboutServicesData() {

@@ -1,70 +1,217 @@
 "use client";
-import { Box, Brain, ChartNoAxesGantt, CheckCircle, Code2, Cpu, Database, Download, Github, Palette, Triangle } from "lucide-react";
-import TypingAnimation from "../animations/TypingAnimation";
-import useHelloData from "@/frontend/lib/hooks/useHelloData";
-import LoadingError from "../ui/LoadingError";
-import { HelloSkeleton } from "../skeletons/Skeleton";
-import CTAButton from "../ui/CTAButton";
+
+import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { memo } from "react";
-import ButtonSer from "../ui/ButtonService";
+import { ArrowUpRight, FileText, Github, Gitlab, Linkedin } from "lucide-react";
+import { profile } from "@/data/profile";
 
-const techStack = [
-    { name: "Next JS 14+", icon: Box },
-    { name: "Java Script", icon: Code2 },
-    { name: "Tailwind CSS", icon: ChartNoAxesGantt },
-    { name: "Supabase", icon: Database },
-    { name: "Git", icon: Github },
-    { name: "Vercel", icon: Triangle }
-];
+function ResumePaperFallback() {
+    const { resumePreview } = profile;
+    return (
+        <div className="w-full h-full bg-white text-neutral-900 p-5 sm:p-6 flex flex-col justify-between text-left select-none">
+            {/* Header */}
+            <div className="space-y-1 border-b border-neutral-200 pb-3">
+                <p className="text-[13px] sm:text-[15px] font-bold tracking-tight text-black leading-tight">
+                    {profile.name}
+                </p>
+                <p className="text-[10px] sm:text-[11px] font-semibold text-neutral-600">
+                    {profile.title}
+                </p>
+                <p className="text-[8px] sm:text-[9px] text-neutral-500 truncate">
+                    {resumePreview.email} · {resumePreview.location}
+                </p>
+            </div>
 
+            {/* Summary */}
+            <div className="space-y-1 py-2 border-b border-neutral-200">
+                <p className="text-[8px] font-bold uppercase tracking-widest text-neutral-400">
+                    Profile
+                </p>
+                <p className="text-[8.5px] sm:text-[9.5px] leading-relaxed text-neutral-700">
+                    {resumePreview.summary}
+                </p>
+            </div>
 
+            {/* Selected Work */}
+            <div className="space-y-1.5 py-2 border-b border-neutral-200">
+                <p className="text-[8px] font-bold uppercase tracking-widest text-neutral-400">
+                    Selected Work
+                </p>
+                <ul className="space-y-1.5">
+                    {resumePreview.highlights.map((item) => (
+                        <li key={item.title} className="leading-tight">
+                            <p className="text-[9px] sm:text-[10px] font-semibold text-neutral-900">
+                                {item.title}
+                            </p>
+                            <p className="text-[8px] text-neutral-500">{item.meta}</p>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+
+            {/* Skills & Education */}
+            <div className="space-y-2 pt-2">
+                <div className="flex flex-wrap gap-1">
+                    {resumePreview.skills.map((skill) => (
+                        <span
+                            key={skill}
+                            className="px-1.5 py-0.5 rounded bg-neutral-100 text-[7.5px] sm:text-[8px] font-medium text-neutral-700"
+                        >
+                            {skill}
+                        </span>
+                    ))}
+                </div>
+                <p className="text-[8px] text-neutral-500 leading-snug">
+                    {resumePreview.education}
+                </p>
+            </div>
+        </div>
+    );
+}
 
 export default function Hello() {
-    const { personal, isLoading, error } = useHelloData();
-    if (isLoading) {
-        return <HelloSkeleton techStack={techStack} />;
-    }
+    const [resumeImgError, setResumeImgError] = useState(false);
+    const showResumeImage = Boolean(profile.images.resumePage1) && !resumeImgError;
 
-    if (error) {
-        return <LoadingError error={error} />;
-    }
-
-    if (!personal) {
-        return null;
-    }
     return (
-        <main id="hello" className="w-full min-h-screen px-5 grid content-center  justify-items-center gap-24 pt-20 pb-4">
-            <p className="text-[30px] ">
-                <TypingAnimation text="Hello, World!" speed={80} delayBetween={2000} loop={true} />
-            </p>
-            {/* Main greeting */}
-            <section className="w-full grid content-start justify-items-center text-center gap-5 mb-5">
-                <h1 className="text-4xl uppercase lg:text-7xl font-bold bg-gradient-to-r from-neutral-400 via-white to-neutral-400 bg-clip-text text-transparent" style={{ textShadow: '0 0 13px rgba(255, 255, 255, 0.5)' }}>
-                    {personal.firstName} {personal.lastName}
-                </h1>
+        <section
+            id="hello"
+            className="relative w-full min-h-screen overflow-x-clip px-5 sm:px-6 pt-28 pb-16 flex items-center justify-center"
+            aria-label="Hero Introduction"
+        >
+            <div className="relative z-10 w-full grid grid-cols-1 xl:grid-cols-12 gap-10 lg:gap-12 items-center">
+                {/* LEFT COLUMN */}
+                <div className="lg:col-span-7 flex flex-col gap-6 text-left">
+                    {/* Small tilted profile photo + Very large 2-line title & name */}
+                    <div className="grid justify-items-start lg:flex sm:items-center gap-5 sm:gap-6">
+                        <div className="shrink-0 p-1.5 group rounded-2xl bg-neutral-900/95 border border-white/20 shadow-[0_16px_40px_rgba(0,0,0,0.85)] -rotate-3 hover:rotate-0 transition-transform duration-300 motion-reduce:rotate-0 motion-reduce:transition-none">
+                            <div className="relative h-20 w-20 sm:h-48 sm:w-48 rounded-xl overflow-hidden bg-black">
+                                <Image src={profile.images.photo} alt={profile.name} fill sizes="(max-width: 640px) 80px, 192px" priority className="object-cover group-hover:scale-[1.2] transition-all duration-300" />
+                            </div>
+                        </div>
+                        <div className="min-w-0 w-full sm:w-auto space-y-2.5 sm:space-y-4">
+                            <h1 className="text-[clamp(1.75rem,8vw,2.5rem)] sm:text-[clamp(3rem,5vw,5rem)] lg:text-[clamp(2.4rem,5vw,6rem)] tracking-tight font-bold leading-[0.95] text-white">
+                                <span className="block sm:whitespace-nowrap">{profile.title1}</span>
+                                <span className="block sm:whitespace-nowrap">{profile.title2}</span>
+                            </h1>
+                            {/* Name */}
+                            <p className="text-md sm:text-2xl lg:text-4xl font-bold bg-neutral-600 py-1 px-0 w-max tracking-tight text-white break-words">
+                                {profile.name}
+                            </p>
+                            <div className="flex flex-wrap items-center text-neutral-200 justify-start w-full max-w-2xl">
+                                <p className="text-sm sm:text-xl leading-relaxed">
+                                    Founder of
+                                    <Link href={profile.links.dashLive} target="_blank" rel="noopener noreferrer" className="group inline-flex ml-2 font-bold text-white items-center justify-center underline"
+                                    > DASH_
+                                        <ArrowUpRight size={15} strokeWidth={2.25} className="transition-transform duration-200 -translate-x-0.5 translate-y-0.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" aria-hidden="true" />
+                                    </Link>,
+                                    an AI reporting SaaS analytics Dashboard for marketing agencies. <strong>| </strong>
+                                    Final year as data science engineer at
+                                    <Link href={profile.links.university} target="_blank" rel="noopener noreferrer" className="group inline-flex ml-2 font-bold text-white items-center justify-center underline"
+                                    > UBMA
+                                        <ArrowUpRight size={15} strokeWidth={2.25} className="transition-transform duration-200 -translate-x-0.5 translate-y-0.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" aria-hidden="true" />
+                                    </Link>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
 
-                <h4 className="text-2xl sm:text-3xl font-bold">
-                    <TypingAnimation jobs={personal.jobs} speed={80} delayBetween={1500} loop={true} />
-                </h4>
-                {/* Tech stack indicators */}
-                <div className="grid content-center justify-items-center gap-2 w-full">
-                    <section className="flex flex-wrap w-full items-center justify-center gap-4">
-                        {techStack.map((tech, index) => (
-                            <ButtonSer key={index} name={tech.name} Icon={tech.icon} />
-                        ))}
-                    </section>
-                    <nav className={`grid sm:flex max-w-3xl w-full py-2 gap-4 transition-all duration-1000 opacity-100 translate-y-0`} aria-label="Call to Action">
-                        <CTAButton text="Explore Projects" />
-                        <Link href="/Salah-Berredjem_resume.pdf" download className="flex h-12 w-full sm:w-max shrink-0 px-5 items-center justify-center active:px-8 gap-2 hover:translate-y-1  hover:opacity-[0.6] hover:border-white w-full bg-white/5 backdrop-blur-sm text-white font-semibold rounded-xl border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all bg-black/80 duration-300" aria-label="Download resume PDF" target="_blank" rel="noopener noreferrer">
-                            <span className="whitespace-nowrap text-sm md:tex-md">Download CV</span>
-                            <Download className="w-5 h-5" />
+                    {/* Tagline */}
+                    <p className="text-base text-neutral-400 sm:text-lg leading-relaxed">
+                        {profile.tagline}
+                    </p>
+
+                    {/* Buttons: View CV (white), LinkedIn & GitHub (outlined) */}
+                    <nav className="flex flex-wrap items-center gap-3 pt-2" aria-label="Primary Hero Actions">
+                        <Link href={profile.links.resumePdf} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl bg-white text-black hover:bg-neutral-200 font-semibold text-sm sm:text-base transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0 shadow-[0_0_24px_rgba(255,255,255,0.14)]">
+                            <FileText size={16} strokeWidth={2.25} aria-hidden="true" />
+                            <span>{profile.heroCtas.viewCvLabel}</span>
+                            <ArrowUpRight size={15} strokeWidth={2.25} className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" aria-hidden="true" />
                         </Link>
+
+                        {profile.links.linkedin && (
+                            <Link href={profile.links.linkedin}
+                                target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.1] backdrop-blur-md text-white font-medium text-sm sm:text-base border border-white/25 hover:border-white/55 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                            >
+                                <Linkedin size={16} aria-hidden="true" />
+                            </Link>
+                        )}
+
+                        {profile.links.github && (
+                            <Link
+                                href={profile.links.github}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.1] backdrop-blur-md text-white font-medium text-sm sm:text-base border border-white/25 hover:border-white/55 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                            >
+                                <Github size={16} aria-hidden="true" />
+                            </Link>
+                        )}
+
+                        {profile.links.gitlab && (
+                            <Link
+                                href={profile.links.gitlab}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.1] backdrop-blur-md text-white font-medium text-sm sm:text-base border border-white/25 hover:border-white/55 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                            >
+                                <Gitlab size={16} aria-hidden="true" />
+                            </Link>
+                        )}
                     </nav>
                 </div>
-            </section>
 
+                {/* RIGHT COLUMN: Tilted Resume Paper + Tape + Overlapping OSCAR Phone */}
+                <div className="lg:col-span-5 w-full overflow-visible flex items-center justify-center lg:justify-end">
+                    <div className="relative overflow-visible w-full max-w-[500px] sm:max-w-[600px] pt-5 pb-10 px-4 sm:px-6">
+                        {/* Clickable Resume Paper Stack */}
+                        <Link href={profile.links.resumePdf} target="_blank" rel="noopener noreferrer" aria-label="Open Resume PDF in a new tab" className="group relative block w-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-sm">
+                            {/* Translucent Tape on Top */}
+                            <div aria-hidden="true" className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 w-24 h-7 -rotate-2 bg-white/35 backdrop-blur-sm border-x border-white/30 shadow-sm pointer-events-none transition-transform duration-300 group-hover:rotate-0 group-hover:-translate-y-2 motion-reduce:transition-none motion-reduce:rotate-0 motion-reduce:group-hover:translate-y-0" />
 
-        </main>
+                            {/* Second Sheet Behind */}
+                            <div aria-hidden="true" className="absolute inset-0 rounded-[4px] bg-neutral-200/85 border border-black/10 shadow-xl -rotate-[3.5deg] translate-x-2 translate-y-2 transition-transform duration-300 ease-out group-hover:-rotate-[2deg] group-hover:translate-x-2.5 group-hover:translate-y-1 motion-reduce:transition-none motion-reduce:rotate-0 motion-reduce:translate-x-1.5 motion-reduce:translate-y-1.5" />
+
+                            {/* Main White Resume Paper */}
+                            <div className="relative w-full aspect-[1/1.414] rounded-[4px] bg-white border border-black/10 shadow-[0_24px_60px_rgba(0,0,0,0.85)] overflow-hidden rotate-[2.5deg] transition-all duration-300 ease-out group-hover:rotate-0 group-hover:-translate-y-2.5 motion-reduce:transition-none motion-reduce:rotate-0 motion-reduce:group-hover:translate-y-0">
+                                {showResumeImage ? (
+                                    <Image src={profile.images.resumePage1} alt={`${profile.name} resume page 1`} fill sizes="(max-width: 640px) 280px, 340px" priority onError={() => setResumeImgError(true)} className="object-cover object-top" />
+                                ) : (
+                                    <ResumePaperFallback />
+                                )}
+
+                                {/* Subtle hover cue */}
+                                <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-black/80 text-white text-[11px] font-medium inline-flex items-center gap-1 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 motion-reduce:transition-none">
+                                    <span>Open PDF</span>
+                                    <ArrowUpRight size={12} aria-hidden="true" />
+                                </div>
+                            </div>
+                        </Link>
+
+                        {/* Overlapping Tilted Phone (Bottom-Left) with OSCAR App Screenshot */}
+                        {profile.images.appScreenshot && (
+                            <Link href={profile.links.oscarLive || profile.links.resumePdf} target="_blank" rel="noopener noreferrer" aria-label="Preview app live app" className="group/phone absolute bottom-0 left-0 z-30 block w-[150px] sm:w-[200px] aspect-[9/19] -rotate-[7deg] hover:-rotate-[3deg] hover:-translate-y-1.5 transition-all duration-300 ease-out motion-reduce:transition-none motion-reduce:rotate-0 motion-reduce:hover:translate-y-0 focus:outline-none focus-visible:ring-2 overflow-visible focus-visible:ring-white rounded-[26px]">
+                                <div className="relative w-full h-full rounded-[26px] p-[6px] bg-neutral-950 border-2 border-neutral-700/90 shadow-[0_24px_50px_rgba(0,0,0,0.92)]">
+                                    {/* Dynamic Island / Top Notch */}
+                                    <div aria-hidden="true" className="absolute top-2.5 left-1/2 -translate-x-1/2 z-20 w-10 h-2.5 rounded-full bg-black border border-white/10" />
+
+                                    {/* Phone Screen */}
+                                    <div className="relative w-full h-full rounded-[20px] overflow-hidden bg-black">
+                                        <Image src={profile.images.appScreenshot} alt="app screenshot" fill sizes="160px" className="object-cover object-top transition-transform duration-500 group-hover/phone:scale-105 motion-reduce:transition-none motion-reduce:group-hover/phone:scale-100" />
+                                        <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-end justify-between px-2.5 pb-2">
+                                            <span className="text-[10px] font-semibold tracking-wide text-white">
+                                                Salah B.
+                                            </span>
+                                            <ArrowUpRight size={11} className="text-white/80" aria-hidden="true" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </Link>
+                        )}
+                    </div>
+                </div>
+            </div>
+        </section>
     );
 }

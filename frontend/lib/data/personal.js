@@ -3,8 +3,9 @@
 // Static personal data
 const personalData = {
   firstName: "Salah Eddine",
-  lastName: "Berredjem",
-  jobs: ["Next.js Developer", "Real-Time Web Applications Specialist"],
+  lastName: "BERREDJEM",
+  job: "AI & Data science Engineer",
+  tagline: "I build AI products end to end, from the model to a deployed app people actually use.",
   email: "berredjem.salah.eddine@gmail.com",
   location: "Annaba, Algeria",
   whatsapp: "+213 777 55 73 95",
@@ -15,7 +16,7 @@ const personalData = {
   pictureUrl: "https://res.cloudinary.com/dt0lqljrx/image/upload/v1770596261/IMG_490dd_dbg6la.jpg",
   available: true,
   expYears: 2,
-  description: "I build production-ready web applications using Next.js, React, and modern web technologies. Perfect for Businesses needing modern web apps, SaaS MVPs, real-time platforms, restaurant/hospitality tech. Every project I deliver is deployed and live - you see working products, not localhost demos. Currently exploring AI/ML integrations (TensorFlow.js • Python) for experimental features.",
+  description: "I build AI products end to end, from the model to a deployed app people actually use. Founder of Dash, an AI reporting SaaS for marketing agencies. Focused on Deep Learning, Computer Vision, LLMs, Data Pipelines, and Systems Engineering — shipping production-ready AI and web applications with Python, TensorFlow, FastAPI, Next.js, and Supabase. Open to AI & Data Science Engineering roles, remote or relocation.",
 };
 
 export async function getHelloPersonalData() {
@@ -23,7 +24,10 @@ export async function getHelloPersonalData() {
     return {
       firstName: personalData.firstName,
       lastName: personalData.lastName,
-      jobs: personalData.jobs,
+      job: personalData.job,
+      tagline: personalData.tagline,
+      available: personalData.available,
+      location: personalData.location,
     }
   }
   catch (error) {

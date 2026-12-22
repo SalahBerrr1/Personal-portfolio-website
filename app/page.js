@@ -11,14 +11,23 @@ import { Separator, ThreeDotsLoading } from "@/frontend/components/ui/UsedUis";
 import { Suspense } from "react";
 export default function HomeContent() {
   return (
-    <main className="relative bg-transparent w-full min-h-screen overflow-hidden z-10 grid content-star justify-items-center gap-0">
-      <div id="hero" className="w-full max-w-6xl">
+    <main className="relative bg-transparent overflow-x-visible w-full min-h-screen overflow-visible z-10 grid content-star justify-items-center gap-0">
+      <div id="hero" className="w-full overflow-x-visible">
         <ErrorBoundary componentName="Hello" fallback={<MediumPriorityFallback componentName="Hello Section" />}>
           <Hello />
         </ErrorBoundary>
       </div>
 
-      <div id="media" className="w-full grid content-center justify-items-center max-w-6xl">
+      <Separator />
+
+      <div id="about" className="w-full grid content-center justify-items-center" >
+        <ErrorBoundary componentName="About" fallback={<MediumPriorityFallback componentName="About Section" />}>
+          <About />
+        </ErrorBoundary>
+      </div>
+      <Separator />
+
+      <div id="media" className="w-full grid content-center justify-items-center">
         <ErrorBoundary componentName="Media" fallback={<MediumPriorityFallback componentName="Media Section" />}>
           <Suspense fallback={<MediaSkeleton />}>
             <Media />
@@ -27,26 +36,19 @@ export default function HomeContent() {
       </div>
       <Separator />
 
-      <div id="about" className="w-full grid content-center justify-items-center max-w-6xl" >
-        <ErrorBoundary componentName="About" fallback={<MediumPriorityFallback componentName="About Section" />}>
-          <About />
-        </ErrorBoundary>
-      </div>
-      <Separator />
-
-      <div id="experience" className="w-full grid content-center justify-items-center max-w-6xl">
+      <div id="experience" className="w-full grid content-center justify-items-center">
         <ErrorBoundary componentName="Experience" fallback={<MediumPriorityFallback componentName="Experience Section" />}>
           <Experience />
         </ErrorBoundary>
       </div>
-      <div id="project" className="w-full grid content-center justify-items-center max-w-6xl">
+      <div id="project" className="w-full grid content-center justify-items-center">
         <ErrorBoundary componentName="Projects Section" fallback={<MediumPriorityFallback componentName="Projects Section" />}>
           <Suspense fallback={<MediumPriorityFallback componentName="Project Section" />}>
             <Project />
           </Suspense>
         </ErrorBoundary>
       </div>
-      <div id="readyToStart" className="p-10 w-full grid content-center justify-items-center max-w-4xl">
+      <div id="readyToStart" className="p-10 w-full grid content-center justify-items-center">
         <ReadyToStart />
       </div>
     </main>

@@ -1,15 +1,12 @@
 "use client";
-import { CheckCircle } from "lucide-react";
 import useAboutData from "@/frontend/lib/hooks/useAboutData";
-import Loading from "../ui/Loading";
 import LoadingError from "../ui/LoadingError";
 import useCachedImages from "@/frontend/lib/hooks/useCachedImages";
 import { useMemo } from "react";
 import { AboutSkeleton } from "../skeletons/Skeleton";
-import ButtonSer from "../ui/ButtonService";
 
 export default function About() {
-  const { personal, services, tools, stats, isLoading, error } = useAboutData();
+  const { personal, tools, stats, isLoading, error } = useAboutData();
   const { items: cachedTools, isLoading: isLoadingTools } = useCachedImages(tools, "iconUrl", { forceRefresh: false, maxWidth: 100, });
 
   const visibleStats = useMemo(() => {
@@ -93,17 +90,6 @@ export default function About() {
       <p className="text-lg md:text-xl  w-full text-center text-gray-300">
         {personal?.description || 'Passionate about creating amazing digital experiences'}
       </p>
-      {/* Services */}
-      {services && services.length > 0 && (
-        <section className="w-full flex flex-wrap items-center justify-between gap-2 p-2 border-[1px] border-white rounded-lg">
-          <h2 className="text-md font-bold  w-max px-1 text-start bg-white text-black">Specialized In:</h2>
-          <div className="flex flex-wrap gap-3 items-center justify-center">
-            {services.map((service, index) => (
-              <ButtonSer key={index} name={service.name} Icon={CheckCircle} />
-            ))}
-          </div>
-        </section>
-      )}
     </section>
   );
 }

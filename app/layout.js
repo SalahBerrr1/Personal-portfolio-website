@@ -57,9 +57,9 @@ export default function RootLayout({ children }) {
         <meta property="og:site_name" content="Salah Eddine Berredjem Portfolio" />
       </head>
       <body className={`${font.variable} font-sans antialiased overflow-hidden`} suppressHydrationWarning>
-        {/* Background Video Container */}
+        {/* Background Stars Container */}
         <div className="fixed inset-0 -z-10 overflow-hidden grid content-center justify-items-center">
-          <img src='images/BWT.png' alt='Salah Eddine Berredjem' className="w-96 h-96 object-cover absolute z-0 top-32 opacity-[0.2]" />
+          <img src='/images/BWT.png' alt='Salah Eddine Berredjem' className="w-96 h-96 object-cover absolute z-0 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.5] pointer-events-none select-none" />
           <StarsBackground />
         </div>
 
@@ -68,7 +68,7 @@ export default function RootLayout({ children }) {
         <ErrorBoundary componentName="Navigation" fallback={<HighPriorityFallback componentName="Navigation" />}>
           <Navbar />
         </ErrorBoundary>
-        <main className="min-h-screen relative z-30" id="main-content">
+        <main className="min-h-screen mx-32 overflow-x-visible relative z-30" id="main-content">
           {children}
           <LoadingOverlay />
 
