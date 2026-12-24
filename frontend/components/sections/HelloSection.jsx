@@ -164,7 +164,7 @@ export default function Hello() {
 
                 {/* RIGHT COLUMN: Tilted Resume Paper + Tape + Overlapping OSCAR Phone */}
                 <div className="lg:col-span-5 w-full overflow-visible flex items-center justify-center lg:justify-end">
-                    <div className="relative overflow-visible w-full max-w-[500px] sm:max-w-[600px] pt-5 pb-10 px-4 sm:px-6">
+                    <div className="relative overflow-visible w-full max-w-[400px] sm:max-w-[500px] pt-5 pb-10 px-4 sm:px-6">
                         {/* Clickable Resume Paper Stack */}
                         <Link href={profile.links.resumePdf} target="_blank" rel="noopener noreferrer" aria-label="Open Resume PDF in a new tab" className="group relative block w-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-sm">
                             {/* Translucent Tape on Top */}
