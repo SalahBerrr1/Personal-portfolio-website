@@ -77,7 +77,7 @@ export default function Hello() {
     return (
         <section
             id="hello"
-            className="relative w-full min-h-screen overflow-x-clip px-5 sm:px-6 pt-28 pb-16 flex items-center justify-center"
+            className="relative w-full min-h-screen overflow-x-clip px-5 sm:px-6 pt-28 pb-0 flex flex-col items-center justify-center gap-10"
             aria-label="Hero Introduction"
         >
             <div className="relative z-10 w-full grid grid-cols-1 xl:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -212,6 +212,12 @@ export default function Hello() {
                     </div>
                 </div>
             </div>
+
+            {profile.description && (
+                <p className="relative z-10 text-base sm:text-lg md:text-xl w-full text-center text-gray-300 leading-relaxed pt-2">
+                    {profile.description}
+                </p>
+            )}
         </section>
     );
 }

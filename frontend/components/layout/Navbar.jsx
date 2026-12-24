@@ -64,7 +64,7 @@ export default function Navbar() {
       ref={navRef}
       role="navigation"
       aria-label="Primary navigation"
-      className="fixed top-0 left-0 px-32 w-full z-50 px-4 pt-3 sm:pt-4 flex justify-center transition-all duration-300 motion-reduce:transition-none"
+      className="fixed top-0 left-0 px-28 w-full z-50 px-4 pt-3 sm:pt-4 flex justify-center transition-all duration-300 motion-reduce:transition-none"
     >
       <div
         className={`flex items-center justify-between h-16 w-full px-5 sm:px-6 rounded-2xl transition-all duration-300 motion-reduce:transition-none ${isScrolled

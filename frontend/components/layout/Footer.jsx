@@ -60,10 +60,10 @@ export default function Footer() {
   }
 
   return (
-    <footer id="footer" className="w-full px-32 grid content-center justify-items-center relative overflow-hidden bg-black/50 backdrop-blur-md border-t border-t-white pt-16 mt-10 pb-8">
-      <div className="relative z-10 w-full px-10 sm:px-6 lg:px-8">
+    <footer id="footer" className="w-full px-28 grid content-center justify-items-center relative overflow-hidden bg-black/50 backdrop-blur-md border-t border-t-white pt-16 mt-10 pb-8">
+      <div className="relative z-10 w-full grid content-center justify-items-center px-10 sm:px-6 lg:px-8 ">
         {/* Main Footer Content */}
-        <div className="grid lg:grid-cols-2 gap-12 mb-16">
+        <div className="flex flex wrap items-center justify-around w-full px-24 gap-12 mb-16">
           {/* Left Column: Brand & Social */}
           <div className="space-y-4">
             {/* Brand Section */}

@@ -150,20 +150,11 @@ const AboutSkeleton = memo(function AboutSkeleton() {
 
 
             {/* Services */}
-            <div className="flex flex-wrap gap-3 w-full justify-center">
-                {[1, 2].map((i) => (
-                    <div key={i} className='flex w-20 h-10 items-center gap-3 p-3 rounded-md skeleton-shimmer' role="listitem" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 w-full">
+                {[1, 2, 3, 4].map((i) => (
+                    <div key={i} className='h-36 w-full rounded-2xl border border-white/15 skeleton-shimmer' role="listitem" />
                 ))}
             </div>
-
-            {/* Stats */}
-            <footer className='grid-cols-3 grid gap-3 w-full'>
-                {[1, 2, 3].map((index) => {
-                    return (
-                        <article key={index} className='relative group h-20 w-full flex flex-col items-center justify-center rounded-lg transition-all duration-700 ease-out skeleton-shimmer' />
-                    );
-                })}
-            </footer>
         </section>
     )
 })

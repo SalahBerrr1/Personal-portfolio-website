@@ -68,7 +68,7 @@ export default function RootLayout({ children }) {
         <ErrorBoundary componentName="Navigation" fallback={<HighPriorityFallback componentName="Navigation" />}>
           <Navbar />
         </ErrorBoundary>
-        <main className="min-h-screen mx-32 overflow-x-visible relative z-30" id="main-content">
+        <main className="min-h-screen mx-28 overflow-x-visible relative z-30" id="main-content">
           {children}
           <LoadingOverlay />
 

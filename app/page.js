@@ -18,8 +18,6 @@ export default function HomeContent() {
         </ErrorBoundary>
       </div>
 
-      <Separator />
-
       <div id="about" className="w-full grid content-center justify-items-center" >
         <ErrorBoundary componentName="About" fallback={<MediumPriorityFallback componentName="About Section" />}>
           <About />

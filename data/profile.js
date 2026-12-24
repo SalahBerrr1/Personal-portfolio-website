@@ -11,6 +11,8 @@ export const profile = {
   title2: "Web developer.",
   tagline:
     "AI Engineer experienced in building AI solutions, Deep Learning, and real-time web applications. I build AI products end to end, from the model to a deployed app people actually use. I love being in competitive environments and pushing my limits.",
+  description:
+    "Focused on Deep Learning, Computer Vision, LLMs, Data Pipelines, and Systems Engineering — shipping production-ready AI and web applications with Python, TensorFlow, FastAPI, Next.js, and Supabase. Open to AI & Data Science Engineering roles, remote or relocation.",
 
   // Image paths (update these paths anytime)
   images: {

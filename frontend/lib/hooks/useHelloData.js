@@ -3,12 +3,10 @@
 
 import { useState, useEffect } from 'react';
 import { getHelloPersonalData } from '../data/personal';
-import { getAboutServicesData } from '../data/services';
 
 export default function useHelloData() {
   const [data, setData] = useState({
     personal: null,
-    services: [],
     isLoading: true,
     error: null
   });
@@ -19,14 +17,12 @@ export default function useHelloData() {
 
   const loadHelloData = async () => {
     try {
-      const [personalData, servicesData] = await Promise.all([
+      const [personalData] = await Promise.all([
         getHelloPersonalData(),
-        getAboutServicesData(),
       ]);
 
       setData({
         personal: personalData,
-        services: servicesData || [],
         isLoading: false,
         error: null
       });
