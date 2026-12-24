@@ -114,7 +114,7 @@ export default function LinkedInSection() {
   return (
     <section
       id="linkedin"
-      className="relative w-full px-6 pt-24 grid content-center gap-7"
+      className="relative w-full px-6 py-10 grid content-center gap-7"
       aria-label="From LinkedIn"
     >
       {/* Header + Follow CTA */}

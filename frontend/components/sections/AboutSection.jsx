@@ -58,7 +58,7 @@ export default function About() {
   }
 
   return (
-    <section id="about" className="relative w-full px-6 grid content-center justify-items-center gap-7" aria-label="About Me Section">
+    <section id="about" className="relative w-full py-10 px-6 grid content-center justify-items-center gap-7" aria-label="About Me Section">
 
       {/* Services Grid — 2 per row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 w-full">

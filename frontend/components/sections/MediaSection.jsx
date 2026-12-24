@@ -15,7 +15,14 @@ import {
 import { MEDIA_CATEGORIES, MEDIA_ITEMS } from "@/frontend/lib/data/media";
 import { ThreeDotsLoading } from "../ui/UsedUis";
 
-const INITIAL_ALL_COUNT = 10;
+const INITIAL_ALL_COUNT = 6;
+
+const DESKTOP_SPAN_MAP = {
+  "col-span-1 row-span-1": "col-span-1 row-span-1",
+  "col-span-2 row-span-1": "col-span-1 row-span-1 lg:col-span-2 lg:row-span-1",
+  "col-span-1 row-span-2": "col-span-1 row-span-1 lg:col-span-1 lg:row-span-2",
+  "col-span-2 row-span-2": "col-span-1 row-span-1 lg:col-span-2 lg:row-span-2",
+};
 
 const MediaTile = memo(function MediaTile({ item, spanClass, index, onOpen }) {
   const tileRef = useRef(null);
@@ -89,6 +96,7 @@ const MediaTile = memo(function MediaTile({ item, spanClass, index, onOpen }) {
               setHasError(true);
               setIsLoaded(true);
             }}
+            style={{ objectPosition: item.position || "center" }}
             className={`object-cover transition-all duration-500 ease-out group-hover:scale-105 ${isLoaded ? "opacity-100 scale-100" : "opacity-0 scale-105"
               }`}
           />
@@ -207,7 +215,7 @@ const MediaLightbox = memo(function MediaLightbox({
             quality={90}
             priority
             onLoad={() => setLoadedSrc(activeItem.src)}
-            className={`object-cover transition-opacity duration-300 ${isImageLoaded ? "opacity-100" : "opacity-0"
+            className={`object-contain transition-opacity duration-300 ${isImageLoaded ? "opacity-100" : "opacity-0"
               }`}
           />
         </div>
@@ -296,36 +304,32 @@ export default function MediaSection() {
   const activeItem =
     lightboxIndex !== null ? filteredItems[lightboxIndex] : null;
 
-  const isCompactCategory =
-    selectedCategory !== "all" && visibleItems.length <= 2;
-
   const getTileSpanClass = useCallback(
-    (item, index) => {
-      if (isCompactCategory) {
+    (item) => {
+      if (selectedCategory !== "all") {
         return "col-span-1 row-span-1";
       }
-      if (selectedCategory === "all") {
-        return item.span;
-      }
-      if (index === 0) return "col-span-2 row-span-2";
-      if (index === 3) return "col-span-2 row-span-1";
-      return "col-span-1 row-span-1";
+      return DESKTOP_SPAN_MAP[item.span] || "col-span-1 row-span-1";
     },
-    [isCompactCategory, selectedCategory]
+    [selectedCategory]
   );
 
   return (
     <section
       id="media-gallery"
-      className="relative w-full px-6 py-24 grid content-center gap-7"
+      className="relative w-full px-6 py-10 grid content-center gap-7"
       aria-label="Media and Events Gallery"
     >
       {/* Header */}
       <header className="w-full flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div className="space-y-2 text-start">
 
-        <h2 className="text-4xl lg:text-5xl xl:text-6xl truncate font-bold bg-gradient-to-r from-white via-blue-100 to-cyan-100 bg-clip-text text-transparent">
-          Moments worth to be shared
-        </h2>
+          <Camera className="w-4 h-4 text-white/80" aria-hidden="true" />
+
+          <h2 className="text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-white">
+            Events &amp; Hackathons
+          </h2>
+        </div>
 
         <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 backdrop-blur-md border border-white/15 w-max text-sm text-gray-300">
           <Images className="w-4 h-4 text-white/80" aria-hidden="true" />
@@ -384,11 +388,7 @@ export default function MediaSection() {
       {/* Bento Image Grid */}
       <motion.div
         layout
-        className={
-          isCompactCategory
-            ? "grid grid-cols-1 sm:grid-cols-2 auto-rows-[260px] sm:auto-rows-[340px] gap-4 w-full"
-            : "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 auto-rows-[150px] sm:auto-rows-[190px] lg:auto-rows-[210px] gap-3 sm:gap-4 grid-flow-dense w-full"
-        }
+        className="grid grid-cols-2 lg:grid-cols-4 auto-rows-[160px] sm:auto-rows-[200px] lg:auto-rows-[220px] gap-3 sm:gap-4 grid-flow-row w-full"
       >
         <AnimatePresence mode="popLayout">
           {visibleItems.map((item, index) => (
@@ -396,7 +396,7 @@ export default function MediaSection() {
               key={item.id}
               item={item}
               index={index}
-              spanClass={getTileSpanClass(item, index)}
+              spanClass={getTileSpanClass(item)}
               onOpen={openLightbox}
             />
           ))}
