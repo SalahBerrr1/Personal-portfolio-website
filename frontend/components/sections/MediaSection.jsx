@@ -89,9 +89,8 @@ const MediaTile = memo(function MediaTile({ item, spanClass, index, onOpen }) {
               setHasError(true);
               setIsLoaded(true);
             }}
-            className={`object-cover transition-all duration-500 ease-out group-hover:scale-105 ${
-              isLoaded ? "opacity-100 scale-100" : "opacity-0 scale-105"
-            }`}
+            className={`object-cover transition-all duration-500 ease-out group-hover:scale-105 ${isLoaded ? "opacity-100 scale-100" : "opacity-0 scale-105"
+              }`}
           />
         )
       )}
@@ -208,9 +207,8 @@ const MediaLightbox = memo(function MediaLightbox({
             quality={90}
             priority
             onLoad={() => setLoadedSrc(activeItem.src)}
-            className={`object-cover transition-opacity duration-300 ${
-              isImageLoaded ? "opacity-100" : "opacity-0"
-            }`}
+            className={`object-cover transition-opacity duration-300 ${isImageLoaded ? "opacity-100" : "opacity-0"
+              }`}
           />
         </div>
 
@@ -319,20 +317,15 @@ export default function MediaSection() {
   return (
     <section
       id="media-gallery"
-      className="relative w-full px-6 py-10 grid content-center gap-7"
+      className="relative w-full px-6 py-24 grid content-center gap-7"
       aria-label="Media and Events Gallery"
     >
       {/* Header */}
       <header className="w-full flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div className="space-y-3 text-start">
-          <p className="text-gray-400 text-lg lg:text-xl font-medium flex items-center gap-2">
-            <Camera className="w-5 h-5 text-white/80" aria-hidden="true" />
-            <span>Moments &amp; Highlights</span>
-          </p>
-          <h2 className="text-4xl lg:text-5xl xl:text-6xl font-bold bg-gradient-to-r from-white via-blue-100 to-cyan-100 bg-clip-text text-transparent">
-            Media
-          </h2>
-        </div>
+
+        <h2 className="text-4xl lg:text-5xl xl:text-6xl truncate font-bold bg-gradient-to-r from-white via-blue-100 to-cyan-100 bg-clip-text text-transparent">
+          Moments worth to be shared
+        </h2>
 
         <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 backdrop-blur-md border border-white/15 w-max text-sm text-gray-300">
           <Images className="w-4 h-4 text-white/80" aria-hidden="true" />
@@ -362,11 +355,10 @@ export default function MediaSection() {
                 setSelectedCategory(category.id);
                 setLightboxIndex(null);
               }}
-              className={`group relative px-4 sm:px-5 py-2.5 rounded-xl backdrop-blur-md text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center gap-2 cursor-pointer ${
-                isSelected
-                  ? "text-white bg-emerald-950/40 border-white border-[2px] shadow-[0_0_12px_rgba(255,255,255,0.15)]"
-                  : "text-gray-300 hover:text-white bg-black/40 border border-neutral-700 hover:border-white/50"
-              }`}
+              className={`group relative px-4 sm:px-5 py-2.5 rounded-xl backdrop-blur-md text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center gap-2 cursor-pointer ${isSelected
+                ? "text-white bg-emerald-950/40 border-white border-[2px] shadow-[0_0_12px_rgba(255,255,255,0.15)]"
+                : "text-gray-300 hover:text-white bg-black/40 border border-neutral-700 hover:border-white/50"
+                }`}
             >
               {isSelected && (
                 <Check
@@ -377,11 +369,10 @@ export default function MediaSection() {
               )}
               <span>{category.label}</span>
               <span
-                className={`text-[11px] px-1.5 py-0.5 rounded-md ${
-                  isSelected
-                    ? "bg-white/20 text-white"
-                    : "bg-white/5 text-gray-400 group-hover:text-gray-200"
-                }`}
+                className={`text-[11px] px-1.5 py-0.5 rounded-md ${isSelected
+                  ? "bg-white/20 text-white"
+                  : "bg-white/5 text-gray-400 group-hover:text-gray-200"
+                  }`}
               >
                 {count}
               </span>

@@ -55,6 +55,18 @@ export const profile = {
     githubLabel: "GitHub",
   },
 
+  // From LinkedIn Section — Official LinkedIn embed URLs (leave [] to hide the section)
+  linkedinSection: {
+    subtitle: "Recent Posts",
+    title: "From LinkedIn",
+    followLabel: "Follow on LinkedIn",
+  },
+  linkedinPosts: [
+    "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7539110032865484800",
+    "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7532813873930969088",
+    "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7470490717908422656",
+  ],
+
   // Fallback content rendered inside the paper sheet until images.resumePage1 is set
   resumePreview: {
     email: "berredjem.salah.eddine@gmail.com",
