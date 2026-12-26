@@ -1,11 +1,11 @@
 import ErrorBoundary from "@/frontend/components/fallbacks/ErrorBoundary";
 import MediumPriorityFallback from "@/frontend/components/fallbacks/MediumPriorityFallback";
 import About from "@/frontend/components/sections/AboutSection";
+import ContactSection from "@/frontend/components/sections/ContactSection";
 import Hello from "@/frontend/components/sections/HelloSection";
 import LinkedInSection from "@/frontend/components/sections/LinkedInSection";
 import Media from "@/frontend/components/sections/MediaSection";
 import Project from "@/frontend/components/sections/ProjectsSection";
-import ReadyToStart from "@/frontend/components/sections/ReadyToStart";
 import { MediaSkeleton } from "@/frontend/components/skeletons/Skeleton";
 import { Separator, ThreeDotsLoading } from "@/frontend/components/ui/UsedUis";
 import { Suspense } from "react";
@@ -47,8 +47,12 @@ export default function HomeContent() {
           </Suspense>
         </ErrorBoundary>
       </div>
-      <div id="readyToStart" className="p-10 w-full grid content-center justify-items-center">
-        <ReadyToStart />
+      <Separator />
+
+      <div id="contact" className="w-full grid content-center justify-items-center">
+        <ErrorBoundary componentName="Contact" fallback={<MediumPriorityFallback componentName="Contact Section" />}>
+          <ContactSection />
+        </ErrorBoundary>
       </div>
     </main>
   );
