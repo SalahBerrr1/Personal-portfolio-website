@@ -1,7 +1,6 @@
 import ErrorBoundary from "@/frontend/components/fallbacks/ErrorBoundary";
 import MediumPriorityFallback from "@/frontend/components/fallbacks/MediumPriorityFallback";
 import About from "@/frontend/components/sections/AboutSection";
-import Experience from "@/frontend/components/sections/ExperienceSection";
 import Hello from "@/frontend/components/sections/HelloSection";
 import LinkedInSection from "@/frontend/components/sections/LinkedInSection";
 import Media from "@/frontend/components/sections/MediaSection";
@@ -41,11 +40,6 @@ export default function HomeContent() {
 
       <Separator />
 
-      <div id="experience" className="w-full grid content-center justify-items-center">
-        <ErrorBoundary componentName="Experience" fallback={<MediumPriorityFallback componentName="Experience Section" />}>
-          <Experience />
-        </ErrorBoundary>
-      </div>
       <div id="project" className="w-full grid content-center justify-items-center">
         <ErrorBoundary componentName="Projects Section" fallback={<MediumPriorityFallback componentName="Projects Section" />}>
           <Suspense fallback={<MediumPriorityFallback componentName="Project Section" />}>

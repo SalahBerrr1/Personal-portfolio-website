@@ -1,4 +1,4 @@
-import { ArrowUpRight, Calendar, GraduationCap, Heart, Menu } from "lucide-react";
+import { ArrowUpRight, Heart, Menu } from "lucide-react";
 import { memo } from "react";
 import { Separator, SpinnerLoading, ThreeDotsLoading } from "../ui/UsedUis";
 import ActionButton from "../ui/ActionButton";
@@ -160,75 +160,6 @@ const AboutSkeleton = memo(function AboutSkeleton() {
 })
 AboutSkeleton.displayName = "AboutSkeleton";
 
-const ExperienceSkeleton = memo(function ExperienceSkeleton() {
-    return (
-        <section className="relative w-full py-5 px-6 grid content-center gap-5" aria-label="Work Experience and Education Timeline">
-            {/* Header with reduced bottom margin */}
-            <header className=" w-full grid content-start justify-items-center ">
-                <article className="space-y-4 w-full  text-start">
-                    <p className="text-gray-400 text-lg lg:text-xl font-medium">What I have accomplished</p>
-                    <h2 className="text-4xl lg:text-5xl xl:text-6xl font-bold bg-gradient-to-r from-white via-blue-100 to-cyan-100 bg-clip-text text-transparent">My Journey</h2>
-                </article>
-            </header>
-
-            {/* Timeline container - reduced spacing */}
-            <div className="relative w-full space-y-10 lg:space-y-0" role="list">
-                <article className={`relative group w-full transition-all duration-700 ease-out`} role="listitem">
-                    {/* Timeline Line - Emerald gradient */}
-                    <div className="absolute hidden lg:block left-6 lg:left-1/2 top-0 bottom-0 w-0.5 bg-white lg:-translate-x-1/2" />
-
-                    {/* Timeline Node */}
-                    <div className="absolute hidden lg:block left-6 lg:left-1/2 top-8 lg:-translate-x-1/2 z-10">
-                        <div className="relative">
-                            {/* Main Node - Emerald colors */}
-                            <div className={`relative w-10 h-10 bg-black rounded-full border-4 border-gray-900 flex items-center justify-center shadow-md shadow-white/30 transition-all duration-500 scale-100`}>
-                                <GraduationCap className="w-4 h-4 text-white" aria-hidden="true" />
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Content Container - Full width with different alignments */}
-                    <div className="w-full right-0">
-                        {/* Content Card - Takes full width, but content width varies */}
-                        <div className={`w-full lg:pl-10 xl:pl-16`}>
-                            {/* Main Card Container - Controls left/right positioning on large screens */}
-                            <div className={`w-full lg:w-[calc(50%-40px)]  transition-all duration-700 lg:ml-auto lg:mr-[40px]`}>
-                                {/* Date Badge - Emerald theme */}
-                                <div className={`mb-4 lg:text-left`}>
-                                    <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-transparent backdrop-blur-sm rounded-full border border-white shadow-sm shadow-white/70">
-                                        <Calendar strokeWidth={2.5} className="w-3 h-3 lg:w-4 lg:h-4 text-white" aria-hidden="true" />
-                                        <div className="h-5 w-20 rounded-md skeleton-shimmer" />
-                                    </div>
-                                </div>
-
-                                {/* Main Card - Full width of its container */}
-                                <div className="relative group/card w-full">
-
-                                    {/* Card Content - Emerald accents */}
-                                    <div className="relative w-full border-[2px] border-white backdrop-blur-xl rounded-xl lg:rounded-2xl border-b-[8px] transition-all duration-300 border-b-white p-4 lg:p-6 lg:pb-20 pb-10 shadow-lg lg:shadow-2xl shadow-emerald-900/20">
-                                        {/* Header */}
-                                        <header className="mb-4 pb-4 border-b  border-white">
-
-                                            <div className="skeleton-shimmer rounded-md h-8 w-2/3" />
-                                            <div className="skeleton-shimmer rounded-md h-4 w-1/2 mt-2" />
-                                        </header>
-
-                                        {/* Description */}
-                                        <div className="skeleton-shimmer rounded-md h-8 w-1/3" />
-
-
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </section>
-    )
-})
-ExperienceSkeleton.displayName = "ExperienceSkeleton";
-
 const ProjectSkeleton = memo(function ProjectSkeleton() {
     return (
         <section id="project" className="relative w-full py-5 px-6 grid content-center gap-5" aria-label="Recent Projects Showcase">
@@ -308,4 +239,4 @@ const MediaSkeleton = memo(function MediaSkeleton() {
 });
 MediaSkeleton.displayName = "MediaSkeleton";
 
-export { NavbarSkeleton, FooterSkeleton, HelloSkeleton, AboutSkeleton, ExperienceSkeleton, ProjectSkeleton, MediaSkeleton };
+export { NavbarSkeleton, FooterSkeleton, HelloSkeleton, AboutSkeleton, ProjectSkeleton, MediaSkeleton };
