@@ -1,14 +1,23 @@
 "use client";
 import { useState, useEffect, memo } from "react";
-import { Heart, ArrowUp, Copyright, Sparkles, Mail, Phone, MapPin, Linkedin, Github, Globe, Coffee, Zap, Shield, Clock, Send, Gitlab, ArrowUpRight } from "lucide-react";
+import { Heart, ArrowUp, Mail, Phone, Linkedin, Github, Globe, Gitlab, ArrowUpRight, Database, Instagram, MessageCircle, LinkedinIcon } from "lucide-react";
 import useNavbarData from "@/frontend/lib/hooks/useNavbarData";
-import useCachedImage from "@/frontend/lib/hooks/useCachedImage";
-import Loading from "../ui/Loading";
+import { contact } from "@/data/contact";
 import { Separator } from "../ui/UsedUis";
 import Image from "next/image";
 import { FooterSkeleton } from "../skeletons/Skeleton";
 
-const linkCls = 'relative p-3 bg-black rounded-lg border border-white/30 transition-all duration-200 hover:scale-95  active:scale-90'
+const linkCls = 'relative p-3 bg-black rounded-lg border border-white/30 hover:border-white transition-all duration-200 hover:scale-95 active:scale-90'
+
+const PLATFORM_ICONS = {
+  linkedin: Linkedin,
+  github: Github,
+  gitlab: Gitlab,
+  kaggle: Database,
+  instagram: Instagram,
+  gmail: Mail,
+  whatsapp: MessageCircle,
+};
 
 const ContentCard = memo(function ContentCard({ label, content }) {
 
@@ -60,11 +69,11 @@ export default function Footer() {
   }
 
   return (
-    <footer id="footer" className="w-full px-28 grid content-center justify-items-center relative overflow-hidden bg-black/50 backdrop-blur-md border-t border-t-white pt-16 mt-10 pb-8">
-      <div className="relative z-10 w-full grid content-center justify-items-center px-10 sm:px-6 lg:px-8 ">
+    <footer id="footer" className="w-full px-6 lg:px-28 grid content-center justify-items-center relative overflow-hidden bg-black/50 backdrop-blur-md border-t border-t-white pt-16 mt-10 pb-8">
+      <div className="relative z-10 w-full grid content-center justify-items-center px-2 sm:px-6 lg:px-8 ">
         {/* Main Footer Content */}
-        <div className="flex flex wrap items-center justify-around w-full px-24 gap-12 mb-16">
-          {/* Left Column: Brand & Social */}
+        <div className="flex flex-wrap items-center justify-around w-full lg:px-24 gap-12 mb-16">
+          {/* Left Column: Brand & Platforms */}
           <div className="space-y-4">
             {/* Brand Section */}
             <div className="flex items-center gap-4">
@@ -76,31 +85,35 @@ export default function Footer() {
               </h2>
             </div>
 
-            {/* Social Links */}
+            {/* Platforms Links */}
             <div className="flex flex-wrap gap-3">
-              {personal.linkdin && (
-                <a href={personal.linkdin} target="_blank" rel="noopener noreferrer"
-                  className={linkCls} aria-label="LinkedIn Profile">
-                  <Linkedin size={20} />
-                </a>
-              )}
-              {personal.github && (
-                <a href={personal.github} target="_blank" rel="noopener noreferrer" className={linkCls} aria-label="GitHub Profile">
-                  <Github size={20} />
-                </a>
-              )}
-              {personal.gitlab && (
-                <a href={personal.gitlab} target="_blank" rel="noopener noreferrer" className={linkCls} aria-label="GitLab Profile">
-                  <Gitlab size={20} />
-                </a>
-              )}
-              {personal.behance && (
-                <a href={personal.behance} target="_blank" rel="noopener noreferrer" className={linkCls} aria-label="Behance Portfolio">
-                  <Globe size={20} />
-                </a>
-              )}
-              {personal.whatsapp && (
-                <a href={`https://wa.me/${personal.whatsapp.replace(/[\s+\-]/g, '')}?text=Hello%20${encodeURIComponent(personal.firstName)}%2C%20I%20saw%20your%20portfolio%20and%20wanted%20to%20connect...`} target="_blank" rel="noopener noreferrer" className={linkCls} aria-label="Contact on WhatsApp">
+              {(contact.platforms || [])
+                .filter((item) => item?.href && item.href.trim() !== "")
+                .map((platform) => {
+                  const Icon = PLATFORM_ICONS[platform.id] || Globe;
+                  return (
+                    <a
+                      key={platform.id}
+                      href={platform.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={linkCls}
+                      aria-label={platform.name}
+                      title={platform.name}
+                    >
+                      <Icon size={20} />
+                    </a>
+                  );
+                })}
+              {contact.whatsappUrl && (
+                <a
+                  href={contact.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkCls}
+                  aria-label="Contact on WhatsApp"
+                  title="WhatsApp"
+                >
                   <Phone size={20} />
                 </a>
               )}
@@ -108,21 +121,13 @@ export default function Footer() {
           </div>
 
           {/* Right Column: Contact & Info */}
-          <div className="space-y-8">
-            {/* Contact Info */}
-            <div className="space-y-4">
-              {personal.email && (
-                <ContentCard label='Email' content={personal.email} />
-              )}
+          <div className="space-y-4">
+            {personal.email && (
+              <ContentCard label='Email' content={personal.email} />
+            )}
 
-              {personal.location && (
-                <ContentCard label='Location' content={personal.location} />
-              )}
-            </div>
-
-            {/* Availability Status */}
-            {personal.available && (
-              <ContentCard label='Availability' content={`I'm available for opportunities`} />
+            {personal.location && (
+              <ContentCard label='Location' content={personal.location} />
             )}
           </div>
         </div>
@@ -131,14 +136,14 @@ export default function Footer() {
         <Separator />
         {/* Footer Bottom */}
         <section className="border-t max-w-6xl py-8 w-full border-neutral-900 grid content-center justify-items-center gap-2">
-          <p className="text-white/80 text-sm">&copy; {new Date().getFullYear()} {personal.firstName} {personal.lastName}</p>
           <p className="text-white/80 text-sm flex items-center justify-center flex-wrap gap-1">
-            Developed with <Heart size={10} className="text-red-500 inline-block" /> by
+            <LinkedinIcon size={10} className="text-neutral-500 inline-block" />
             <a href="https://www.linkedin.com/in/salah-eddine-berredjem-2a3953361/" target="_blank" rel="noopener noreferrer" className="hover:opacity-70 text-white flex items-center justify-center font-bold p-1 underline group  transition-all duration-200 active:scale-90">
               <span className=" font-bold uppercase">Berredjem Salah Eddine</span>
               <ArrowUpRight size={14} className="inline-block group-hover:-translate-x-2 group-hover:translate-y-2 group-active:-translate-y-5  group-active:translate-x-5 transition-all duration-200" />
             </a>
           </p>
+          <p className="text-white/80 text-sm">&copy; {new Date().getFullYear()} {personal.firstName} {personal.lastName}</p>
         </section>
       </div>
 

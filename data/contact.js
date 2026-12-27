@@ -45,7 +45,7 @@ export const contact = {
       id: "gmail",
       name: "Gmail",
       handle: "berredjem.salah.eddine@gmail.com",
-      href: "mailto:berredjem.salah.eddine@gmail.com",
+      href: "https://mail.google.com/mail/?view=cm&fs=1&to=berredjem.salah.eddine@gmail.com",
     },
   ],
 };
