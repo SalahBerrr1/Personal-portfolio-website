@@ -65,7 +65,7 @@ const ProjectCard = memo(({ project, setExpandedProjectId, index = 0 }) => {
     }, []);
 
     return (
-        <div ref={cardRef} className={`w-[300px] h-[450px] group mx-auto relative bg-cover bg-center bg-transparent text-white flex flex-col rounded-2xl transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-12 scale-95'}`} style={{ transitionDelay: `${index * 100}ms` }}>
+        <div ref={cardRef} onClick={handleExpand} className={`w-[300px] h-[450px] group mx-auto relative bg-cover bg-center bg-transparent text-white flex flex-col rounded-2xl cursor-zoom-in transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-12 scale-95'}`} style={{ transitionDelay: `${index * 100}ms` }}>
             <main className="relative bg-gradient-to-br h-full border-[1px] border-white/30 from-emerald-500/10 via-black/80 to-black/5 backdrop-blur-md rounded-2xl overflow-hidden transform group-hover:-translate-y-2 transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]">
                 {/* Cover Image - Cached or Neutral Placeholder */}
                 <section role="img" aria-label="project image" className={`w-full h-[50%] relative overflow-hidden transition-all duration-500 ${isVisible ? 'opacity-100' : 'opacity-0'}`} style={{ transitionDelay: `${index * 100 + 200}ms` }}>

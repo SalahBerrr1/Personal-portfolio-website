@@ -1,6 +1,7 @@
 import ErrorBoundary from "@/frontend/components/fallbacks/ErrorBoundary";
 import MediumPriorityFallback from "@/frontend/components/fallbacks/MediumPriorityFallback";
 import About from "@/frontend/components/sections/AboutSection";
+import CertificatesSection from "@/frontend/components/sections/CertificatesSection";
 import ContactSection from "@/frontend/components/sections/ContactSection";
 import Hello from "@/frontend/components/sections/HelloSection";
 import LanguagesSection from "@/frontend/components/sections/LanguagesSection";
@@ -49,6 +50,12 @@ export default function HomeContent() {
         </ErrorBoundary>
       </div>
       <Separator />
+
+      <div id="certificates" className="w-full grid content-center justify-items-center">
+        <ErrorBoundary componentName="Certificates & Attestations" fallback={<MediumPriorityFallback componentName="Certificates & Attestations Section" />}>
+          <CertificatesSection />
+        </ErrorBoundary>
+      </div>
 
       <div id="languages" className="w-full grid content-center justify-items-center">
         <ErrorBoundary componentName="Languages" fallback={<MediumPriorityFallback componentName="Languages Section" />}>

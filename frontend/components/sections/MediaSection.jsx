@@ -63,7 +63,7 @@ const MediaTile = memo(function MediaTile({ item, spanClass, index, onOpen }) {
       exit={{ opacity: 0, scale: 0.96 }}
       transition={{ duration: 0.25, ease: "easeOut" }}
       onClick={() => onOpen(index)}
-      className={`group relative overflow-hidden rounded-xl border border-white/15 hover:border-white/70 bg-black/60 backdrop-blur-sm text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-white/60 transition-colors duration-300 ${spanClass}`}
+      className={`group relative overflow-hidden rounded-xl border border-white/15 hover:border-white/70 bg-black/60 backdrop-blur-sm text-left cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-white/60 transition-colors duration-300 ${spanClass}`}
       aria-label={`View ${item.event} photo`}
     >
       {/* Loading Skeleton */}
@@ -322,12 +322,10 @@ export default function MediaSection() {
     >
       {/* Header */}
       <header className="w-full flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div className="space-y-2 text-start">
-
-          <Camera className="w-4 h-4 text-white/80" aria-hidden="true" />
-
+        <div className="space-y-3 text-start">
+          <Camera className="w-5 h-5 text-white/80" aria-hidden="true" />
           <h2 className="text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-white">
-            Events &amp; Hackathons
+            Events &amp; Hackathons Media
           </h2>
         </div>
 
