@@ -173,7 +173,7 @@ const ProjectSkeleton = memo(function ProjectSkeleton() {
             <section className="py-5 grid md:flex md:flex-wrap items-center justify-center gap-5 px-0">
                 {[1, 2,].map((index) => (
                     <article key={index}>
-                        <div className={`w-[300px] h-[450px] group mx-auto relative bg-cover bg-center bg-transparent text-white flex flex-col rounded-2xl transition-all duration-700 ease-out opacity-100 translate-y-0 scale-100`}>
+                        <div className={`w-[300px] h-[380px] group mx-auto relative bg-cover bg-center bg-transparent text-white flex flex-col rounded-2xl transition-all duration-700 ease-out opacity-100 translate-y-0 scale-100`}>
                             <div className="relative w-full bg-gradient-to-br h-full border-[1px] border-white/30 from-emerald-500/10 via-black/80 to-black/5 backdrop-blur-md rounded-2xl overflow-hidden transform group-hover:-translate-y-2 transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]">
                                 {/* Cover Image - Cached */}
                                 <div role="img" aria-label="project image" className={`w-full h-[50%] bg-black skeleton-shimmer grid content-center justify-items-center relative overflow-hidden transition-all duration-500 opacity-100`} >

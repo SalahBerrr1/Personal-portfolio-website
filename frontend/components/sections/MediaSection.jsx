@@ -4,12 +4,10 @@ import { useState, useMemo, useEffect, useCallback, useRef, memo } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Camera,
   Check,
   ChevronLeft,
   ChevronRight,
   Expand,
-  Images,
   X,
 } from "lucide-react";
 import { MEDIA_CATEGORIES, MEDIA_ITEMS } from "@/frontend/lib/data/media";
@@ -317,27 +315,9 @@ export default function MediaSection() {
   return (
     <section
       id="media-gallery"
-      className="relative w-full px-6 py-10 grid content-center gap-7"
+      className="relative w-full px-6 pt-2 pb-10 grid content-center gap-7"
       aria-label="Media and Events Gallery"
     >
-      {/* Header */}
-      <header className="w-full flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div className="space-y-3 text-start">
-          <Camera className="w-5 h-5 text-white/80" aria-hidden="true" />
-          <h2 className="text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-white">
-            Events &amp; Hackathons Media
-          </h2>
-        </div>
-
-        <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 backdrop-blur-md border border-white/15 w-max text-sm text-gray-300">
-          <Images className="w-4 h-4 text-white/80" aria-hidden="true" />
-          <span>
-            <strong className="text-white">{filteredItems.length}</strong>{" "}
-            {filteredItems.length === 1 ? "photo" : "photos"}
-          </span>
-        </div>
-      </header>
-
       {/* Category Filter Pills */}
       <div
         className="flex flex-wrap items-center justify-start md:justify-center gap-2 sm:gap-3 w-full"
