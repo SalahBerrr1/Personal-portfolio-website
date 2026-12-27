@@ -8,8 +8,9 @@ import LinkedInSection from "@/frontend/components/sections/LinkedInSection";
 import Media from "@/frontend/components/sections/MediaSection";
 import Project from "@/frontend/components/sections/ProjectsSection";
 import { MediaSkeleton } from "@/frontend/components/skeletons/Skeleton";
-import { Separator, ThreeDotsLoading } from "@/frontend/components/ui/UsedUis";
+import { Separator } from "@/frontend/components/ui/UsedUis";
 import { Suspense } from "react";
+
 export default function HomeContent() {
   return (
     <main className="relative bg-transparent overflow-x-visible w-full min-h-screen overflow-visible z-10 grid content-star justify-items-center gap-0">
@@ -19,12 +20,22 @@ export default function HomeContent() {
         </ErrorBoundary>
       </div>
 
-      <div id="about" className="w-full grid content-center justify-items-center" >
+      <div id="about" className="w-full grid content-center justify-items-center">
         <ErrorBoundary componentName="About" fallback={<MediumPriorityFallback componentName="About Section" />}>
           <About />
         </ErrorBoundary>
       </div>
       <Separator />
+
+      <div id="project" className="w-full grid content-center justify-items-center">
+        <ErrorBoundary componentName="Projects Section" fallback={<MediumPriorityFallback componentName="Projects Section" />}>
+          <Suspense fallback={<MediumPriorityFallback componentName="Project Section" />}>
+            <Project />
+          </Suspense>
+        </ErrorBoundary>
+      </div>
+      <Separator />
+
       <div id="from-linkedin" className="w-full grid content-center justify-items-center">
         <ErrorBoundary componentName="From LinkedIn" fallback={<MediumPriorityFallback componentName="From LinkedIn Section" />}>
           <LinkedInSection />
@@ -38,16 +49,7 @@ export default function HomeContent() {
           </Suspense>
         </ErrorBoundary>
       </div>
-
       <Separator />
-
-      <div id="project" className="w-full grid content-center justify-items-center">
-        <ErrorBoundary componentName="Projects Section" fallback={<MediumPriorityFallback componentName="Projects Section" />}>
-          <Suspense fallback={<MediumPriorityFallback componentName="Project Section" />}>
-            <Project />
-          </Suspense>
-        </ErrorBoundary>
-      </div>
 
       <div id="certificates" className="w-full grid content-center justify-items-center">
         <ErrorBoundary componentName="Certificates & Attestations" fallback={<MediumPriorityFallback componentName="Certificates & Attestations Section" />}>

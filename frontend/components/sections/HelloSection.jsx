@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, FileText, Github, Gitlab, Linkedin } from "lucide-react";
+import { Link as ScrollLink } from "react-scroll";
+import { ArrowRight, ArrowUpRight, FileText, Github, Gitlab, Linkedin } from "lucide-react";
 import { profile } from "@/data/profile";
 
 function ResumePaperFallback() {
@@ -122,19 +123,45 @@ export default function Hello() {
                         {profile.tagline}
                     </p>
 
-                    {/* Buttons: View CV (white), LinkedIn & GitHub (outlined) */}
+                    {/* Buttons: View Projects (primary), View CV (outlined), Social Icons */}
                     <nav className="flex flex-wrap items-center gap-3 pt-2" aria-label="Primary Hero Actions">
-                        <Link href={profile.links.resumePdf} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl bg-white text-black hover:bg-neutral-200 font-semibold text-sm sm:text-base transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0 shadow-[0_0_24px_rgba(255,255,255,0.14)]">
-                            <FileText size={16} strokeWidth={2.25} aria-hidden="true" />
+                        <ScrollLink
+                            to="project"
+                            smooth={true}
+                            duration={600}
+                            offset={-84}
+                            tabIndex={0}
+                            className="group inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl bg-white text-black hover:bg-neutral-200 font-semibold text-sm sm:text-base cursor-pointer transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0 shadow-[0_0_24px_rgba(255,255,255,0.14)]"
+                        >
+                            <span>View Projects</span>
+                            <ArrowRight size={16} strokeWidth={2.25} className="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" aria-hidden="true" />
+                        </ScrollLink>
+
+                        <Link
+                            href={profile.links.resumePdf}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group inline-flex items-center justify-center gap-2 h-12 px-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.1] backdrop-blur-md text-white font-medium text-sm sm:text-base border border-white/25 hover:border-white/55 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                        >
+                            <FileText size={16} aria-hidden="true" />
                             <span>{profile.heroCtas.viewCvLabel}</span>
-                            <ArrowUpRight size={15} strokeWidth={2.25} className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" aria-hidden="true" />
+                            <ArrowUpRight size={15} className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" aria-hidden="true" />
                         </Link>
 
+                        {(profile.links.linkedin || profile.links.github || profile.links.gitlab) && (
+                            <span aria-hidden="true" className="hidden sm:block w-px h-6 bg-white/15 mx-0.5" />
+                        )}
+
                         {profile.links.linkedin && (
-                            <Link href={profile.links.linkedin}
-                                target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.1] backdrop-blur-md text-white font-medium text-sm sm:text-base border border-white/25 hover:border-white/55 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                            <Link
+                                href={profile.links.linkedin}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="LinkedIn"
+                                title="LinkedIn"
+                                className="inline-flex items-center justify-center h-12 w-12 rounded-xl bg-white/[0.03] hover:bg-white/[0.12] backdrop-blur-md text-white border border-white/25 hover:border-white/55 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                             >
-                                <Linkedin size={16} aria-hidden="true" />
+                                <Linkedin size={18} aria-hidden="true" />
                             </Link>
                         )}
 
@@ -143,9 +170,11 @@ export default function Hello() {
                                 href={profile.links.github}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.1] backdrop-blur-md text-white font-medium text-sm sm:text-base border border-white/25 hover:border-white/55 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                                aria-label="GitHub"
+                                title="GitHub"
+                                className="inline-flex items-center justify-center h-12 w-12 rounded-xl bg-white/[0.03] hover:bg-white/[0.12] backdrop-blur-md text-white border border-white/25 hover:border-white/55 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                             >
-                                <Github size={16} aria-hidden="true" />
+                                <Github size={18} aria-hidden="true" />
                             </Link>
                         )}
 
@@ -154,9 +183,11 @@ export default function Hello() {
                                 href={profile.links.gitlab}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.1] backdrop-blur-md text-white font-medium text-sm sm:text-base border border-white/25 hover:border-white/55 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                                aria-label="GitLab"
+                                title="GitLab"
+                                className="inline-flex items-center justify-center h-12 w-12 rounded-xl bg-white/[0.03] hover:bg-white/[0.12] backdrop-blur-md text-white border border-white/25 hover:border-white/55 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                             >
-                                <Gitlab size={16} aria-hidden="true" />
+                                <Gitlab size={18} aria-hidden="true" />
                             </Link>
                         )}
                     </nav>

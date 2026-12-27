@@ -3,7 +3,7 @@
 import { useState, useCallback, useMemo, useEffect, useRef } from "react";
 import { Link as ScrollLink } from "react-scroll";
 import Link from "next/link";
-import { Download, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { profile } from "@/data/profile";
 
 export default function Navbar() {
@@ -106,18 +106,17 @@ export default function Navbar() {
           })}
         </ul>
 
-        {/* Right: White Download CV + Mobile Hamburger */}
+        {/* Right: White View CV + Mobile Hamburger */}
         <div className="flex items-center gap-2.5 shrink-0">
           <Link
             href={profile.links.resumePdf}
-            download
             target="_blank"
             rel="noopener noreferrer"
             aria-label={profile.nav.ctaLabel}
-            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-black hover:bg-neutral-200 text-xs sm:text-sm font-semibold transition-all duration-200 motion-reduce:transition-none active:scale-95"
+            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-black hover:bg-neutral-200 text-xs sm:text-sm font-semibold transition-all duration-200 motion-reduce:transition-none active:scale-95"
           >
             <span>{profile.nav.ctaLabel}</span>
-            <Download size={14} strokeWidth={2.25} aria-hidden="true" />
+            <ArrowUpRight size={15} strokeWidth={2.25} aria-hidden="true" />
           </Link>
 
           <button
@@ -163,14 +162,13 @@ export default function Navbar() {
           <div className="mt-2.5 pt-2.5 border-t border-white/10">
             <Link
               href={profile.links.resumePdf}
-              download
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-black hover:bg-neutral-200 text-sm font-semibold transition-colors"
+              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white text-black hover:bg-neutral-200 text-sm font-semibold transition-colors"
             >
               <span>{profile.nav.ctaLabel}</span>
-              <Download size={15} strokeWidth={2.25} aria-hidden="true" />
+              <ArrowUpRight size={15} strokeWidth={2.25} aria-hidden="true" />
             </Link>
           </div>
         </div>

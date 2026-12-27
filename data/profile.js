@@ -43,7 +43,7 @@ export const profile = {
       { id: "media", label: "Media" },
       { id: "contact", label: "Contact" },
     ],
-    ctaLabel: "Download CV",
+    ctaLabel: "View CV",
   },
 
   // Hero Buttons
