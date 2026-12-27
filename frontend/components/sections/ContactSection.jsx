@@ -17,7 +17,7 @@ import {
   MessageCircle,
   Phone,
 } from "lucide-react";
-import { profile } from "@/data/profile";
+import { contact } from "@/data/contact";
 
 const PLATFORM_ICONS = {
   linkedin: Linkedin,
@@ -31,12 +31,11 @@ const PLATFORM_ICONS = {
 
 export default function ContactSection() {
   const [copiedKey, setCopiedKey] = useState(null);
-  const contact = profile.contact;
 
   const platforms = useMemo(() => {
     if (!contact?.platforms) return [];
     return contact.platforms.filter((item) => item?.href && item.href.trim() !== "");
-  }, [contact]);
+  }, []);
 
   const handleCopy = useCallback(async (key, value) => {
     try {

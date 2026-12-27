@@ -1,84 +1,114 @@
 "use client";
 import { useCallback, useMemo, useState } from "react";
+import { projectFilters } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
 import ExpandedProjectCard from "./ExpandedProjectCard";
 import ProjectFilter from "./ProjectFilters";
 import DotsIndicator from "./DotsIndicator";
 
+const DEFAULT_FILTERS = ["Featured", "All", "AI", "Web", "Hackathon", "Client"];
+
 export default function ProjectGrid({ projects, toolsMap }) {
     const [expandedProjectId, setExpandedProjectId] = useState(null);
-    const [selectedCategory, setSelectedCategory] = useState("All");
+    const [selectedCategory, setSelectedCategory] = useState("Featured");
+
     const projectList = useMemo(() => {
         if (!projects) return [];
         if (Array.isArray(projects)) return projects;
-        return [projects]; // If single object, wrap in array
+        return [projects];
     }, [projects]);
 
-    const categories = useMemo(() => {
-        const allCategories = new Set(["All"]); // Always include "All" option
-        projectList.forEach(project => {
-            if (project.projCategory && Array.isArray(project.projCategory)) {
-                project.projCategory.forEach(cat => allCategories.add(cat));
+    const categories = useMemo(
+        () => projectFilters || DEFAULT_FILTERS,
+        []
+    );
+
+    const categoryCounts = useMemo(() => {
+        const counts = {};
+        categories.forEach((cat) => {
+            if (cat === "Featured") {
+                counts[cat] = projectList.filter((p) => p.featured).length;
+            } else if (cat === "All") {
+                counts[cat] = projectList.length;
+            } else {
+                counts[cat] = projectList.filter(
+                    (p) => Array.isArray(p.projCategory) && p.projCategory.includes(cat)
+                ).length;
             }
         });
-        return Array.from(allCategories);
-    }, [projectList]);
+        return counts;
+    }, [categories, projectList]);
+
     const filteredProjects = useMemo(() => {
-        if (selectedCategory === "All") return projectList;
-        return projectList.filter(project =>
-            project.projCategory &&
-            project.projCategory.includes(selectedCategory)
+        if (selectedCategory === "Featured") {
+            return projectList.filter((project) => project.featured);
+        }
+        if (selectedCategory === "All") {
+            return projectList;
+        }
+        return projectList.filter(
+            (project) =>
+                Array.isArray(project.projCategory) &&
+                project.projCategory.includes(selectedCategory)
         );
     }, [projectList, selectedCategory]);
 
-
-
-    const expandedIndex = useMemo(() =>
-        filteredProjects.findIndex((p) => p.id === expandedProjectId),
+    const expandedIndex = useMemo(
+        () => filteredProjects.findIndex((p) => p.id === expandedProjectId),
         [filteredProjects, expandedProjectId]
     );
-    const setExpandedProjectIdCallback = useCallback((id) => {
-        setExpandedProjectId(id);
-    }, []);
 
     const closeExpanded = useCallback(() => {
         setExpandedProjectId(null);
     }, []);
 
+    const currentCategoryIndex = useMemo(
+        () => categories.findIndex((cat) => cat === selectedCategory),
+        [categories, selectedCategory]
+    );
 
-    const currentCategoryIndex = useMemo(() => {
-        return categories.findIndex(cat => cat === selectedCategory);
-    }, [categories, selectedCategory]);
+    const goToSelectedCategory = useCallback(
+        (index) => {
+            if (index >= 0 && index < categories.length) {
+                setSelectedCategory(categories[index]);
+            }
+        },
+        [categories]
+    );
 
-
-    const goToSelectedCategory = useCallback((index) => {
-        if (index >= 0 && index < categories.length) {
-            setSelectedCategory(categories[index]);
-        }
-    }, [categories]);
-
-
-
-    const mainContent = useMemo(() => {
-        return (
+    return (
+        <main className="py-5 w-full">
+            <ProjectFilter
+                categories={categories}
+                counts={categoryCounts}
+                selectedCategory={selectedCategory}
+                onCategoryChange={setSelectedCategory}
+            />
             <main className="py-5 grid md:flex md:flex-wrap items-center justify-center gap-5 px-0">
-                {filteredProjects.map((project) => (
+                {filteredProjects.map((project, index) => (
                     <article key={project.id}>
-                        <ProjectCard project={project} setExpandedProjectId={setExpandedProjectId} />
+                        <ProjectCard
+                            project={project}
+                            index={index}
+                            setExpandedProjectId={setExpandedProjectId}
+                        />
                     </article>
                 ))}
-                {expandedIndex != -1 && (
+                {expandedIndex !== -1 && (
                     <section>
-                        <ExpandedProjectCard project={filteredProjects[expandedIndex]} onClose={closeExpanded} toolsMap={toolsMap} />
+                        <ExpandedProjectCard
+                            project={filteredProjects[expandedIndex]}
+                            onClose={closeExpanded}
+                            toolsMap={toolsMap}
+                        />
                     </section>
                 )}
             </main>
-        )
-    }, [expandedIndex, filteredProjects, closeExpanded, setExpandedProjectIdCallback, toolsMap]);
-    return (
-        <main className="py-5">
-            <ProjectFilter categories={categories} selectedCategory={selectedCategory} onCategoryChange={setSelectedCategory} />
-            {mainContent}
-            <DotsIndicator itemsList={categories} goToSpecificItem={goToSelectedCategory} currentIndex={currentCategoryIndex} />
-        </main>);
+            <DotsIndicator
+                itemsList={categories}
+                goToSpecificItem={goToSelectedCategory}
+                currentIndex={currentCategoryIndex}
+            />
+        </main>
+    );
 }

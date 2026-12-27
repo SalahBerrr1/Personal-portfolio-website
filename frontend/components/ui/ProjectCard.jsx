@@ -1,7 +1,7 @@
 //frontend/components/ui/ProjectCard.jsx
 "use client";
 import React, { useCallback, useMemo, memo, useEffect, useRef, useState } from "react";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, ImageOff } from "lucide-react";
 import useCachedImage from "@/frontend/lib/hooks/useCachedImage";
 import Image from "next/image";
 import ActionButton from "./ActionButton";
@@ -67,9 +67,17 @@ const ProjectCard = memo(({ project, setExpandedProjectId, index = 0 }) => {
     return (
         <div ref={cardRef} className={`w-[300px] h-[450px] group mx-auto relative bg-cover bg-center bg-transparent text-white flex flex-col rounded-2xl transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-12 scale-95'}`} style={{ transitionDelay: `${index * 100}ms` }}>
             <main className="relative bg-gradient-to-br h-full border-[1px] border-white/30 from-emerald-500/10 via-black/80 to-black/5 backdrop-blur-md rounded-2xl overflow-hidden transform group-hover:-translate-y-2 transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]">
-                {/* Cover Image - Cached */}
+                {/* Cover Image - Cached or Neutral Placeholder */}
                 <section role="img" aria-label="project image" className={`w-full h-[50%] relative overflow-hidden transition-all duration-500 ${isVisible ? 'opacity-100' : 'opacity-0'}`} style={{ transitionDelay: `${index * 100 + 200}ms` }}>
-                    {isLoadingImage ? (
+                    {!coverImageUrl ? (
+                        <div className="w-full h-full bg-neutral-900/90 border-b border-white/10 flex flex-col items-center justify-center gap-2 text-neutral-500">
+                            <ImageOff size={24} aria-hidden="true" />
+                            <span className="text-[11px] font-mono uppercase tracking-widest">No preview yet</span>
+                            <button aria-label={`View ${project.projTitle} project details`} onClick={handleExpand} className="absolute top-4 right-4 w-10 h-10 bg-white shadow-[0_0_10px_rgba(0,0,0,1)] backdrop-blur-sm rounded-full border border-blue-400/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:rotate-45" >
+                                <ExternalLink size={16} strokeWidth={3} className="text-black" aria-hidden="true" />
+                            </button>
+                        </div>
+                    ) : isLoadingImage ? (
                         <div className="absolute inset-0 flex items-center justify-center">
                             <div className="animate-spin rounded-full h-8 w-8 border-4 border-white border-t-transparent"></div>
                         </div>

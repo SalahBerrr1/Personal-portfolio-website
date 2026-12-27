@@ -171,17 +171,21 @@ const ExpandedProjectCard = memo(({ project, onClose, toolsMap }) => {
           )}
 
           {/* Categories */}
-          <section className={`flex flex-wrap items-center gap-2 transition-all duration-500 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"}`} style={{ transitionDelay: "460ms" }}>
-            <p className="text-[10px] font-mono tracking-[0.22em] uppercase text-white/30 w-full mb-1">
-              Categorie(s)
-            </p>
-            {categories}
-          </section>
+          {Array.isArray(project.projCategory) && project.projCategory.length > 0 && (
+            <section className={`flex flex-wrap items-center gap-2 transition-all duration-500 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"}`} style={{ transitionDelay: "460ms" }}>
+              <p className="text-[10px] font-mono tracking-[0.22em] uppercase text-white/30 w-full mb-1">
+                Categorie(s)
+              </p>
+              {categories}
+            </section>
+          )}
 
-          <section>
-            <p className="text-[10px] font-mono tracking-[0.22em] uppercase text-white/30 mb-3">Started in.. Ended in..</p>
-            <p className="text-sm font-bold tracking-[0.22em] uppercase text-white">{project.projPeriod}</p>
-          </section>
+          {project.projPeriod && (
+            <section>
+              <p className="text-[10px] font-mono tracking-[0.22em] uppercase text-white/30 mb-3">Started in.. Ended in..</p>
+              <p className="text-sm font-bold tracking-[0.22em] uppercase text-white">{project.projPeriod}</p>
+            </section>
+          )}
 
           {/* Description */}
           <section className={`border border-white/8 bg-white/[0.03] rounded-sm p-5 md:p-6 transition-all duration-600 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"}`} style={{ transitionDelay: "640ms" }}>
