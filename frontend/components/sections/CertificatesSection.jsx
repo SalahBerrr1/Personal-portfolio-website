@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import { Award, Expand, X } from "lucide-react";
+import { Award, Expand, ImageOff, X } from "lucide-react";
 import { certificates, certificatesTitle } from "@/data/certificates";
 import { Separator } from "../ui/UsedUis";
 
@@ -14,32 +14,54 @@ const TILT_CLASSES = [
   "rotate-[0.7deg]",
   "-rotate-[0.9deg]",
   "rotate-[0.5deg]",
+  "-rotate-[0.7deg]",
 ];
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea, input, select, video[controls], [tabindex]:not([tabindex="-1"])';
 
+const IS_DEV = process.env.NODE_ENV === "development";
+
+function isCleanValue(value) {
+  if (typeof value !== "string") return false;
+  const trimmed = value.trim();
+  if (!trimmed) return false;
+  return !/\[[^\]]+\]/.test(trimmed);
+}
+
 export default function CertificatesSection() {
   const [activeIndex, setActiveIndex] = useState(null);
   const [zoomedMedia, setZoomedMedia] = useState(null);
+  const [missingImages, setMissingImages] = useState(() => new Set());
 
   const modalRef = useRef(null);
   const closeBtnRef = useRef(null);
   const frameRefs = useRef([]);
   const lastOpenedIndexRef = useRef(null);
 
+  const markImageMissing = useCallback((imagePath) => {
+    setMissingImages((prev) => {
+      if (prev.has(imagePath)) return prev;
+      const next = new Set(prev);
+      next.add(imagePath);
+      return next;
+    });
+  }, []);
+
   const visibleCertificates = useMemo(() => {
-    const isDev = process.env.NODE_ENV === "development";
     return (certificates || []).filter((cert) => {
-      if (!cert || typeof cert.image !== "string" || !cert.image.trim()) {
+      if (!cert || !isCleanValue(cert.image)) {
         return false;
       }
-      if (cert.sample && !isDev) {
+      if (cert.sample && !IS_DEV) {
+        return false;
+      }
+      if (!IS_DEV && missingImages.has(cert.image)) {
         return false;
       }
       return true;
     });
-  }, []);
+  }, [missingImages]);
 
   const openModal = useCallback((index) => {
     lastOpenedIndexRef.current = index;
@@ -81,7 +103,6 @@ export default function CertificatesSection() {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    // Move focus inside the modal when it opens
     const focusTimer = setTimeout(() => {
       closeBtnRef.current?.focus();
     }, 0);
@@ -110,7 +131,6 @@ export default function CertificatesSection() {
         }
       }
 
-      // Keep Tab focus trapped inside the modal
       if (e.key === "Tab" && modalRef.current) {
         const focusables = modalRef.current.querySelectorAll(FOCUSABLE_SELECTOR);
         if (focusables.length === 0) return;
@@ -119,12 +139,18 @@ export default function CertificatesSection() {
         const last = focusables[focusables.length - 1];
 
         if (e.shiftKey) {
-          if (document.activeElement === first || !modalRef.current.contains(document.activeElement)) {
+          if (
+            document.activeElement === first ||
+            !modalRef.current.contains(document.activeElement)
+          ) {
             e.preventDefault();
             last.focus();
           }
         } else {
-          if (document.activeElement === last || !modalRef.current.contains(document.activeElement)) {
+          if (
+            document.activeElement === last ||
+            !modalRef.current.contains(document.activeElement)
+          ) {
             e.preventDefault();
             first.focus();
           }
@@ -147,15 +173,27 @@ export default function CertificatesSection() {
 
   const activeCert =
     activeIndex !== null ? visibleCertificates[activeIndex] : null;
+  const activeCertMissing = activeCert
+    ? missingImages.has(activeCert.image)
+    : false;
 
   const activeMedia = (activeCert?.media || []).filter(
-    (m) => m && typeof m.src === "string" && m.src.trim() !== ""
+    (m) => m && isCleanValue(m.src)
   );
 
-  const subtitleParts = [activeCert?.issuer, activeCert?.date]
-    .map((v) => (typeof v === "string" ? v.trim() : ""))
-    .filter(Boolean);
-  const subtitle = subtitleParts.join(" · ");
+  const cleanType = isCleanValue(activeCert?.type) ? activeCert.type.trim() : "";
+  const cleanTitle = isCleanValue(activeCert?.title)
+    ? activeCert.title.trim()
+    : "";
+  const cleanIssuer = isCleanValue(activeCert?.issuer)
+    ? activeCert.issuer.trim()
+    : "";
+  const cleanDate = isCleanValue(activeCert?.date) ? activeCert.date.trim() : "";
+  const cleanDescription = isCleanValue(activeCert?.description)
+    ? activeCert.description.trim()
+    : "";
+
+  const subtitle = [cleanIssuer, cleanDate].filter(Boolean).join(" · ");
 
   const modalPortal =
     typeof document !== "undefined" && activeCert
@@ -164,7 +202,7 @@ export default function CertificatesSection() {
             onClick={closeModal}
             role="dialog"
             aria-modal="true"
-            aria-label={activeCert.title || activeCert.alt || "Certificate details"}
+            aria-label={cleanTitle || activeCert.alt || "Certificate details"}
             className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-6"
           >
             {/* Single Centered Box */}
@@ -186,36 +224,47 @@ export default function CertificatesSection() {
 
               {/* LEFT (~60% desktop, top on mobile): Full Uncropped Certificate */}
               <div className="relative w-full lg:w-[60%] h-[36vh] sm:h-[44vh] lg:h-auto lg:min-h-[540px] shrink-0 bg-black/90 border-b lg:border-b-0 lg:border-r border-white/10 flex items-center justify-center p-4 sm:p-6">
-                <div className="relative w-full h-full">
-                  <Image
-                    src={activeCert.image}
-                    alt={activeCert.alt || activeCert.title || "Certificate"}
-                    fill
-                    unoptimized={activeCert.image.toLowerCase().endsWith(".svg")}
-                    sizes="(max-width: 1024px) 95vw, 60vw"
-                    quality={90}
-                    priority
-                    className="object-contain"
-                  />
-                </div>
+                {activeCertMissing ? (
+                  <div className="flex flex-col items-center justify-center gap-3 text-neutral-500 text-center px-6">
+                    <ImageOff className="w-8 h-8" aria-hidden="true" />
+                    <p className="text-xs font-mono uppercase tracking-[0.2em]">
+                      Image coming soon
+                    </p>
+                    <p className="text-[11px] font-mono text-neutral-600">
+                      {activeCert.image}
+                    </p>
+                  </div>
+                ) : (
+                  <div className="relative w-full h-full">
+                    <Image
+                      src={activeCert.image}
+                      alt={activeCert.alt || cleanTitle || "Certificate"}
+                      fill
+                      unoptimized={activeCert.image.toLowerCase().endsWith(".svg")}
+                      sizes="(max-width: 1024px) 95vw, 60vw"
+                      quality={90}
+                      priority
+                      onError={() => markImageMissing(activeCert.image)}
+                      className="object-contain"
+                    />
+                  </div>
+                )}
               </div>
 
               {/* RIGHT (~40% desktop, bottom on mobile): Scrollable Details + Fixed Prev/Next */}
               <div className="w-full lg:w-[40%] flex flex-col min-h-0 flex-1 bg-[#0a0a0a]">
-                {/* Scrollable Content */}
                 <div className="flex-1 overflow-y-auto custom-scrollbar p-5 sm:p-6 space-y-5 text-left">
-                  {/* Type, Title, Subtitle */}
-                  {(activeCert.type || activeCert.title || subtitle) && (
+                  {(cleanType || cleanTitle || subtitle) && (
                     <div className="space-y-2 pr-8">
-                      {activeCert.type && (
+                      {cleanType && (
                         <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-white/[0.08] border border-white/20 text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
-                          {activeCert.type}
+                          {cleanType}
                         </span>
                       )}
 
-                      {activeCert.title && (
+                      {cleanTitle && (
                         <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-snug">
-                          {activeCert.title}
+                          {cleanTitle}
                         </h3>
                       )}
 
@@ -227,10 +276,9 @@ export default function CertificatesSection() {
                     </div>
                   )}
 
-                  {/* Description */}
-                  {activeCert.description && (
+                  {cleanDescription && (
                     <p className="text-sm text-neutral-300 leading-relaxed">
-                      {activeCert.description}
+                      {cleanDescription}
                     </p>
                   )}
 
@@ -240,6 +288,9 @@ export default function CertificatesSection() {
                       {activeMedia.map((item, idx) => {
                         const isVideo = item.kind === "video";
                         const isSvg = item.src.toLowerCase().endsWith(".svg");
+                        const cleanCaption = isCleanValue(item.caption)
+                          ? item.caption.trim()
+                          : "";
 
                         return (
                           <figure key={`${item.src}-${idx}`} className="space-y-1.5">
@@ -260,7 +311,7 @@ export default function CertificatesSection() {
                               >
                                 <Image
                                   src={item.src}
-                                  alt={item.alt || item.caption || "Extra media"}
+                                  alt={item.alt || cleanCaption || "Extra media"}
                                   fill
                                   unoptimized={isSvg}
                                   sizes="(max-width: 1024px) 90vw, 35vw"
@@ -272,9 +323,9 @@ export default function CertificatesSection() {
                               </button>
                             )}
 
-                            {item.caption && (
+                            {cleanCaption && (
                               <figcaption className="text-xs text-neutral-400 leading-snug">
-                                {item.caption}
+                                {cleanCaption}
                               </figcaption>
                             )}
                           </figure>
@@ -344,7 +395,7 @@ export default function CertificatesSection() {
                     />
                   </div>
 
-                  {zoomedMedia.caption && (
+                  {isCleanValue(zoomedMedia.caption) && (
                     <p
                       onClick={(e) => e.stopPropagation()}
                       className="text-xs sm:text-sm text-neutral-300 text-center max-w-2xl"
@@ -375,16 +426,17 @@ export default function CertificatesSection() {
           </h2>
         </header>
 
-        {/* Gallery Wall Grid: 3 Desktop, 2 Tablet, 1 Mobile */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 items-center justify-items-center w-full">
+        {/* Gallery Wall: 3 Desktop, 2 Tablet, 1 Mobile — Last Row Centered */}
+        <div className="flex flex-wrap justify-center items-center gap-x-8 gap-y-12 w-full">
           {visibleCertificates.map((cert, index) => {
             const tiltClass = TILT_CLASSES[index % TILT_CLASSES.length];
             const isSvg = cert.image.toLowerCase().endsWith(".svg");
+            const isMissing = missingImages.has(cert.image);
 
             return (
               <div
                 key={`${cert.image}-${index}`}
-                className="flex flex-col items-center w-full max-w-[340px]"
+                className="flex flex-col items-center w-full sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.35rem)] max-w-[340px]"
               >
                 {/* Small Wall Nail & Hanging String */}
                 <div
@@ -421,15 +473,30 @@ export default function CertificatesSection() {
                   <div className="p-[7px] sm:p-[9px] bg-[#171412] border border-white/15 rounded-[2px] shadow-[0_22px_42px_-8px_rgba(0,0,0,0.95),0_8px_18px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.1)] group-hover:shadow-[0_30px_56px_-8px_rgba(0,0,0,0.98),0_12px_24px_rgba(0,0,0,0.85)] transition-shadow duration-300">
                     <div className="p-3 sm:p-4 bg-[#f3efe6] shadow-[inset_0_1px_5px_rgba(0,0,0,0.2)]">
                       <div className="bg-white border border-black/10 overflow-hidden flex items-center justify-center">
-                        <Image
-                          src={cert.image}
-                          alt={cert.alt || cert.title || `Certificate ${index + 1}`}
-                          width={800}
-                          height={800}
-                          unoptimized={isSvg}
-                          sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw"
-                          className="block max-w-full max-h-[290px] sm:max-h-[320px] w-auto h-auto object-contain"
-                        />
+                        {isMissing ? (
+                          <div className="w-[240px] sm:w-[260px] aspect-[4/3] bg-neutral-100 flex flex-col items-center justify-center gap-2 px-4 text-center text-neutral-500">
+                            <ImageOff className="w-5 h-5 text-neutral-400" aria-hidden="true" />
+                            <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-neutral-600">
+                              Image coming soon
+                            </span>
+                            {isCleanValue(cert.title) && (
+                              <span className="text-[11px] text-neutral-500 line-clamp-2">
+                                {cert.title}
+                              </span>
+                            )}
+                          </div>
+                        ) : (
+                          <Image
+                            src={cert.image}
+                            alt={cert.alt || cert.title || `Certificate ${index + 1}`}
+                            width={800}
+                            height={800}
+                            unoptimized={isSvg}
+                            onError={() => markImageMissing(cert.image)}
+                            sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 30vw"
+                            className="block max-w-full max-h-[290px] sm:max-h-[320px] w-auto h-auto object-contain"
+                          />
+                        )}
                       </div>
                     </div>
                   </div>
