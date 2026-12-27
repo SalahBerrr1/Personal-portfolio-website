@@ -4,7 +4,6 @@ import About from "@/frontend/components/sections/AboutSection";
 import CertificatesSection from "@/frontend/components/sections/CertificatesSection";
 import ContactSection from "@/frontend/components/sections/ContactSection";
 import Hello from "@/frontend/components/sections/HelloSection";
-import LanguagesSection from "@/frontend/components/sections/LanguagesSection";
 import LinkedInSection from "@/frontend/components/sections/LinkedInSection";
 import Media from "@/frontend/components/sections/MediaSection";
 import Project from "@/frontend/components/sections/ProjectsSection";
@@ -56,13 +55,6 @@ export default function HomeContent() {
           <CertificatesSection />
         </ErrorBoundary>
       </div>
-
-      <div id="languages" className="w-full grid content-center justify-items-center">
-        <ErrorBoundary componentName="Languages" fallback={<MediumPriorityFallback componentName="Languages Section" />}>
-          <LanguagesSection />
-        </ErrorBoundary>
-      </div>
-      <Separator />
 
       <div id="contact" className="w-full grid content-center justify-items-center">
         <ErrorBoundary componentName="Contact" fallback={<MediumPriorityFallback componentName="Contact Section" />}>

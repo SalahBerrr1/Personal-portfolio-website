@@ -101,23 +101,74 @@ export const profile = {
     education: "State Engineering Degree in Data Science — Badji Mokhtar Univ.",
   },
 
-  // Languages Section — Set cefr to "A1" | "A2" | "B1" | "B2" | "C1" | "C2" to fill the 6-box bar
+  // Languages Section
   languagesTitle: "Languages",
   languages: [
     {
       name: "Arabic",
       level: "Native",
-      cefr: "C2",
+      percent: 100,
     },
     {
       name: "English",
-      level: "Fluent",
-      cefr: "C1",
+      level: "C1",
+      percent: 83,
     },
     {
       name: "French",
-      level: "Advanced",
-      cefr: "B1",
+      level: "B1",
+      percent: 50,
+    },
+  ],
+
+  // Education (shown below Languages in the About left column)
+  education: {
+    title: "Education",
+    degree: "Engineering degree in Data Science",
+    institution: "Université Badji Mokhtar, Annaba",
+    period: "2022 – 2027 (expected)",
+  },
+
+  // Services list (shown in About right column)
+  servicesHeader: {
+    title: "What I build",
+    subtitle: "From data and models to deployed apps.",
+  },
+  services: [
+    {
+      number: "01",
+      title: "LLM Applications",
+      tech: "Groq · Python · Prompt Engineering",
+      projectLabel: "Dash",
+      projectId: "1",
+      previewImage:
+        "https://res.cloudinary.com/dt0lqljrx/image/upload/f_auto,q_auto/v1782004978/dashFiPost_ptxatu.webp",
+    },
+    {
+      number: "02",
+      title: "Machine Learning & Forecasting",
+      tech: "LightGBM · XGBoost · scikit-learn",
+      projectLabel: "SATIM Forecasting",
+      projectId: "8",
+      previewImage: "",
+    },
+    {
+      number: "03",
+      title: "Computer Vision",
+      tech: "TensorFlow · CNNs · MediaPipe",
+      projectLabel: "Emotion Detection",
+      projectId: "5",
+      previewImage:
+        "https://res.cloudinary.com/dt0lqljrx/image/upload/f_auto,q_auto/v1777745742/ndhk2_lkmtj4.webp",
+    },
+    {
+      number: "04",
+      title: "Full-Stack Web Apps",
+      tech: "Next.js · FastAPI · PostgreSQL · Supabase",
+      projectLabel: "OSCAR",
+      projectId: "3",
+      previewImage:
+        "https://res.cloudinary.com/dt0lqljrx/image/upload/f_auto,q_auto/v1777742596/oscar_fwrclh.webp",
     },
   ],
 };

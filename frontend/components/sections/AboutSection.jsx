@@ -1,47 +1,35 @@
 "use client";
+import { useState, useMemo, useCallback } from "react";
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import { profile } from "@/data/profile";
+import { getProjectById } from "@/frontend/lib/data/projects";
+import { createToolsMap } from "@/frontend/lib/data/tools";
 import useAboutData from "@/frontend/lib/hooks/useAboutData";
 import LoadingError from "../ui/LoadingError";
 import useCachedImages from "@/frontend/lib/hooks/useCachedImages";
 import { AboutSkeleton } from "../skeletons/Skeleton";
-
-const services = [
-  {
-    number: "01",
-    title: "Deep Learning & Computer Vision",
-    details: "TensorFlow · CNNs · MediaPipe",
-    image:
-      "https://images.unsplash.com/photo-1664447972862-e26efc5b709f?auto=format&fit=crop&w=1200&q=80",
-  },
-  {
-    number: "02",
-    title: "LLMs & AI Reporting Systems",
-    details: "Groq · Python · Automated Insights",
-    image:
-      "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80",
-  },
-  {
-    number: "03",
-    title: "Data Pipelines & Systems Engineering",
-    details: "FastAPI · PostgreSQL · OR-Tools",
-    image:
-      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
-  },
-  {
-    number: "04",
-    title: "End-to-End AI & Real-Time Web Apps",
-    details: "Next.js · Supabase · Tailwind CSS",
-    image:
-      "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
-  },
-];
-
-const serviceCardClassName =
-  "group relative overflow-hidden flex flex-col justify-between text-left p-6 sm:p-8 min-h-[148px] sm:min-h-[168px] rounded-2xl bg-black border border-white/20 hover:border-white/60 hover:-translate-y-1 shadow-[0_8px_30px_rgba(0,0,0,0.5)] transition-all duration-300";
+import ExpandedProjectCard from "../ui/ExpandedProjectCard";
+import AboutSidebar from "./AboutSidebar";
 
 export default function About() {
   const { personal, tools, isLoading, error } = useAboutData();
   const { items: cachedTools, isLoading: isLoadingTools } = useCachedImages(tools, "iconUrl", { forceRefresh: false, maxWidth: 100 });
+  const [selectedProject, setSelectedProject] = useState(null);
+
+  const toolsMap = useMemo(() => createToolsMap(tools || []), [tools]);
+
+  const handleOpenProject = useCallback(async (projectId) => {
+    if (!projectId) return;
+    const project = await getProjectById(projectId);
+    if (project) {
+      setSelectedProject(project);
+    }
+  }, []);
+
+  const handleCloseProject = useCallback(() => {
+    setSelectedProject(null);
+  }, []);
 
   const isLoadingTotal = isLoading || isLoadingTools;
 
@@ -57,68 +45,106 @@ export default function About() {
     return null;
   }
 
+  const services = profile.services || [];
+
   return (
-    <section id="about" className="relative w-full py-10 px-6 grid content-center justify-items-center gap-7" aria-label="About Me Section">
+    <section
+      id="about"
+      className="relative w-full bg-black  py-16 sm:py-20 px-6"
+      aria-label="About Me Section"
+    >
+      <div className="w-full grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-12 lg:gap-16 items-stretch">
+        {/* Left Column: Languages, Education, Description, Scrolling Logo Strip */}
+        <div className="order-2 lg:order-1 min-w-0 w-full h-full flex flex-col">
+          <AboutSidebar cachedTools={cachedTools || []} />
+        </div>
 
-      {/* Services Grid — 2 per row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 w-full">
-        {services.map((service) => (
-          <article key={service.number} className={serviceCardClassName}>
-            {/* Subtle background image */}
-            <Image
-              src={service.image}
-              alt=""
-              fill
-              sizes="(max-width: 640px) 100vw, 50vw"
-              className="object-cover opacity-100 group-hover:opacity-35 group-hover:scale-105 transition-all duration-500 pointer-events-none select-none"
-            />
-            {/* Dark gradient overlay for clear text contrast */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/75 to-black/55 pointer-events-none"
-            />
+        {/* Right Column: What I build + 4 Service Rows */}
+        <div className="order-1 lg:order-2 min-w-0 w-full h-full flex flex-col">
+          {services.length > 0 && (
+            <div className="w-full h-full flex flex-col justify-between gap-6">
+              <header className="space-y-1.5 text-left shrink-0">
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
+                  {profile.servicesHeader?.title || "What I build"}
+                </h2>
+                <p className="text-sm sm:text-base text-neutral-400">
+                  {profile.servicesHeader?.subtitle || "From data and models to deployed apps."}
+                </p>
+              </header>
 
-            <span className="relative z-10 text-xs font-mono tracking-[0.2em] text-neutral-400 group-hover:text-white/80 transition-colors">
-              {service.number}
-            </span>
-            <div className="relative z-10 space-y-2 pt-4">
-              <h3 className="text-lg sm:text-xl lg:text-2xl font-bold tracking-tight text-white leading-snug">
-                {service.title}
-              </h3>
-              <p className="text-xs sm:text-sm font-medium text-neutral-300 group-hover:text-white/90 transition-colors">
-                {service.details}
-              </p>
+              <ul className="w-full flex-1 flex flex-col justify-between divide-y divide-white/10 border-y border-white/10">
+                {services.map((service) => (
+                  <li
+                    key={service.number}
+                    className="flex-1 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-5"
+                  >
+                    {/* Number + Title + Tech line */}
+                    <div className="flex items-start gap-3.5 min-w-0">
+                      <span className="text-xs font-mono tracking-[0.16em] text-neutral-500 pt-1 shrink-0">
+                        {service.number}
+                      </span>
+                      <div className="space-y-1 min-w-0">
+                        <h3 className="text-base sm:text-lg font-semibold tracking-tight text-white leading-snug">
+                          {service.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-neutral-400">
+                          {service.tech}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* 200x90px Project Preview Button (full width on mobile) */}
+                    <button
+                      type="button"
+                      onClick={() => handleOpenProject(service.projectId)}
+                      aria-label={`Open ${service.projectLabel} project`}
+                      className="group relative w-full sm:w-[200px] h-[90px] shrink-0 rounded-xl overflow-hidden border border-white/20 hover:border-white/60 bg-neutral-950 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors duration-200"
+                    >
+                      {service.previewImage && (
+                        <Image
+                          src={service.previewImage}
+                          alt=""
+                          fill
+                          sizes="(max-width: 640px) 100vw, 200px"
+                          className="object-cover brightness-75 group-hover:brightness-100 group-hover:scale-105 transition-all duration-300 ease-out motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                        />
+                      )}
+
+                      {/* Dark overlay for text legibility */}
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/25 group-hover:from-black/70 group-hover:via-black/25 group-hover:to-black/10 transition-colors duration-300"
+                      />
+
+                      {/* Project Name + Arrow on top */}
+                      <span className="relative z-10 w-full h-full p-3 flex items-end justify-between gap-2 text-white">
+                        <span className="text-xs sm:text-sm font-semibold leading-tight drop-shadow">
+                          {service.projectLabel}
+                        </span>
+                        <ArrowUpRight
+                          size={16}
+                          strokeWidth={2.25}
+                          className="shrink-0 text-white/90 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200 motion-reduce:transition-none"
+                          aria-hidden="true"
+                        />
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </article>
-        ))}
+          )}
+        </div>
       </div>
 
-      {/* Tools & Technologies */}
-      {cachedTools && cachedTools.length > 0 && (
-        <section className="overflow-hidden rounded-lg whitespace-nowrap w-full py-3 border-[1px] border-white" aria-label="List of tools" role="list">
-          <article className='inline-flex gap-4 animate-scroll-reverse' style={{ animationDuration: `${cachedTools.length * 1.5}s` }}>
-            {/* First set of tools */}
-            {cachedTools.map((tool, index) => (
-              <div key={`tool-1-${index}`} role="img" aria-label={`${tool.toolName} icon`} className='rounded-lg w-[50px] h-[50px] bg-gray-100 border-[1px] border-white flex items-center justify-center p-1 transition-all duration-500 ease-out group hover:scale-[1.4] hover:bg-black flex-shrink-0'>
-                <img src={tool.cachedImageUrl} alt={`${tool.name} icon`} loading="lazy" className="w-full h-full object-contain group-hover:opacity-[0.3] transition-opacity duration-300" />
-                <span className="text-xs text-emerald-950 bg-gray-100 p-1 rounded-sm absolute hidden group-hover:block shadow-[0_0_10px_#000000]">
-                  {tool.name}
-                </span>
-              </div>
-            ))}
-            {/* Duplicate set for seamless loop */}
-            {cachedTools.map((tool, index) => (
-              <div key={`tool-2-${index}`} role="img" aria-label={`${tool.toolName} icon`} className='rounded-lg w-[50px] h-[50px] bg-gray-100 border-[1px] border-white flex items-center justify-center p-1 transition-all duration-500 ease-out group hover:scale-[1.4] hover:bg-black flex-shrink-0'>
-                <img src={tool.cachedImageUrl} alt={`${tool.name} icon`} loading="lazy" className="w-full h-full object-contain group-hover:opacity-[0.3] transition-opacity duration-300" />
-                <span className="text-xs text-emerald-950 bg-gray-100 p-1 rounded-sm absolute hidden group-hover:block shadow-[0_0_10px_#000000]">
-                  {tool.name}
-                </span>
-              </div>
-            ))}
-          </article>
-        </section>
+      {/* Expanded Project Modal when clicking any project button */}
+      {selectedProject && (
+        <ExpandedProjectCard
+          project={selectedProject}
+          onClose={handleCloseProject}
+          toolsMap={toolsMap}
+        />
       )}
-
     </section>
   );
 }

@@ -212,12 +212,6 @@ export default function Hello() {
                     </div>
                 </div>
             </div>
-
-            {profile.description && (
-                <p className="relative z-10 text-base sm:text-lg md:text-xl w-full text-center text-gray-300 leading-relaxed pt-2">
-                    {profile.description}
-                </p>
-            )}
         </section>
     );
 }
