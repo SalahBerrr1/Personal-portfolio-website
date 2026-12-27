@@ -100,4 +100,24 @@ export const profile = {
     ],
     education: "State Engineering Degree in Data Science — Badji Mokhtar Univ.",
   },
+
+  // Languages Section — Set cefr to "A1" | "A2" | "B1" | "B2" | "C1" | "C2" to fill the 6-box bar
+  languagesTitle: "Languages",
+  languages: [
+    {
+      name: "Arabic",
+      level: "Native",
+      cefr: "C2",
+    },
+    {
+      name: "English",
+      level: "Fluent",
+      cefr: "C1",
+    },
+    {
+      name: "French",
+      level: "Advanced",
+      cefr: "B1",
+    },
+  ],
 };
