@@ -1,8 +1,7 @@
 // data/certificates.js
 // Put your certificate WebP files in: public/images/certificates/
-// Empty fields or [placeholder] values are automatically hidden.
-// Items whose image file does not exist yet show "Image coming soon" in development
-// and are hidden automatically in production.
+// Until a file exists, a placeholder frame is shown in development only
+// and hidden automatically in production.
 
 export const certificatesTitle = "Certificates & Attestations";
 
@@ -14,27 +13,58 @@ export const certificates = [
     title: "ESAA Innovation Marathon",
     issuer: "ESAA",
     date: "Nov 2026",
-    description: "1st place out of 12 teams.",
+    description:
+      "First edition of the marathon, 18–19 November 2026. Joined ideation workshops, built a project as a team and presented it to the jury. We won 1st place out of 12 teams.",
+    verifyUrl: "",
     media: [],
   },
   {
-    image: "/images/certificates/nocode-hack.webp",
-    alt: "NoCode Hack certificate",
+    image: "/images/certificates/internship.webp",
+    alt: "Data Science Internship certificate",
     type: "",
-    title: "NoCode Hack",
-    issuer: "[issuer]",
+    title: "Data Science Internship",
+    issuer: "SARL EPG Annaba",
+    date: "Apr 2026",
+    description:
+      "Data science internship at SARL EPG in Annaba, from 12 to 21 April 2026.",
+    verifyUrl: "",
+    media: [],
+  },
+  {
+    image: "/images/certificates/web-design.webp",
+    alt: "Responsive Web Design certification",
+    type: "",
+    title: "Responsive Web Design",
+    issuer: "freeCodeCamp",
+    date: "May 2026",
+    description:
+      "freeCodeCamp developer certification earned in May 2026, covering HTML, CSS and responsive web design.",
+    verifyUrl:
+      "https://freecodecamp.org/certification/fcc-6afc2442-f123-41b3-9a2d-0ae09e09c70c/responsive-web-design-v9",
+    media: [],
+  },
+  {
+    image: "/images/certificates/nocode.webp",
+    alt: "NoCode Hack, 2nd Edition certificate",
+    type: "",
+    title: "NoCode Hack, 2nd Edition",
+    issuer: "Procery",
     date: "Oct 2026",
-    description: "4th place with HelFi, a wildfire response platform.",
+    description:
+      "African edition at the Annaba Innovation Center, 30 September to 3 October 2026. Our team built HelFi, a wildfire response platform, in Bubble and placed 4th. I built the public citizen pages and designed the logo.",
+    verifyUrl: "",
     media: [],
   },
   {
     image: "/images/certificates/devfest.webp",
-    alt: "DevFest Algiers Hackathon certificate",
+    alt: "DevFest Algiers certificate",
     type: "",
-    title: "DevFest Algiers Hackathon",
-    issuer: "[issuer]",
-    date: "2026",
-    description: "Payment volume forecasting for the SATIM challenge.",
+    title: "DevFest Algiers",
+    issuer: "GDG Algiers",
+    date: "Dec 2026",
+    description:
+      "DevFest 2026 at ESI Algiers, 10–12 December. Our team worked on the SATIM challenge: forecasting electronic payment volumes to warn operators before traffic spikes.",
+    verifyUrl: "",
     media: [],
   },
   {
@@ -42,29 +72,11 @@ export const certificates = [
     alt: "BitHack 2.0 certificate",
     type: "",
     title: "BitHack 2.0",
-    issuer: "OSCA Club",
+    issuer: "Badji Mokhtar University, OSCA",
     date: "Dec 2026",
-    description: "Built CampusFlow, a university management platform.",
-    media: [],
-  },
-  {
-    image: "/images/certificates/web-design.webp",
-    alt: "Responsive Web Design Certification",
-    type: "",
-    title: "Responsive Web Design Certification",
-    issuer: "[issuer]",
-    date: "[date]",
-    description: "HTML, CSS and responsive design.",
-    media: [],
-  },
-  {
-    image: "/images/certificates/spss.webp",
-    alt: "Practical SPSS certificate",
-    type: "",
-    title: "Practical SPSS",
-    issuer: "[issuer]",
-    date: "[date]",
-    description: "Hands-on statistical analysis.",
+    description:
+      "48-hour hackathon by OSCA Club, 3–6 December 2026. With team Engineers, I worked on CampusFlow, a platform for university timetables, QR attendance and course resources.",
+    verifyUrl: "",
     media: [],
   },
   {
@@ -72,9 +84,23 @@ export const certificates = [
     alt: "Cybersecurity & AI Masterclass certificate",
     type: "",
     title: "Cybersecurity & AI Masterclass",
-    issuer: "[issuer]",
-    date: "[date]",
-    description: "Certificate of participation.",
+    issuer: "Badji Mokhtar University, Erasmus+",
+    date: "Dec 2026",
+    description:
+      "Masterclass in cybersecurity and AI, 10–17 December 2026, under the Erasmus+ programme, led by Dr Fériel Bouakkaz and Dr Djallel Dilmi (Efrei, France).",
+    verifyUrl: "",
+    media: [],
+  },
+  {
+    image: "/images/certificates/spss-en.webp",
+    alt: "Statistical Analysis Using SPSS certificate",
+    type: "",
+    title: "Statistical Analysis Using SPSS",
+    issuer: "White Bridge Academy",
+    date: "Sep 2023",
+    description:
+      "Virtual training course on statistical analysis using SPSS, 1–30 September 2023, supervised by Dr Guerrouf Salah.",
+    verifyUrl: "",
     media: [],
   },
 ];

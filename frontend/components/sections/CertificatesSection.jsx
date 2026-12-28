@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import { Award, Expand, ImageOff, X } from "lucide-react";
+import { ArrowUpRight, Award, Expand, ImageOff, X } from "lucide-react";
 import { certificates, certificatesTitle } from "@/data/certificates";
 import { Separator } from "../ui/UsedUis";
 
@@ -192,6 +192,9 @@ export default function CertificatesSection() {
   const cleanDescription = isCleanValue(activeCert?.description)
     ? activeCert.description.trim()
     : "";
+  const cleanVerifyUrl = isCleanValue(activeCert?.verifyUrl)
+    ? activeCert.verifyUrl.trim()
+    : "";
 
   const subtitle = [cleanIssuer, cleanDate].filter(Boolean).join(" · ");
 
@@ -280,6 +283,25 @@ export default function CertificatesSection() {
                     <p className="text-sm text-neutral-300 leading-relaxed">
                       {cleanDescription}
                     </p>
+                  )}
+
+                  {cleanVerifyUrl && (
+                    <div className="pt-1">
+                      <a
+                        href={cleanVerifyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-black hover:bg-neutral-200 text-xs sm:text-sm font-semibold transition-colors"
+                      >
+                        <span>Verify</span>
+                        <ArrowUpRight
+                          size={15}
+                          strokeWidth={2.25}
+                          className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          aria-hidden="true"
+                        />
+                      </a>
+                    </div>
                   )}
 
                   {/* Extra Media (Photos & Videos) */}
@@ -470,7 +492,7 @@ export default function CertificatesSection() {
                   aria-label={cert.alt || cert.title || `View certificate ${index + 1}`}
                   className={`group relative inline-block max-w-full cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[2px] transition-all duration-300 ease-out hover:rotate-0 hover:-translate-y-2 motion-reduce:rotate-0 motion-reduce:hover:translate-y-0 motion-reduce:transition-none ${tiltClass}`}
                 >
-                  <div className="p-[7px] sm:p-[9px] bg-[#171412] border border-white/15 rounded-[2px] shadow-[0_22px_42px_-8px_rgba(0,0,0,0.95),0_8px_18px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.1)] group-hover:shadow-[0_30px_56px_-8px_rgba(0,0,0,0.98),0_12px_24px_rgba(0,0,0,0.85)] transition-shadow duration-300">
+                  <div className="relative p-[7px] sm:p-[9px] bg-[#171412] border border-white/15 rounded-[2px] shadow-[0_22px_42px_-8px_rgba(0,0,0,0.95),0_8px_18px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.1)] group-hover:shadow-[0_30px_56px_-8px_rgba(0,0,0,0.98),0_12px_24px_rgba(0,0,0,0.85)] transition-shadow duration-300 overflow-hidden">
                     <div className="p-3 sm:p-4 bg-[#f3efe6] shadow-[inset_0_1px_5px_rgba(0,0,0,0.2)]">
                       <div className="bg-white border border-black/10 overflow-hidden flex items-center justify-center">
                         {isMissing ? (
@@ -499,6 +521,23 @@ export default function CertificatesSection() {
                         )}
                       </div>
                     </div>
+
+                    {/* Hover Title Overlay */}
+                    {isCleanValue(cert.title) && (
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 px-4 pt-8 pb-3.5 bg-gradient-to-t from-black/95 via-black/80 to-transparent text-left opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 motion-reduce:transition-none"
+                      >
+                        <p className="text-sm sm:text-base font-semibold text-white leading-snug drop-shadow">
+                          {cert.title}
+                        </p>
+                        {(isCleanValue(cert.issuer) || isCleanValue(cert.date)) && (
+                          <p className="text-[11px] text-neutral-300 mt-0.5 truncate">
+                            {[cert.issuer, cert.date].filter(isCleanValue).join(" · ")}
+                          </p>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </button>
               </div>

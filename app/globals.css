@@ -320,3 +320,148 @@ a {
     transform: translateY(0);
   }
 }
+
+@keyframes textFlash {
+  0%, 100% {
+    text-shadow: 0 0 2px rgba(255, 255, 255, 0.15);
+  }
+  50% {
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.9), 0 0 24px rgba(255, 255, 255, 0.45);
+  }
+}
+
+@keyframes boxFlash {
+  0%, 100% {
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.75), 0 0 28px rgba(255, 255, 255, 0.3);
+  }
+}
+
+.animate-text-flash {
+  animation: textFlash 2.4s ease-in-out infinite;
+}
+
+.animate-box-flash {
+  animation: boxFlash 2.4s ease-in-out infinite;
+}
+
+@keyframes salaWave {
+  0%, 100% {
+    transform: translateY(0px) rotate(-3deg);
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.2));
+  }
+  20% {
+    transform: translateY(-4px) rotate(5deg);
+    filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.55));
+  }
+  40% {
+    transform: translateY(-2px) rotate(-4deg);
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.35));
+  }
+  60% {
+    transform: translateY(-5px) rotate(4deg);
+    filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.55));
+  }
+  80% {
+    transform: translateY(-1px) rotate(-2deg);
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.25));
+  }
+}
+
+.animate-sala-wave {
+  transform-origin: bottom center;
+  animation: salaWave 2.8s ease-in-out infinite;
+}
+
+@keyframes handWave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  15% {
+    transform: rotate(14deg);
+  }
+  30% {
+    transform: rotate(-10deg);
+  }
+  45% {
+    transform: rotate(12deg);
+  }
+  60% {
+    transform: rotate(-6deg);
+  }
+  75% {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-hand-wave {
+  transform-origin: 79% 74%;
+  animation: handWave 2.4s ease-in-out infinite;
+}
+
+@keyframes salaBody {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scaleY(1);
+  }
+  25% {
+    transform: translateY(-2px) rotate(-1.2deg) scaleY(1.015);
+  }
+  50% {
+    transform: translateY(-1px) rotate(0.4deg) scaleY(1.005);
+  }
+  75% {
+    transform: translateY(-2.5px) rotate(1.3deg) scaleY(1.018);
+  }
+}
+
+.animate-sala-body {
+  transform-origin: 50% 96%;
+  animation: salaBody 3.8s ease-in-out infinite;
+}
+
+@keyframes salaHead {
+  0%, 100% {
+    transform: rotate(0deg) translateY(0px);
+  }
+  20% {
+    transform: rotate(-3.5deg) translateY(-0.5px);
+  }
+  50% {
+    transform: rotate(2.8deg) translateY(0.5px);
+  }
+  75% {
+    transform: rotate(-1.5deg) translateY(-0.5px);
+  }
+}
+
+.animate-sala-head {
+  transform-origin: 46% 61%;
+  animation: salaHead 4.4s ease-in-out infinite;
+}
+
+@keyframes bubbleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-bubble-float {
+  animation: bubbleFloat 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-text-flash,
+  .animate-box-flash,
+  .animate-sala-wave,
+  .animate-hand-wave,
+  .animate-sala-body,
+  .animate-sala-head,
+  .animate-bubble-float {
+    animation: none;
+  }
+}

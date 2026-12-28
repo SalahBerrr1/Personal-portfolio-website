@@ -8,6 +8,7 @@ import HighPriorityFallback from "@/frontend/components/fallbacks/HighPriorityFa
 import StarsBackground from "@/frontend/components/backgrounds/StarsBackground";
 import LoadingOverlay from "@/frontend/components/LoadingOverlay";
 import ImagePreloader from "@/frontend/components/providers/ImagePreloader";
+import PortfolioChatbot from "@/frontend/components/ui/PortfolioChatbot";
 
 const font = Outfit({
   subsets: ["latin"],
@@ -76,6 +77,7 @@ export default function RootLayout({ children }) {
         <ErrorBoundary componentName="Footer" fallback={<HighPriorityFallback componentName="Footer" />}>
           <Footer />
         </ErrorBoundary>
+        <PortfolioChatbot />
       </body>
     </html>
   );

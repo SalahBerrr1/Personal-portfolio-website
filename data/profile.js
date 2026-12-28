@@ -14,6 +14,21 @@ export const profile = {
   description:
     "Focused on Deep Learning, Computer Vision, LLMs, Data Pipelines, and Systems Engineering — shipping production-ready AI and web applications with Python, TensorFlow, FastAPI, Next.js, and Supabase. Open to AI & Data Science Engineering roles, remote or relocation.",
 
+  logo: {
+    meaning:
+      "The logo is a B for Berredjem, which also reads as an S for Salah. Its infinity-like loop stands for creativity with no limits. It is drawn in a flowing, handwritten signature style.",
+  },
+
+  // Chatbot Assistant
+  assistant: {
+    name: "Sala",
+    headerTitle: "Sala · AI assistant",
+    greeting: "Hi, I'm Sala, Salah's AI assistant. Ask me about his work.",
+    bubbleText: "Hi, I'm Sala, Salah's AI assistant. Ask me if you need help!",
+    avatar: "/images/blogoW.webp",
+    buttonAvatar: "/images/sala-wave.jpg",
+  },
+
   // Image paths (update these paths anytime)
   images: {
     photo: "/images/pczoom.webp",
