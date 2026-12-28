@@ -32,7 +32,7 @@ export const profile = {
 
   // Image paths (update these paths anytime)
   images: {
-    photo: "/images/pczoom.webp",
+    photo: "/images/esaa/IMG_7714.webp",
     // Export page 1 of your resume as PNG/WebP (e.g. "/images/resume-page-1.webp")
     // When empty, a clean printed-paper resume preview is rendered automatically.
     resumePage1: "/images/resume.webp",
