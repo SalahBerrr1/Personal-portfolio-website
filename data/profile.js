@@ -26,6 +26,7 @@ export const profile = {
     greeting: "Hi, I'm Sala, Salah's AI assistant. Ask me about his work.",
     bubbleText: "Hi, I'm Sala, Salah's AI assistant. Ask me if you need help!",
     avatar: "/images/blogoW.webp",
+    // Switch between "/images/salah-wave.jpg" (your 3D avatar) and "/images/sala-wave.jpg" (Sala)
     buttonAvatar: "/images/sala-wave.jpg",
   },
 

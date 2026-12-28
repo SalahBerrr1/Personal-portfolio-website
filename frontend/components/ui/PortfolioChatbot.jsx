@@ -37,7 +37,17 @@ const ASSISTANT_BUBBLE_TEXT =
   profile.assistant?.bubbleText ||
   "Hi, I'm Sala, Salah's AI assistant. Ask me if you need help!";
 const ASSISTANT_BUTTON_AVATAR =
-  profile.assistant?.buttonAvatar || "/images/sala-wave.jpg";
+  profile.assistant?.buttonAvatar || "/images/salah-wave.jpg";
+
+const IS_SALAH_AVATAR = ASSISTANT_BUTTON_AVATAR.includes("salah-wave");
+
+const TORSO_CLIP_PATH = IS_SALAH_AVATAR
+  ? "polygon(0% 61%, 38% 61%, 38% 57%, 54% 57%, 54% 61%, 70% 61%, 70% 74%, 100% 74%, 100% 100%, 0% 100%)"
+  : "polygon(0% 64%, 37% 64%, 37% 58%, 55% 58%, 55% 64%, 70% 64%, 70% 74%, 100% 74%, 100% 100%, 0% 100%)";
+
+const HEAD_CLIP_PATH = IS_SALAH_AVATAR
+  ? "polygon(0% 0%, 70% 0%, 70% 61%, 54% 61%, 46% 61.5%, 38% 61%, 0% 61%)"
+  : "polygon(0% 0%, 70% 0%, 70% 64%, 55% 64%, 46% 62%, 37% 64%, 0% 64%)";
 
 function SalaAnimatedAvatar({ sizes = "112px", alt = `${ASSISTANT_NAME} waving`, masked = false }) {
   return (
@@ -63,8 +73,7 @@ function SalaAnimatedAvatar({ sizes = "112px", alt = `${ASSISTANT_NAME} waving`,
         fill
         sizes={sizes}
         style={{
-          clipPath:
-            "polygon(0% 64%, 37% 64%, 37% 58%, 55% 58%, 55% 64%, 70% 64%, 70% 74%, 100% 74%, 100% 100%, 0% 100%)",
+          clipPath: TORSO_CLIP_PATH,
         }}
         className="object-cover select-none pointer-events-none"
       />
@@ -80,8 +89,7 @@ function SalaAnimatedAvatar({ sizes = "112px", alt = `${ASSISTANT_NAME} waving`,
           fill
           sizes={sizes}
           style={{
-            clipPath:
-              "polygon(0% 0%, 70% 0%, 70% 64%, 55% 64%, 46% 62%, 37% 64%, 0% 64%)",
+            clipPath: HEAD_CLIP_PATH,
           }}
           className="object-cover select-none pointer-events-none"
         />
