@@ -42,27 +42,32 @@ const ASSISTANT_BUTTON_AVATAR =
 const IS_SALAH_AVATAR = ASSISTANT_BUTTON_AVATAR.includes("salah-wave");
 
 const TORSO_CLIP_PATH = IS_SALAH_AVATAR
-  ? "polygon(0% 61%, 38% 61%, 38% 57%, 54% 57%, 54% 61%, 70% 61%, 70% 74%, 100% 74%, 100% 100%, 0% 100%)"
+  ? "polygon(0% 59%, 34% 59%, 34% 56%, 58% 56%, 58% 57%, 67% 57%, 67% 77%, 100% 77%, 100% 100%, 0% 100%)"
   : "polygon(0% 64%, 37% 64%, 37% 58%, 55% 58%, 55% 64%, 70% 64%, 70% 74%, 100% 74%, 100% 100%, 0% 100%)";
 
 const HEAD_CLIP_PATH = IS_SALAH_AVATAR
-  ? "polygon(0% 0%, 70% 0%, 70% 61%, 54% 61%, 46% 61.5%, 38% 61%, 0% 61%)"
+  ? "polygon(0% 0%, 67% 0%, 67% 57%, 58% 57%, 45% 63%, 34% 59%, 0% 59%)"
   : "polygon(0% 0%, 70% 0%, 70% 64%, 55% 64%, 46% 62%, 37% 64%, 0% 64%)";
+
+const HAND_CLIP_PATH = IS_SALAH_AVATAR
+  ? "inset(38% 0% 21% 67%)"
+  : "inset(44% 0% 25% 70%)";
+
+const HAND_ORIGIN = IS_SALAH_AVATAR ? "85% 78%" : "79% 74%";
 
 function SalaAnimatedAvatar({ sizes = "112px", alt = `${ASSISTANT_NAME} waving`, masked = false }) {
   return (
     <div
-      className={`relative w-full h-full animate-sala-body ${
-        masked ? "drop-shadow-[0_6px_18px_rgba(0,0,0,0.9)]" : ""
-      }`}
+      className={`relative w-full h-full animate-sala-body ${masked ? "drop-shadow-[0_6px_18px_rgba(0,0,0,0.9)]" : ""
+        }`}
       style={
         masked
           ? {
-              WebkitMaskImage:
-                "radial-gradient(circle at 50% 50%, black 60%, transparent 82%)",
-              maskImage:
-                "radial-gradient(circle at 50% 50%, black 60%, transparent 82%)",
-            }
+            WebkitMaskImage:
+              "radial-gradient(circle at 50% 50%, black 60%, transparent 82%)",
+            maskImage:
+              "radial-gradient(circle at 50% 50%, black 60%, transparent 82%)",
+          }
           : undefined
       }
     >
@@ -98,6 +103,7 @@ function SalaAnimatedAvatar({ sizes = "112px", alt = `${ASSISTANT_NAME} waving`,
       {/* Animated Hand-Only Layer (pivoting at the wrist) */}
       <div
         aria-hidden="true"
+        style={{ transformOrigin: HAND_ORIGIN }}
         className="absolute inset-0 animate-hand-wave pointer-events-none select-none"
       >
         <Image
@@ -106,7 +112,7 @@ function SalaAnimatedAvatar({ sizes = "112px", alt = `${ASSISTANT_NAME} waving`,
           fill
           sizes={sizes}
           style={{
-            clipPath: "inset(44% 0% 25% 70%)",
+            clipPath: HAND_CLIP_PATH,
           }}
           className="object-cover select-none pointer-events-none"
         />
@@ -431,8 +437,8 @@ export default function PortfolioChatbot() {
           onMouseLeave={() => setIsBubbleHovered(false)}
           aria-hidden={!isBubbleVisible}
           className={`fixed bottom-7 right-[6.75rem] sm:bottom-9 sm:right-[8.25rem] z-[70] max-w-[205px] sm:max-w-[240px] origin-bottom-right transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${isBubbleVisible
-              ? "opacity-100 translate-x-0 translate-y-0 scale-100"
-              : "opacity-0 translate-x-7 translate-y-2 scale-75 pointer-events-none"
+            ? "opacity-100 translate-x-0 translate-y-0 scale-100"
+            : "opacity-0 translate-x-7 translate-y-2 scale-75 pointer-events-none"
             }`}
         >
           <div className={isBubbleVisible ? "animate-bubble-float" : ""}>

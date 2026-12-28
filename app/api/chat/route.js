@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { profile } from "@/data/profile";
+import { services } from "@/data/services";
 import { projects } from "@/data/projects";
 import { contact } from "@/data/contact";
 import { certificates } from "@/data/certificates";
@@ -84,7 +85,7 @@ function buildPortfolioContext() {
     logo: profile.logo,
     education: profile.education,
     languages: profile.languages,
-    services: (profile.services || []).map((s) => ({
+    services: (services || []).map((s) => ({
       title: s.title,
       tech: s.tech,
       exampleProject: s.projectLabel,

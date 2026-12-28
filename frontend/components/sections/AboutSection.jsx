@@ -2,7 +2,7 @@
 import { useState, useMemo, useCallback } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { profile } from "@/data/profile";
+import { services, servicesHeader } from "@/data/services";
 import { getProjectById } from "@/frontend/lib/data/projects";
 import { createToolsMap } from "@/frontend/lib/data/tools";
 import useAboutData from "@/frontend/lib/hooks/useAboutData";
@@ -45,7 +45,7 @@ export default function About() {
     return null;
   }
 
-  const services = profile.services || [];
+  const servicesList = services || [];
 
   return (
     <section
@@ -61,19 +61,19 @@ export default function About() {
 
         {/* Right Column: What I build + 4 Service Rows */}
         <div className="order-1 lg:order-2 min-w-0 w-full h-full flex flex-col">
-          {services.length > 0 && (
+          {servicesList.length > 0 && (
             <div className="w-full h-full flex flex-col justify-between gap-6">
               <header className="space-y-1.5 text-left shrink-0">
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
-                  {profile.servicesHeader?.title || "What I build"}
+                  {servicesHeader?.title || "What I build"}
                 </h2>
                 <p className="text-sm sm:text-base text-neutral-400">
-                  {profile.servicesHeader?.subtitle || "From data and models to deployed apps."}
+                  {servicesHeader?.subtitle || "From data and models to deployed apps."}
                 </p>
               </header>
 
               <ul className="w-full flex-1 flex flex-col justify-between divide-y divide-white/10 border-y border-white/10">
-                {services.map((service) => (
+                {servicesList.map((service) => (
                   <li
                     key={service.number}
                     className="flex-1 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-5"

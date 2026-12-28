@@ -6,9 +6,9 @@ import Link from "next/link";
 import { Link as ScrollLink } from "react-scroll";
 import { ArrowRight, ArrowUpRight, FileText, Github, Gitlab, Linkedin } from "lucide-react";
 import { profile } from "@/data/profile";
+import { resumePreview } from "@/data/resume";
 
 function ResumePaperFallback() {
-    const { resumePreview } = profile;
     return (
         <div className="w-full h-full bg-white text-neutral-900 p-5 sm:p-6 flex flex-col justify-between text-left select-none">
             {/* Header */}

@@ -69,54 +69,6 @@ export const profile = {
     githubLabel: "GitHub",
   },
 
-  // From LinkedIn Section — Official LinkedIn embed URLs (leave [] to hide the section)
-  linkedinSection: {
-    subtitle: "Recent Posts",
-    title: "From LinkedIn",
-    followLabel: "Follow on LinkedIn",
-  },
-  linkedinPosts: [
-    "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7539110032865484800",
-    "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7532813873930969088",
-    "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7470490717908422656",
-  ],
-
-  // Fallback content rendered inside the paper sheet until images.resumePage1 is set
-  resumePreview: {
-    email: "berredjem.salah.eddine@gmail.com",
-    location: "Annaba, Algeria",
-    summary:
-      "AI & Data Science Engineer building end-to-end AI products — from deep learning & computer vision models to deployed web applications.",
-    highlights: [
-      {
-        title: "Dash — AI Client Reporting SaaS",
-        meta: "Founder · Next.js, Supabase, Groq",
-      },
-      {
-        title: "OSCAR — Restaurant Management & QR Ordering",
-        meta: "Live Client · Next.js, Supabase Realtime",
-      },
-      {
-        title: "Emotion Detection AI",
-        meta: "CNN, TensorFlow.js, MediaPipe",
-      },
-      {
-        title: "CampusFlow & HelFi",
-        meta: "BitHack 2.0 · 4th Pan-African Hackathon",
-      },
-    ],
-    skills: [
-      "Python",
-      "TensorFlow",
-      "Computer Vision",
-      "LLMs",
-      "FastAPI",
-      "Next.js",
-      "Supabase",
-    ],
-    education: "State Engineering Degree in Data Science — Badji Mokhtar Univ.",
-  },
-
   // Languages Section
   languagesTitle: "Languages",
   languages: [
@@ -144,47 +96,4 @@ export const profile = {
     institution: "Université Badji Mokhtar, Annaba",
     period: "2022 – 2027 (expected)",
   },
-
-  // Services list (shown in About right column)
-  servicesHeader: {
-    title: "What I build",
-    subtitle: "From data and models to deployed apps.",
-  },
-  services: [
-    {
-      number: "01",
-      title: "LLM Applications",
-      tech: "Groq · Python · Prompt Engineering",
-      projectLabel: "Dash",
-      projectId: "1",
-      previewImage:
-        "https://res.cloudinary.com/dt0lqljrx/image/upload/f_auto,q_auto/v1782004978/dashFiPost_ptxatu.webp",
-    },
-    {
-      number: "02",
-      title: "Machine Learning & Forecasting",
-      tech: "LightGBM · XGBoost · scikit-learn",
-      projectLabel: "SATIM Forecasting",
-      projectId: "8",
-      previewImage: "",
-    },
-    {
-      number: "03",
-      title: "Computer Vision",
-      tech: "TensorFlow · CNNs · MediaPipe",
-      projectLabel: "Emotion Detection",
-      projectId: "5",
-      previewImage:
-        "https://res.cloudinary.com/dt0lqljrx/image/upload/f_auto,q_auto/v1777745742/ndhk2_lkmtj4.webp",
-    },
-    {
-      number: "04",
-      title: "Full-Stack Web Apps",
-      tech: "Next.js · FastAPI · PostgreSQL · Supabase",
-      projectLabel: "OSCAR",
-      projectId: "3",
-      previewImage:
-        "https://res.cloudinary.com/dt0lqljrx/image/upload/f_auto,q_auto/v1777742596/oscar_fwrclh.webp",
-    },
-  ],
 };

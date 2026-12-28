@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, memo } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Linkedin } from "lucide-react";
 import { profile } from "@/data/profile";
+import { linkedinSection, linkedinPosts } from "@/data/linkedin";
 import { Separator, ThreeDotsLoading } from "../ui/UsedUis";
 
 function getPostUrlFromEmbed(embedUrl) {
@@ -87,7 +88,7 @@ LinkedInEmbedCard.displayName = "LinkedInEmbedCard";
 export default function LinkedInSection() {
   const posts = useMemo(
     () =>
-      (profile.linkedinPosts || [])
+      (linkedinPosts || [])
         .map((item) => {
           if (typeof item === "string") {
             const embedUrl = item.trim();
@@ -134,7 +135,7 @@ export default function LinkedInSection() {
             className="group inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-white text-black hover:bg-neutral-200 font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 w-max shrink-0"
           >
             <Linkedin size={15} strokeWidth={2.25} aria-hidden="true" />
-            <span>{profile.linkedinSection?.followLabel || "Follow on LinkedIn"}</span>
+            <span>{linkedinSection?.followLabel || "Follow on LinkedIn"}</span>
             <ArrowUpRight
               size={15}
               strokeWidth={2.25}
