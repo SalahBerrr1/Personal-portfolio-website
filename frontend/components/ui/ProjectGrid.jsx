@@ -84,7 +84,7 @@ export default function ProjectGrid({ projects, toolsMap }) {
                 selectedCategory={selectedCategory}
                 onCategoryChange={setSelectedCategory}
             />
-            <div className="py-5 grid grid-cols-2 md:flex md:flex-wrap items-stretch md:items-center justify-center gap-3 sm:gap-4 md:gap-5 px-0 w-full">
+            <div className="py-5 grid grid-cols-2 md:flex md:flex-wrap items-start justify-center gap-3 sm:gap-4 md:gap-5 px-0 w-full">
                 {filteredProjects.map((project, index) => (
                     <article key={project.id} className="w-full min-w-0 md:w-auto flex justify-center">
                         <ProjectCard

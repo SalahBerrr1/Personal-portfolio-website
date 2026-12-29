@@ -111,14 +111,14 @@ const LazyImage = ({
         return cleanup;
     }, [src, isInViewport, cleanup]);
 
-    const defaultClasses = "w-full h-full object-cover h-auto";
+    const defaultClasses = "w-full h-auto block";
     const finalClasses = `${defaultClasses} ${className}`.trim();
 
     return (
-        <div ref={imgRef} className={`relative ${finalClasses}`}>
+        <div ref={imgRef} className={`relative w-full ${className}`.trim()}>
             {/* Loading state */}
             {isLoading && (
-                <div className="w-full h-[220px]  grid content-center justify-items-center">
+                <div className="w-full h-[220px] grid content-center justify-items-center">
                     <ThreeDotsLoading />
                 </div>
             )}
@@ -137,11 +137,11 @@ const LazyImage = ({
             {/* Image */}
             {imageSrc && !isLoading && (
                 <Image
-                    width={500}
-                    height={500}
+                    width={1200}
+                    height={900}
                     src={imageSrc}
                     alt={alt}
-                    className={`${finalClasses} active:scale-[1.15] sm:hover:scale-[1.15] transition-all duration-500`}
+                    className={`${finalClasses} active:scale-[1.05] sm:hover:scale-[1.05] transition-all duration-500`}
                     loading="lazy"
                     onError={() => {
                         // Fallback if Image component fails
@@ -197,9 +197,9 @@ const LazyMediaContent = memo(({ project }) => {
     }
 
     return (
-        <main className="grid md:grid-cols-2 content-center justify-items-center w-full gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 items-start w-full gap-6">
             {allMedia.map((media, i) => (
-                <div key={`img-${media.priority}-${i}`} className="flex items-center border-[1px] border-white/50 rounded-md justify-center w-full h-auto max-h-[300px] overflow-hidden transition-all duration-300 hover:z-10">
+                <div key={`img-${media.priority}-${i}`} className="w-full border border-white/30 rounded-lg overflow-hidden bg-black/40 transition-all duration-300 hover:border-white/60 hover:z-10">
                     <LazyImage
                         src={media.url}
                         alt={`${project.projTitle} image ${i + 1}`}
@@ -207,7 +207,7 @@ const LazyMediaContent = memo(({ project }) => {
                     />
                 </div>
             ))}
-        </main>
+        </div>
     );
 });
 
