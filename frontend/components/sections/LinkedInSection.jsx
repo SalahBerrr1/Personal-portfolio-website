@@ -121,7 +121,7 @@ export default function LinkedInSection() {
       {/* Header + Follow CTA */}
       <header className="w-full flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-3 text-start">
-          <h2 className="text-4xl lg:text-5xl xl:text-6xl font-bold text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white tracking-tight">
             <Linkedin className="w-5 h-5 text-white/80" aria-hidden="true" />
             Recent Activity
           </h2>
@@ -132,7 +132,7 @@ export default function LinkedInSection() {
             href={profile.links.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-white text-black hover:bg-neutral-200 font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 w-max shrink-0"
+            className="group inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-white text-black hover:bg-neutral-200 font-bold uppercase tracking-[0.1em] text-xs transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 w-max max-w-full shrink-0"
           >
             <Linkedin size={15} strokeWidth={2.25} aria-hidden="true" />
             <span>{linkedinSection?.followLabel || "Follow on LinkedIn"}</span>

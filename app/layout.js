@@ -2,7 +2,7 @@
 import Footer from "@/frontend/components/layout/Footer";
 import "./globals.css";
 import Navbar from "@/frontend/components/layout/Navbar";
-import { Outfit } from "next/font/google";
+import { JetBrains_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
 import ErrorBoundary from "@/frontend/components/fallbacks/ErrorBoundary";
 import HighPriorityFallback from "@/frontend/components/fallbacks/HighPriorityFallback";
 import StarsBackground from "@/frontend/components/backgrounds/StarsBackground";
@@ -10,12 +10,19 @@ import LoadingOverlay from "@/frontend/components/LoadingOverlay";
 import ImagePreloader from "@/frontend/components/providers/ImagePreloader";
 import PortfolioChatbot from "@/frontend/components/ui/PortfolioChatbot";
 
-const font = Outfit({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-sans",
-  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
-  display: 'swap',
+  variable: "--font-jetbrains-mono",
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
   preload: true,
+});
+
+const arabicFont = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic"],
+  variable: "--font-arabic",
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata = {
@@ -41,7 +48,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="scroll-smooth custom-web-scrollbar">
+    <html lang="en" className={`${jetbrainsMono.variable} ${arabicFont.variable} scroll-smooth custom-web-scrollbar`}>
       <head>
         <script
           type="application/ld+json"
@@ -57,7 +64,7 @@ export default function RootLayout({ children }) {
         />
         <meta property="og:site_name" content="Salah Eddine Berredjem Portfolio" />
       </head>
-      <body className={`${font.variable} font-sans antialiased overflow-x-hidden`} suppressHydrationWarning>
+      <body className="font-mono antialiased overflow-x-hidden" suppressHydrationWarning>
         {/* Background Stars Container */}
         <div className="fixed inset-0 -z-10 overflow-hidden grid content-center justify-items-center">
           <img src='/images/BWT.png' alt='Salah Eddine Berredjem' className="w-96 h-96 object-cover absolute z-0 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.5] pointer-events-none select-none" />

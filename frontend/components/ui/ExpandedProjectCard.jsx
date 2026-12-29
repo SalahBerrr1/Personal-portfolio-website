@@ -88,9 +88,9 @@ const ExpandedProjectCard = memo(({ project, onClose, toolsMap }) => {
       ? project.projCategory
       : [project.projCategory];
     return cats.map((cat, i) => (
-      <span
+        <span
         key={i}
-        className={`px-3 py-0.5 text-sm font-bold tracking-widest uppercase text-black bg-white border border-white/80 rounded-sm transition-all duration-500 ${isVisible ? "opacity-100 scale-100" : "opacity-0 scale-75"
+        className={`px-3 py-0.5 text-xs font-bold tracking-[0.1em] uppercase text-black bg-white border border-white/80 rounded-sm transition-all duration-500 ${isVisible ? "opacity-100 scale-100" : "opacity-0 scale-75"
           }`}
         style={{ transitionDelay: `${560 + i * 90}ms` }}
       >
@@ -123,12 +123,12 @@ const ExpandedProjectCard = memo(({ project, onClose, toolsMap }) => {
         <header className={`shrink-0 border-b border-white/10 bg-[#0a0a0a] px-6 pt-7 pb-5 md:px-10 transition-all duration-500 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-3"}`} style={{ transitionDelay: "80ms" }}>
           <div className="flex items-center justify-between mb-4">
             {/* Title + tagline */}
-            <h1 id="project-title" className="text-2xl sm:text-3xl md:text-[2.6rem] font-bold leading-tight text-white tracking-tight mb-1">{project.projTitle}</h1>
+            <h1 id="project-title" className="text-lg sm:text-2xl md:text-3xl font-bold leading-tight text-white tracking-tight mb-1">{project.projTitle}</h1>
             <button onClick={handleClose} aria-label="Close" className="group flex items-center justify-center w-8 h-8 border border-white/15 rounded-sm text-white/40 hover:text-white hover:border-white/50 hover:bg-white/5 transition-all duration-200">
               <X className="w-3.5 h-3.5" />
             </button>
           </div>
-          <p className="text-white/40 text-sm md:text-base italic tracking-wide">"{project.projTagLine}"</p>
+          <p className="text-white/40 text-xs sm:text-sm italic font-normal leading-[1.7] tracking-wide">"{project.projTagLine}"</p>
 
           {/* Divider rule */}
           <div className="mt-5 h-px bg-gradient-to-r from-white/30 via-white/10 to-transparent" />
@@ -136,7 +136,7 @@ const ExpandedProjectCard = memo(({ project, onClose, toolsMap }) => {
           {/* CTA row */}
           <div className={`flex flex-wrap items-center gap-3 mt-4 transition-all duration-500 ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-4"}`} style={{ transitionDelay: "220ms" }}>
             {hasLiveDemo && (
-              <a href={project.projLiveDemoLink} target="_blank" rel="noopener noreferrer" className="group relative inline-flex items-center gap-2 px-4 py-2 bg-white text-black text-xs font-mono font-bold tracking-widest uppercase rounded-sm overflow-hidden transition-all duration-300 hover:bg-white/85">
+              <a href={project.projLiveDemoLink} target="_blank" rel="noopener noreferrer" className="group relative inline-flex items-center gap-2 px-4 py-2 bg-white text-black text-xs font-bold tracking-[0.1em] uppercase rounded-sm overflow-hidden transition-all duration-300 hover:bg-white/85">
                 <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                 Live Demo
                 {/* shimmer */}
@@ -144,13 +144,13 @@ const ExpandedProjectCard = memo(({ project, onClose, toolsMap }) => {
               </a>
             )}
             {hasSourceCode && (
-              <a href={project.projSourceCodeLink} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 px-4 py-2 bg-transparent text-white text-xs font-mono font-bold tracking-widest uppercase border border-white/25 rounded-sm transition-all duration-300 hover:bg-white/6 hover:border-white/50">
+              <a href={project.projSourceCodeLink} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 px-4 py-2 bg-transparent text-white text-xs font-bold tracking-[0.1em] uppercase border border-white/25 rounded-sm transition-all duration-300 hover:bg-white/6 hover:border-white/50">
                 <Gitlab className="w-3.5 h-3.5 shrink-0" />
                 Source Code
               </a>
             )}
             {hasLinkedInLink && (
-              <a href={project.projLinkedInLink} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 px-4 py-2 bg-transparent text-white text-xs font-mono font-bold tracking-widest uppercase border border-white/25 rounded-sm transition-all duration-300 hover:bg-white/6 hover:border-white/50">
+              <a href={project.projLinkedInLink} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 px-4 py-2 bg-transparent text-white text-xs font-bold tracking-[0.1em] uppercase border border-white/25 rounded-sm transition-all duration-300 hover:bg-white/6 hover:border-white/50">
                 <LinkedinIcon className="w-3.5 h-3.5 shrink-0" />
                 LinkedIn
               </a>
@@ -189,7 +189,7 @@ const ExpandedProjectCard = memo(({ project, onClose, toolsMap }) => {
 
           {/* Description */}
           <section className={`border border-white/8 bg-white/[0.03] rounded-sm p-5 md:p-6 transition-all duration-600 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"}`} style={{ transitionDelay: "640ms" }}>
-            <p className="text-white/70 text-sm md:text-[0.9375rem] leading-relaxed tracking-wide">{project.projDescription}</p>
+            <p className="text-white/70 text-xs sm:text-sm font-normal leading-[1.7] tracking-wide">{project.projDescription}</p>
           </section>
 
           {/* Media */}

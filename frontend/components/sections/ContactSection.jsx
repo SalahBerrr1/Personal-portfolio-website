@@ -62,7 +62,7 @@ export default function ContactSection() {
       {/* Title */}
       <header className="w-full space-y-3 text-start">
         <Mail className="w-5 h-5 text-white/80" aria-hidden="true" />
-        <h2 className="text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-white">
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tight text-white">
           {contact.title || "Contact"}
         </h2>
       </header>
@@ -72,10 +72,10 @@ export default function ContactSection() {
         {/* Email */}
         {contact.email && (
           <div className="border-l-2 border-white pl-4 space-y-3">
-            <p className="text-white text-sm uppercase font-bold tracking-wider">
+            <p className="text-white text-xs uppercase font-bold tracking-[0.1em]">
               Email
             </p>
-            <p className="text-base sm:text-lg text-neutral-200 break-all">
+            <p className="text-xs sm:text-sm font-normal text-neutral-200 break-all leading-[1.7]">
               {contact.email}
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -83,7 +83,7 @@ export default function ContactSection() {
                 href={gmailComposeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-black hover:bg-neutral-200 text-xs font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-black hover:bg-neutral-200 text-[11px] font-bold uppercase tracking-[0.1em] transition-colors"
               >
                 <Mail size={13} aria-hidden="true" />
                 <span>Send Email</span>
@@ -91,7 +91,7 @@ export default function ContactSection() {
               <button
                 type="button"
                 onClick={() => handleCopy("email", contact.email)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black border border-white/30 hover:border-white text-white text-xs font-medium transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black border border-white/30 hover:border-white text-white text-[11px] font-bold uppercase tracking-[0.1em] transition-colors cursor-pointer"
                 aria-label="Copy email address"
               >
                 {copiedKey === "email" ? (
@@ -113,10 +113,10 @@ export default function ContactSection() {
         {/* Phone & WhatsApp */}
         {contact.phone && (
           <div className="border-l-2 border-white pl-4 space-y-3">
-            <p className="text-white text-sm uppercase font-bold tracking-wider">
+            <p className="text-white text-xs uppercase font-bold tracking-[0.1em]">
               Phone &amp; WhatsApp
             </p>
-            <p className="text-base sm:text-lg text-neutral-200">
+            <p className="text-xs sm:text-sm font-normal text-neutral-200 leading-[1.7]">
               {contact.phone}
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -125,7 +125,7 @@ export default function ContactSection() {
                   href={contact.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-black hover:bg-neutral-200 text-xs font-semibold transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-black hover:bg-neutral-200 text-[11px] font-bold uppercase tracking-[0.1em] transition-colors"
                 >
                   <MessageCircle size={13} aria-hidden="true" />
                   <span>WhatsApp</span>
@@ -134,7 +134,7 @@ export default function ContactSection() {
               <button
                 type="button"
                 onClick={() => handleCopy("phone", contact.phone)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black border border-white/30 hover:border-white text-white text-xs font-medium transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black border border-white/30 hover:border-white text-white text-[11px] font-bold uppercase tracking-[0.1em] transition-colors cursor-pointer"
                 aria-label="Copy phone number"
               >
                 {copiedKey === "phone" ? (
@@ -156,13 +156,13 @@ export default function ContactSection() {
         {/* Location & Availability */}
         {contact.location && (
           <div className="border-l-2 border-white pl-4 space-y-2">
-            <p className="text-white text-sm uppercase font-bold tracking-wider">
+            <p className="text-white text-xs uppercase font-bold tracking-[0.1em]">
               Location &amp; Availability
             </p>
-            <p className="text-base sm:text-lg text-neutral-200">
+            <p className="text-xs sm:text-sm font-normal text-neutral-200 leading-[1.7]">
               {contact.location}
             </p>
-            <p className="text-xs sm:text-sm text-neutral-400">
+            <p className="text-xs font-normal text-neutral-400 leading-[1.7]">
               Available for opportunities
             </p>
           </div>
@@ -172,7 +172,7 @@ export default function ContactSection() {
       {/* Footer-style Social & Platform Links */}
       {platforms.length > 0 && (
         <div className="border-l-2 border-white pl-4 space-y-4 w-full">
-          <p className="text-white text-sm uppercase font-bold tracking-wider">
+          <p className="text-white text-xs uppercase font-bold tracking-[0.1em]">
             Platforms
           </p>
           <div className="flex flex-wrap gap-3">
@@ -187,7 +187,7 @@ export default function ContactSection() {
                   className="group inline-flex items-center gap-2.5 px-4 py-2.5 bg-black rounded-lg border border-white/30 hover:border-white transition-all duration-200 hover:scale-[0.98] active:scale-95"
                 >
                   <Icon size={17} className="text-white shrink-0" aria-hidden="true" />
-                  <span className="text-sm font-medium text-white">
+                  <span className="text-xs font-bold uppercase tracking-[0.1em] text-white">
                     {platform.name}
                   </span>
                   <ArrowUpRight

@@ -64,10 +64,10 @@ export default function About() {
           {servicesList.length > 0 && (
             <div className="w-full h-full flex flex-col justify-between gap-6">
               <header className="space-y-1.5 text-left shrink-0">
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
+                <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-white">
                   {servicesHeader?.title || "What I build"}
                 </h2>
-                <p className="text-sm sm:text-base text-neutral-400">
+                <p className="text-xs sm:text-sm text-neutral-400 font-normal leading-[1.7]">
                   {servicesHeader?.subtitle || "From data and models to deployed apps."}
                 </p>
               </header>
@@ -80,14 +80,14 @@ export default function About() {
                   >
                     {/* Number + Title + Tech line */}
                     <div className="flex flex-col sm:flex-row items-start gap-1.5 sm:gap-3.5 min-w-0">
-                      <span className="text-[11px] sm:text-xs font-mono tracking-[0.16em] text-neutral-500 sm:pt-1 shrink-0">
+                      <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.1em] text-neutral-500 sm:pt-1 shrink-0">
                         {service.number}
                       </span>
                       <div className="space-y-1 min-w-0">
-                        <h3 className="text-sm sm:text-base lg:text-lg font-semibold tracking-tight text-white leading-snug">
+                        <h3 className="text-xs sm:text-sm lg:text-base font-bold tracking-tight text-white leading-snug">
                           {service.title}
                         </h3>
-                        <p className="text-[11px] sm:text-xs lg:text-sm text-neutral-400 leading-snug">
+                        <p className="text-[11px] sm:text-xs text-neutral-400 font-normal leading-[1.7]">
                           {service.tech}
                         </p>
                       </div>
@@ -118,7 +118,7 @@ export default function About() {
 
                       {/* Project Name + Arrow on top */}
                       <span className="relative z-10 w-full h-full p-2.5 sm:p-3 flex items-end justify-between gap-1.5 text-white">
-                        <span className="text-[11px] sm:text-xs lg:text-sm font-semibold leading-tight drop-shadow truncate">
+                        <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.1em] leading-tight drop-shadow truncate">
                           {service.projectLabel}
                         </span>
                         <ArrowUpRight

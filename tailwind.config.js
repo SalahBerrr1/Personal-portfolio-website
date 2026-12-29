@@ -6,7 +6,24 @@ module.exports = {
     "./frontend/components/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        sans: [
+          "var(--font-jetbrains-mono)",
+          "var(--font-arabic)",
+          "ui-monospace",
+          "SFMono-Regular",
+          "monospace",
+        ],
+        mono: [
+          "var(--font-jetbrains-mono)",
+          "var(--font-arabic)",
+          "ui-monospace",
+          "SFMono-Regular",
+          "monospace",
+        ],
+      },
+    },
   },
   plugins: [],
 }

@@ -92,10 +92,10 @@ const ProjectCard = memo(({ project, setExpandedProjectId, index = 0 }) => {
 
                 <article className={`shrink-0 flex flex-col justify-start gap-1.5 sm:gap-2 px-3 py-3 sm:px-4 sm:py-3.5 md:px-5 md:py-4 text-white border-t border-white/10 overflow-hidden transition-all duration-600 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4'}`} style={{ transitionDelay: `${index * 100 + 300}ms` }}>
                     {/* Project Title - Max 2 lines */}
-                    <h3 className="text-sm sm:text-lg md:text-xl font-bold text-white line-clamp-2 transition-colors duration-300 overflow-hidden leading-snug">{project.projTitle}</h3>
+                    <h3 className="text-xs sm:text-sm md:text-base font-bold text-white line-clamp-2 transition-colors duration-300 overflow-hidden leading-snug">{project.projTitle}</h3>
 
                     {/* Project Tagline - Max 2 lines */}
-                    <span className="text-gray-400 text-[11px] sm:text-xs md:text-sm leading-relaxed line-clamp-2 overflow-hidden">
+                    <span className="text-gray-400 text-[11px] sm:text-xs font-normal leading-[1.6] line-clamp-2 overflow-hidden">
                         {project.projTagLine}
                     </span>
                 </article>

@@ -77,7 +77,7 @@ export default function Navbar() {
           to="hero"
           smooth={true}
           duration={600}
-          className="text-sm sm:text-base font-semibold tracking-tight text-white hover:text-neutral-300 transition-colors cursor-pointer shrink-0"
+          className="text-xs sm:text-sm font-bold uppercase tracking-[0.1em] text-white hover:text-neutral-300 transition-colors cursor-pointer min-w-0 truncate"
           tabIndex={0}
           aria-label="Navigate to Home"
         >
@@ -93,8 +93,8 @@ export default function Navbar() {
                 <ScrollLink
                   to={id}
                   {...scrollProps}
-                  className={`relative px-4 py-1.5 text-sm rounded-lg transition-all duration-200 motion-reduce:transition-none cursor-pointer select-none flex items-center ${isActive
-                    ? "text-white font-medium bg-white/[0.14] shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]"
+                  className={`relative px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.1em] rounded-lg transition-all duration-200 motion-reduce:transition-none cursor-pointer select-none flex items-center ${isActive
+                    ? "text-white bg-white/[0.14] shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]"
                     : "text-neutral-400 hover:text-white hover:bg-white/[0.06]"
                     }`}
                   aria-label={`Navigate to ${label}`}
@@ -113,7 +113,7 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={profile.nav.ctaLabel}
-            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-black hover:bg-neutral-200 text-xs sm:text-sm font-semibold transition-all duration-200 motion-reduce:transition-none active:scale-95"
+            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-black hover:bg-neutral-200 text-xs font-bold uppercase tracking-[0.1em] transition-all duration-200 motion-reduce:transition-none active:scale-95"
           >
             <span>{profile.nav.ctaLabel}</span>
             <ArrowUpRight size={15} strokeWidth={2.25} aria-hidden="true" />
@@ -146,8 +146,8 @@ export default function Navbar() {
                   to={id}
                   onClick={() => setTimeout(() => setMobileOpen(false), 100)}
                   {...scrollProps}
-                  className={`w-full px-3.5 py-2.5 text-sm rounded-xl cursor-pointer select-none flex items-center justify-between transition-colors ${isActive
-                    ? "text-white font-semibold bg-white/[0.12]"
+                  className={`w-full px-3.5 py-2.5 text-xs font-bold uppercase tracking-[0.1em] rounded-xl cursor-pointer select-none flex items-center justify-between transition-colors ${isActive
+                    ? "text-white bg-white/[0.12]"
                     : "text-neutral-400 hover:text-white hover:bg-white/[0.06]"
                     }`}
                   aria-label={`Navigate to ${label}`}
@@ -165,7 +165,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white text-black hover:bg-neutral-200 text-sm font-semibold transition-colors"
+              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white text-black hover:bg-neutral-200 text-xs font-bold uppercase tracking-[0.1em] transition-colors"
             >
               <span>{profile.nav.ctaLabel}</span>
               <ArrowUpRight size={15} strokeWidth={2.25} aria-hidden="true" />

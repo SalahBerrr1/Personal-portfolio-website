@@ -26,7 +26,7 @@ export default function Project() {
       {/* Header */}
       <header className="space-y-3 w-full pt-5 text-start">
         <FolderGit2 className="w-5 h-5 text-white/80" aria-hidden="true" />
-        <h2 className="text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-white">
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tight text-white">
           Projects
         </h2>
       </header>

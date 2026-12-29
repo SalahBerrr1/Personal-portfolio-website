@@ -23,8 +23,8 @@ const ContentCard = memo(function ContentCard({ label, content }) {
 
   return (
     <div className="border-l-2 border-white pl-3">
-      <p className="text-white text-md mb-1 uppercase font-bold">{label}</p>
-      <p className="text-md">{content}</p>
+      <p className="text-white text-xs mb-1 uppercase font-bold tracking-[0.1em]">{label}</p>
+      <p className="text-xs sm:text-sm font-normal leading-[1.7] break-all">{content}</p>
     </div>
   );
 });
@@ -80,7 +80,7 @@ export default function Footer() {
               <div className="relative w-12 h-12 shrink-0 rounded-md overflow-hidden border-[1px] border-white/40 shadow-lg shadow-emerald-900/30">
                 <Image width={128} height={128} src='/images/esaa/IMG_7714.webp' alt={`${personal.firstName} ${personal.lastName}`} className="w-full h-full object-cover group-hover:scale-110 transition-all duration-200" />
               </div>
-              <h2 className="text-2xl sm:text-3xl uppercase font-bold text-white">
+              <h2 className="text-base sm:text-xl uppercase font-bold tracking-[0.1em] text-white">
                 {personal.firstName} {personal.lastName}
               </h2>
             </div>

@@ -260,19 +260,19 @@ export default function CertificatesSection() {
                   {(cleanType || cleanTitle || subtitle) && (
                     <div className="space-y-2 pr-8">
                       {cleanType && (
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-white/[0.08] border border-white/20 text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-white/[0.08] border border-white/20 text-[11px] font-bold uppercase tracking-[0.1em] text-white">
                           {cleanType}
                         </span>
                       )}
 
                       {cleanTitle && (
-                        <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-snug">
+                        <h3 className="text-lg sm:text-xl font-bold tracking-tight text-white leading-snug">
                           {cleanTitle}
                         </h3>
                       )}
 
                       {subtitle && (
-                        <p className="text-xs sm:text-sm font-medium text-neutral-400">
+                        <p className="text-xs font-normal text-neutral-400 leading-[1.7]">
                           {subtitle}
                         </p>
                       )}
@@ -280,7 +280,7 @@ export default function CertificatesSection() {
                   )}
 
                   {cleanDescription && (
-                    <p className="text-sm text-neutral-300 leading-relaxed">
+                    <p className="text-xs sm:text-sm font-normal text-neutral-300 leading-[1.7]">
                       {cleanDescription}
                     </p>
                   )}
@@ -291,7 +291,7 @@ export default function CertificatesSection() {
                         href={cleanVerifyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-black hover:bg-neutral-200 text-xs sm:text-sm font-semibold transition-colors"
+                        className="group inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-black hover:bg-neutral-200 text-xs font-bold uppercase tracking-[0.1em] transition-colors"
                       >
                         <span>Verify</span>
                         <ArrowUpRight
@@ -358,19 +358,19 @@ export default function CertificatesSection() {
                 </div>
 
                 {/* Always-Visible Bottom Navigation Bar */}
-                <div className="shrink-0 border-t border-white/10 bg-[#0a0a0a] px-5 py-3.5 flex items-center justify-between text-xs sm:text-sm">
+                <div className="shrink-0 border-t border-white/10 bg-[#0a0a0a] px-5 py-3.5 flex items-center justify-between text-xs">
                   <button
                     type="button"
                     onClick={goPrev}
                     disabled={visibleCertificates.length <= 1}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold uppercase tracking-[0.1em] text-neutral-300 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     aria-label="Previous certificate"
                   >
                     <span aria-hidden="true">←</span>
                     <span>prev</span>
                   </button>
 
-                  <span className="font-mono text-neutral-400">
+                  <span className="font-bold uppercase tracking-[0.1em] text-neutral-400">
                     {activeIndex + 1} / {visibleCertificates.length}
                   </span>
 
@@ -378,7 +378,7 @@ export default function CertificatesSection() {
                     type="button"
                     onClick={goNext}
                     disabled={visibleCertificates.length <= 1}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-neutral-300 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold uppercase tracking-[0.1em] text-neutral-300 hover:text-white hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     aria-label="Next certificate"
                   >
                     <span>next</span>
@@ -443,7 +443,7 @@ export default function CertificatesSection() {
         {/* Header */}
         <header className="w-full space-y-3 text-start">
           <Award className="w-5 h-5 text-white/80" aria-hidden="true" />
-          <h2 className="text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-white">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tight text-white">
             {certificatesTitle || "Certificates & Attestations"}
           </h2>
         </header>

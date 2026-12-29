@@ -337,7 +337,7 @@ export default function MediaSection() {
                 setSelectedCategory(category.id);
                 setLightboxIndex(null);
               }}
-              className={`group relative px-4 sm:px-5 py-2.5 rounded-xl backdrop-blur-md text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center gap-2 cursor-pointer ${isSelected
+              className={`group relative px-3.5 sm:px-4 py-2 rounded-xl backdrop-blur-md text-[11px] sm:text-xs font-bold uppercase tracking-[0.1em] transition-all duration-300 flex items-center gap-2 cursor-pointer ${isSelected
                 ? "text-white bg-emerald-950/40 border-white border-[2px] shadow-[0_0_12px_rgba(255,255,255,0.15)]"
                 : "text-gray-300 hover:text-white bg-black/40 border border-neutral-700 hover:border-white/50"
                 }`}
@@ -387,7 +387,7 @@ export default function MediaSection() {
           <button
             type="button"
             onClick={() => setShowAll((prev) => !prev)}
-            className="px-6 py-3 rounded-xl bg-white/5 hover:bg-white/15 backdrop-blur-md border border-white/25 hover:border-white text-white text-sm font-semibold transition-all duration-300 active:scale-95"
+            className="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 backdrop-blur-md border border-white/25 hover:border-white text-white text-xs font-bold uppercase tracking-[0.1em] transition-all duration-300 active:scale-95"
           >
             {showAll
               ? "Show fewer photos"

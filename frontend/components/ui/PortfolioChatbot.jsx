@@ -314,7 +314,7 @@ export default function PortfolioChatbot() {
               <div className="relative h-9 w-9 rounded-full overflow-hidden bg-black border border-white/30 shrink-0 animate-box-flash">
                 <SalaAnimatedAvatar sizes="36px" alt={ASSISTANT_NAME} />
               </div>
-              <span className="text-sm font-semibold text-white tracking-tight animate-text-flash">
+              <span className="text-xs font-bold uppercase tracking-[0.1em] text-white animate-text-flash">
                 {ASSISTANT_HEADER}
               </span>
             </div>
@@ -339,8 +339,8 @@ export default function PortfolioChatbot() {
                 >
                   <p
                     dir="auto"
-                    className={`max-w-[85%] px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed ${isUser
-                      ? "bg-white text-black font-medium rounded-2xl rounded-br-sm"
+                    className={`max-w-[85%] px-3.5 py-2.5 text-xs font-normal leading-[1.7] ${isUser
+                      ? "bg-white text-black rounded-2xl rounded-br-sm"
                       : "bg-white/[0.06] border border-white/15 text-neutral-200 rounded-2xl rounded-bl-sm"
                       }`}
                   >
@@ -352,7 +352,7 @@ export default function PortfolioChatbot() {
 
             {messages.length === 1 && !isSending && (
               <div className="pt-1 space-y-1.5">
-                <p className="text-[11px] uppercase tracking-widest text-neutral-500 px-1">
+                <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-neutral-500 px-1">
                   Try asking
                 </p>
                 <div className="flex flex-col items-start gap-1.5">
@@ -395,7 +395,7 @@ export default function PortfolioChatbot() {
                 key={chip.label}
                 type="button"
                 onClick={() => handleChipClick(chip)}
-                className="px-3 py-1 rounded-full bg-white/[0.05] hover:bg-white hover:text-black border border-white/20 text-xs font-medium text-neutral-200 transition-colors duration-150 cursor-pointer"
+                className="px-3 py-1 rounded-full bg-white/[0.05] hover:bg-white hover:text-black border border-white/20 text-[11px] font-bold uppercase tracking-[0.1em] text-neutral-200 transition-colors duration-150 cursor-pointer"
               >
                 {chip.label}
               </button>

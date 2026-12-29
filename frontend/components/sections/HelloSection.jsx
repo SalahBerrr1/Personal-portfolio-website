@@ -93,18 +93,18 @@ export default function Hello() {
                         </div>
 
                         <div className="col-start-2 row-start-1 min-w-0 space-y-2 sm:space-y-3">
-                            <h1 className="text-[clamp(1.65rem,7vw,2.5rem)] sm:text-[clamp(2.5rem,5vw,4.5rem)] lg:text-[clamp(2.4rem,5vw,6rem)] tracking-tight font-bold leading-[0.95] text-white">
+                            <h1 className="text-[clamp(1.15rem,4.8vw,1.8rem)] sm:text-[clamp(1.75rem,3.6vw,2.9rem)] lg:text-[clamp(2rem,3.2vw,3.5rem)] tracking-tight font-bold leading-[1.08] text-white">
                                 <span className="block lg:whitespace-nowrap">{profile.title1}</span>
                                 <span className="block lg:whitespace-nowrap">{profile.title2}</span>
                             </h1>
                             {/* Name */}
-                            <p className="text-lg flex-1 sm:text-xl lg:text-3xl font-bold bg-neutral-600 py-1 px-2 w-max tracking-tight text-white break-words">
+                            <p className="text-xs sm:text-base lg:text-2xl font-bold bg-neutral-600 py-1 px-2 w-fit max-w-full tracking-tight text-white break-words leading-snug">
                                 {profile.name}
                             </p>
                         </div>
 
                         <div className="col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-2 flex flex-wrap items-center text-neutral-200 justify-start w-full max-w-2xl">
-                            <p className="text-sm sm:text-xl leading-relaxed">
+                            <p className="text-xs sm:text-base font-normal leading-[1.7]">
                                 Founder of
                                 <Link href={profile.links.dashLive} target="_blank" rel="noopener noreferrer" className="group inline-flex ml-2 font-bold text-white items-center justify-center underline"
                                 > DASH_
@@ -121,7 +121,7 @@ export default function Hello() {
                     </div>
 
                     {/* Tagline */}
-                    <p className="text-base text-neutral-400 sm:text-lg leading-relaxed">
+                    <p className="text-xs sm:text-sm lg:text-base font-normal text-neutral-400 leading-[1.7]">
                         {profile.tagline}
                     </p>
 
@@ -133,7 +133,7 @@ export default function Hello() {
                             duration={600}
                             offset={-84}
                             tabIndex={0}
-                            className="group inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl bg-white text-black hover:bg-neutral-200 font-semibold text-sm sm:text-base cursor-pointer transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0 shadow-[0_0_24px_rgba(255,255,255,0.14)]"
+                            className="group inline-flex items-center justify-center gap-2 h-12 px-5 rounded-xl bg-white text-black hover:bg-neutral-200 font-bold uppercase tracking-[0.1em] text-xs sm:text-sm cursor-pointer transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0 shadow-[0_0_24px_rgba(255,255,255,0.14)]"
                         >
                             <span>View Projects</span>
                             <ArrowRight size={16} strokeWidth={2.25} className="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" aria-hidden="true" />
@@ -143,7 +143,7 @@ export default function Hello() {
                             href={profile.links.resumePdf}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group inline-flex items-center justify-center gap-2 h-12 px-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.1] backdrop-blur-md text-white font-medium text-sm sm:text-base border border-white/25 hover:border-white/55 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                            className="group inline-flex items-center justify-center gap-2 h-12 px-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.1] backdrop-blur-md text-white font-bold uppercase tracking-[0.1em] text-xs sm:text-sm border border-white/25 hover:border-white/55 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                         >
                             <FileText size={16} aria-hidden="true" />
                             <span>{profile.heroCtas.viewCvLabel}</span>

@@ -31,7 +31,7 @@ export default function AboutSidebar({ cachedTools = [] }) {
         <div className="w-full grid grid-cols-2 gap-4 sm:gap-6 items-start lg:flex lg:flex-col lg:gap-6">
           {items.length > 0 && (
             <div className="w-full min-w-0 space-y-3.5 sm:space-y-5">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400">
+              <h2 className="text-xs font-bold uppercase tracking-[0.1em] text-neutral-400">
                 {profile.languagesTitle || "Languages"}
               </h2>
 
@@ -45,9 +45,9 @@ export default function AboutSidebar({ cachedTools = [] }) {
                   return (
                     <li
                       key={lang.name}
-                      className="grid grid-cols-[48px_1fr_36px] sm:grid-cols-[64px_1fr_48px] items-center gap-1.5 sm:gap-3"
+                      className="grid grid-cols-[54px_1fr_44px] sm:grid-cols-[72px_1fr_54px] items-center gap-1.5 sm:gap-3"
                     >
-                      <span className="text-xs sm:text-sm font-medium text-white truncate">
+                      <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.1em] text-white truncate">
                         {lang.name}
                       </span>
 
@@ -72,7 +72,7 @@ export default function AboutSidebar({ cachedTools = [] }) {
                         </div>
                       </div>
 
-                      <span className="text-[11px] sm:text-sm font-mono text-neutral-400 text-right">
+                      <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.1em] text-neutral-400 text-right">
                         {lang.level}
                       </span>
                     </li>
@@ -84,22 +84,22 @@ export default function AboutSidebar({ cachedTools = [] }) {
 
           {education && (
             <div className="w-full min-w-0 pl-4 border-l border-white/10 lg:pl-0 lg:border-l-0 lg:pt-6 lg:border-t lg:border-white/10 space-y-2.5 sm:space-y-3 text-left">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400">
+              <h2 className="text-xs font-bold uppercase tracking-[0.1em] text-neutral-400">
                 {education.title || "Education"}
               </h2>
               <div className="space-y-1 sm:space-y-1.5">
                 {education.degree && (
-                  <p className="text-xs sm:text-base font-medium text-white leading-snug">
+                  <p className="text-xs sm:text-sm font-normal text-white leading-[1.7]">
                     {education.degree}
                   </p>
                 )}
                 {education.institution && (
-                  <p className="text-xs sm:text-base text-neutral-300 leading-snug">
+                  <p className="text-xs sm:text-sm font-normal text-neutral-300 leading-[1.7]">
                     {education.institution}
                   </p>
                 )}
                 {education.period && (
-                  <p className="text-[11px] sm:text-sm font-mono text-neutral-400 pt-0.5">
+                  <p className="text-[11px] sm:text-xs font-normal text-neutral-400 pt-0.5 leading-[1.7]">
                     {education.period}
                   </p>
                 )}
@@ -110,7 +110,7 @@ export default function AboutSidebar({ cachedTools = [] }) {
       )}
 
       {profile.description && (
-        <p className="w-full pt-6 border-t border-white/10 text-base text-neutral-400 leading-relaxed text-justify">
+        <p className="w-full pt-6 border-t border-white/10 text-xs sm:text-sm font-normal text-neutral-400 leading-[1.7] text-justify">
           {profile.description}
         </p>
       )}
