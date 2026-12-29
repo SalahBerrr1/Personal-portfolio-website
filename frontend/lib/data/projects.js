@@ -51,6 +51,7 @@ const transformProject = (project) => {
       projTitle: project.projTitle || project.projectName,
       projTagLine: project.projTagLine || project.projTagline,
       projCategory: parseJsonField(project.projCategory, 'categories'),
+      projContext: project.projContext || '',
       projTechStack: parseJsonField(project.projTechStack, 'tools'),
       projPeriod: project.projPeriod || '',
       projDescription: project.projDescription || project.projectDesc,

@@ -59,6 +59,7 @@ function buildPortfolioContext() {
     title: p.projTitle,
     featured: Boolean(p.featured),
     categories: p.projCategory || [],
+    builtFor: isClean(p.projContext) ? p.projContext : undefined,
     tagline: isClean(p.projTagLine) ? p.projTagLine : undefined,
     period: isClean(p.projPeriod) ? p.projPeriod : undefined,
     description: isClean(p.projDescription) ? p.projDescription : undefined,

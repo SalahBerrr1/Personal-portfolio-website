@@ -1,27 +1,28 @@
 // data/projects.js
 // Filter order & projects list — edit all project data here.
 
-export const projectFilters = [
-  "Featured",
-  "All",
-  "AI",
+export const projectKindFilters = [
+  "LLM",
+  "Machine Learning",
+  "Computer Vision",
   "Web",
-  "Hackathon",
-  "Client",
 ];
+
+export const projectContextFilters = ["Client", "Hackathon"];
 
 export const projects = [
   // ─── FEATURED (in order) ───
   {
     _id: "1",
     featured: true,
-    projTitle: "Dash — AI Client Reporting SaaS",
-    projTagLine: "AI Client Reporting SaaS - Automate Reports",
-    projCategory: ["AI", "Web"],
+    projTitle: "Dash: AI Client Reporting",
+    projTagLine: "From CSV to branded PDF report",
+    projCategory: ["LLM", "Web"],
+    projContext: "",
     projTechStack: [1, 2, 3, 21, 28, 30, 26],
-    projPeriod: "04/06/2026 - 18/06/2026",
+    projPeriod: "Jun 2026",
     projDescription:
-      "Designed and built a complete SaaS platform that converts raw CSV data into branded client PDF reports in 30 seconds using AI. The platform automatically generates charts, writes an executive summary using AI, detects data anomalies, and exports a client-ready PDF with the agency logo and branding. Built solo from zero to production in 10 days.",
+      "Turns a CSV into a branded PDF report with charts, anomaly detection and an AI-written summary.",
     projImageUrls: [
       { priority: 1, url: "/images/projects/dash/dashFiPost.png" },
       { priority: 2, url: "/images/projects/dash/post2.webp" },
@@ -44,11 +45,13 @@ export const projects = [
     _id: "8",
     featured: true,
     projTitle: "SATIM Payment Forecasting",
-    projTagLine: "[Add short tagline]",
-    projCategory: ["AI", "Web", "Hackathon"],
-    projTechStack: [],
-    projPeriod: "",
-    projDescription: "[Add project description for SATIM Payment Forecasting]",
+    projTagLine: "Predicting payment traffic spikes",
+    projCategory: ["Machine Learning", "LLM", "Web"],
+    projContext: "Hackathon",
+    projTechStack: [1, 5, 31, 32, 33],
+    projPeriod: "Dec 2026",
+    projDescription:
+      "Forecasts electronic payment volumes up to 7 days ahead, with an AI assistant for declaring events. 24h error (WAPE) is 9.85%, against 17.76% for a seasonal baseline.",
     projImageUrls: [],
     projLinkedInLink: "",
     projLiveDemoLink: "",
@@ -58,11 +61,12 @@ export const projects = [
   {
     _id: "5",
     featured: true,
-    projTitle: "AI Emotion Detection Web Application",
+    projTitle: "AI Emotion Detection",
     projTagLine: "Real-Time Face Analysis, 7 emotions",
-    projCategory: ["AI", "Web"],
+    projCategory: ["Machine Learning", "Computer Vision", "Web"],
+    projContext: "",
     projTechStack: [11, 4, 6, 23, 7, 1, 2, 3, 28, 30, 26],
-    projPeriod: "24/04/2026 - 28/04/2026",
+    projPeriod: "Apr 2026",
     projDescription:
       "Built AI-powered emotion detection web app analyzing facial expressions in real-time. Trained custom neural network on 35K+ images using transfer learning (EfficientNetB2), then converted to TensorFlow.js for browser deployment. Integrated MediaPipe for 478 facial landmark detection. Features: upload images or live webcam analysis, 7 emotion classification (anger, disgust, fear, joy, neutral, sadness, surprise), real-time processing at 5 FPS. 100% client-side processing ensures complete privacy.",
     projImageUrls: [
@@ -86,13 +90,14 @@ export const projects = [
   {
     _id: "3",
     featured: true,
-    projTitle: "OSCAR Restaurant — Customer-Facing Ordering Website",
+    projTitle: "OSCAR: Restaurant Ordering",
     projTagLine: "Restaurant ordering platform. Scan, Customize & Order.",
-    projCategory: ["Web", "Client"],
+    projCategory: ["Web"],
+    projContext: "Client",
     projTechStack: [1, 2, 3, 21, 28, 30, 26],
-    projPeriod: "Mars/2026 - April/2026",
+    projPeriod: "Mar–Apr 2026",
     projDescription:
-      "Built a modern restaurant ordering web app for a local restaurant named 'Oscar'. The customer website allows customers to browse the full menu by category, customize their orders (remove ingredients), choose item sizes with live price updates, and place eat-here or delivery orders directly from their table via QR code. The app features real-time order tracking, a receipt page, item likes, and a fully animated cart flow. Built with Next.js 15 App Router, Supabase (PostgreSQL + Realtime), and Tailwind CSS. Deployed on Vercel with sub-second load times and a mobile-first design.",
+      "Built a modern restaurant ordering web app for a local restaurant named 'Oscar'. The customer website allows customers to browse the full menu by category, customize their orders (remove ingredients), choose item sizes with live price updates, and place eat-here or delivery orders directly from their table via QR code. The app features real-time order tracking, a receipt page, item likes, and a fully animated cart flow. Built with Next.js 15 App Router, Supabase (PostgreSQL + Realtime), and Tailwind CSS. Deployed on Vercel with a mobile-first design.",
     projImageUrls: [
       { priority: 1, url: "https://res.cloudinary.com/dt0lqljrx/image/upload/f_auto,q_auto/v1777742596/oscar_fwrclh.webp" },
       { priority: 2, url: "https://res.cloudinary.com/dt0lqljrx/image/upload/f_auto,q_auto/v1777742598/oscar2_qf7bd7.webp" },
@@ -113,12 +118,13 @@ export const projects = [
     _id: "6",
     featured: true,
     projTitle: "CampusFlow: Timetables & Attendance",
-    projTagLine: "AI-Solved Timetables, QR Attendance & Course Resources",
-    projCategory: ["AI", "Web", "Hackathon"],
+    projTagLine: "Optimized timetables and QR attendance",
+    projCategory: ["LLM", "Web"],
+    projContext: "Hackathon",
     projTechStack: [1, 5, 6, 2, 28],
-    projPeriod: "BitHack 2.0 (48h Hackathon)",
+    projPeriod: "Dec 2026",
     projDescription:
-      "A university platform featuring AI-solved automated timetables powered by OR-Tools, QR-code attendance tracking, and centralized course resources. Built in 48 hours with a team of 4 using Next.js, PostgreSQL, FastAPI, and OR-Tools.",
+      "University platform with automated timetables (OR-Tools), QR attendance, course resources and a chatbot. Built in 48 hours.",
     projImageUrls: [
       { priority: 1, url: "/images/bithack/IMG_7894.webp" },
       { priority: 2, url: "/images/bithack/IMG_0529.webp" },
@@ -132,13 +138,14 @@ export const projects = [
   {
     _id: "7",
     featured: true,
-    projTitle: "HelFi — Wildfire Emergency-Response Platform",
+    projTitle: "HelFi: Wildfire Response",
     projTagLine: "48h Wildfire Emergency Platform — 4th Place Pan-African Hackathon (5 Countries)",
-    projCategory: ["Web", "Hackathon"],
-    projTechStack: [1, 6, 5, 21, 2],
-    projPeriod: "Pan-African Hackathon (48h)",
+    projCategory: ["Web"],
+    projContext: "Hackathon",
+    projTechStack: [34],
+    projPeriod: "Oct 2026",
     projDescription:
-      "A wildfire emergency-response platform built in 48 hours to coordinate rapid detection, reporting, and response workflows. Placed 4th overall at a pan-African hackathon featuring teams from 5 countries.",
+      "A no-code website to coordinate wildfire aid, built in Bubble. Placed 4th at NoCode Hack.",
     projImageUrls: [],
     projLinkedInLink: "",
     projLiveDemoLink: "",
@@ -150,11 +157,12 @@ export const projects = [
   {
     _id: "2",
     featured: false,
-    projTitle: "Staff Dashboard — Management System, Analytics & Real-Time Orders",
+    projTitle: "OSCAR: Staff Dashboard",
     projTagLine: "Real-time Analytics, Menu & Orders Management.",
     projCategory: ["Web"],
+    projContext: "Client",
     projTechStack: [1, 2, 3, 21, 28, 30, 26],
-    projPeriod: "April/2026 - May/2026",
+    projPeriod: "Apr–May 2026",
     projDescription:
       "Built a real-time staff dashboard for Oscar restaurant. The system includes a Kitchen Display System (KDS) where chefs see incoming orders with item sizes and ingredient customizations, a Ready page for waiters to serve food and counter items, a Tables page to track table status and process payments, and a Deliveries page for managing delivery orders. Staff can manage the full menu, ingredients, item variants/sizes, gallery images, and availability. Built with Next.js 15, Supabase Realtime, and Tailwind CSS. Deployed on Vercel.",
     projImageUrls: [
@@ -179,13 +187,14 @@ export const projects = [
   {
     _id: "4",
     featured: false,
-    projTitle: "BURGY— Restaurant Platform — Complete Solution for Restaurants",
+    projTitle: "BURGY: Restaurant Platform",
     projTagLine: "Restaurant ordering platform - 2 Live Web Apps, Real-Time, Multi-Role",
     projCategory: ["Web"],
+    projContext: "",
     projTechStack: [1, 2, 3, 21, 28, 30, 26],
-    projPeriod: "Feb/2026 - April/2026",
+    projPeriod: "Feb–Apr 2026",
     projDescription:
-      "Built a complete restaurant platform: two live websites sharing one Supabase backend, fully real-time. Customers scan a QR code at their table, browse the menu, customize orders, and track their status live. Staff manage everything through a role-based dashboard — chef sees kitchen orders with alerts, waiter sees ready-to-serve, cashier handles payments, admin controls the full system including menu, employees, analytics, and settings that update both websites instantly. Both sites are live on Vercel. Demo credentials available. \n Login credentials: -admin@burgy.com / burgy26 ",
+      "Built a complete restaurant platform: two live websites sharing one Supabase backend, fully real-time. Customers scan a QR code at their table, browse the menu, customize orders, and track their status live. Staff manage everything through a role-based dashboard — chef sees kitchen orders with alerts, waiter sees ready-to-serve, cashier handles payments, admin controls the full system including menu, employees, analytics, and settings that update both websites instantly. Both sites are live on Vercel.",
     projImageUrls: [
       { priority: 1, url: "https://res.cloudinary.com/dt0lqljrx/image/upload/f_auto,q_auto/v1777746978/menuQrCode_x49hpo.webp" },
       { priority: 2, url: "https://res.cloudinary.com/dt0lqljrx/image/upload/f_auto,q_auto/v1777746971/Artboard_1_g0hjp9.webp" },
@@ -206,11 +215,12 @@ export const projects = [
     _id: "9",
     featured: false,
     projTitle: "LUXY",
-    projTagLine: "[Add short tagline]",
+    projTagLine: "E-commerce website with Stripe payments.",
     projCategory: ["Web"],
+    projContext: "",
     projTechStack: [],
     projPeriod: "",
-    projDescription: "[Add project description for LUXY]",
+    projDescription: "E-commerce website with Stripe payments.",
     projImageUrls: [],
     projLinkedInLink: "",
     projLiveDemoLink: "",
@@ -221,30 +231,16 @@ export const projects = [
     _id: "10",
     featured: false,
     projTitle: "FreshClass",
-    projTagLine: "[Add short tagline]",
-    projCategory: ["AI"],
+    projTagLine: "Web app that classifies fruit quality using MobileNetV2.",
+    projCategory: ["Machine Learning", "Computer Vision", "Web"],
+    projContext: "",
     projTechStack: [],
     projPeriod: "",
-    projDescription: "[Add project description for FreshClass]",
+    projDescription: "Web app that classifies fruit quality using MobileNetV2.",
     projImageUrls: [],
     projLinkedInLink: "",
     projLiveDemoLink: "",
     projSourceCodeLink: "",
     order: 10,
-  },
-  {
-    _id: "11",
-    featured: false,
-    projTitle: "ALUMNI",
-    projTagLine: "[Add description]",
-    projCategory: [],
-    projTechStack: [],
-    projPeriod: "",
-    projDescription: "[Add project description for ALUMNI]",
-    projImageUrls: [],
-    projLinkedInLink: "",
-    projLiveDemoLink: "",
-    projSourceCodeLink: "",
-    order: 11,
   },
 ];

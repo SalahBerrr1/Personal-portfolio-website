@@ -32,6 +32,10 @@ const staticTools = [
   { id: '28', name: 'Git', iconUrl: "https://res.cloudinary.com/dt0lqljrx/image/upload/f_auto,q_auto/v1776911058/gitt_eoxwdf.webp" },
   { id: '29', name: 'GitHub', iconUrl: "https://res.cloudinary.com/dt0lqljrx/image/upload/f_auto,q_auto/v1776911057/githubbb_iupndj.webp" },
   { id: '30', name: 'GitLab', iconUrl: "https://res.cloudinary.com/dt0lqljrx/image/upload/f_auto,q_auto/v1770778087/gitlab_vvzxyp.jpg" },
+  { id: '31', name: 'PostgreSQL', iconUrl: "/images/tool.webp" },
+  { id: '32', name: 'LightGBM', iconUrl: "/images/tool.webp" },
+  { id: '33', name: 'XGBoost', iconUrl: "/images/tool.webp" },
+  { id: '34', name: 'Bubble', iconUrl: "/images/tool.webp" },
 
 ];
 
