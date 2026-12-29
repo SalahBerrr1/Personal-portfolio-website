@@ -26,81 +26,86 @@ export default function AboutSidebar({ cachedTools = [] }) {
       className="relative w-full h-full flex flex-col justify-between gap-6"
       aria-label="Languages, Education, Bio, and Tools"
     >
-      {items.length > 0 && (
-        <div className="w-full space-y-5">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400">
-            {profile.languagesTitle || "Languages"}
-          </h2>
+      {/* Languages + Education: side-by-side 2 columns on < lg, stacked on lg+ */}
+      {(items.length > 0 || education) && (
+        <div className="w-full grid grid-cols-2 gap-4 sm:gap-6 items-start lg:flex lg:flex-col lg:gap-6">
+          {items.length > 0 && (
+            <div className="w-full min-w-0 space-y-3.5 sm:space-y-5">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400">
+                {profile.languagesTitle || "Languages"}
+              </h2>
 
-          <ul className="space-y-3.5">
-            {items.map((lang, index) => {
-              const percent =
-                typeof lang.percent === "number"
-                  ? Math.max(0, Math.min(100, lang.percent))
-                  : LEVEL_PERCENT_FALLBACK[(lang.level || "").toUpperCase()] ?? 0;
+              <ul className="space-y-3 sm:space-y-3.5">
+                {items.map((lang, index) => {
+                  const percent =
+                    typeof lang.percent === "number"
+                      ? Math.max(0, Math.min(100, lang.percent))
+                      : LEVEL_PERCENT_FALLBACK[(lang.level || "").toUpperCase()] ?? 0;
 
-              return (
-                <li
-                  key={lang.name}
-                  className="grid grid-cols-[64px_1fr_48px] items-center gap-3"
-                >
-                  <span className="text-sm font-medium text-white">
-                    {lang.name}
-                  </span>
-
-                  <div
-                    className="h-1.5 w-full rounded-full bg-neutral-800 overflow-hidden"
-                    role="meter"
-                    aria-label={`${lang.name} proficiency`}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-valuenow={percent}
-                    aria-valuetext={lang.level}
-                  >
-                    <div
-                      className="relative h-full rounded-full bg-white/75 overflow-hidden"
-                      style={{ width: `${percent}%` }}
+                  return (
+                    <li
+                      key={lang.name}
+                      className="grid grid-cols-[48px_1fr_36px] sm:grid-cols-[64px_1fr_48px] items-center gap-1.5 sm:gap-3"
                     >
+                      <span className="text-xs sm:text-sm font-medium text-white truncate">
+                        {lang.name}
+                      </span>
+
                       <div
-                        aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent animate-shimmer motion-reduce:animate-none"
-                        style={{ animationDelay: `${index * 0.4}s` }}
-                      />
-                    </div>
-                  </div>
+                        className="h-1.5 w-full rounded-full bg-neutral-800 overflow-hidden"
+                        role="meter"
+                        aria-label={`${lang.name} proficiency`}
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-valuenow={percent}
+                        aria-valuetext={lang.level}
+                      >
+                        <div
+                          className="relative h-full rounded-full bg-white/75 overflow-hidden"
+                          style={{ width: `${percent}%` }}
+                        >
+                          <div
+                            aria-hidden="true"
+                            className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent animate-shimmer motion-reduce:animate-none"
+                            style={{ animationDelay: `${index * 0.4}s` }}
+                          />
+                        </div>
+                      </div>
 
-                  <span className="text-xs sm:text-sm font-mono text-neutral-400 text-right">
-                    {lang.level}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
+                      <span className="text-[11px] sm:text-sm font-mono text-neutral-400 text-right">
+                        {lang.level}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
 
-      {education && (
-        <div className="w-full pt-6 border-t border-white/10 space-y-3 text-left">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400">
-            {education.title || "Education"}
-          </h2>
-          <div className="space-y-1.5">
-            {education.degree && (
-              <p className="text-base font-medium text-white leading-snug">
-                {education.degree}
-              </p>
-            )}
-            {education.institution && (
-              <p className="text-base text-neutral-300 leading-snug">
-                {education.institution}
-              </p>
-            )}
-            {education.period && (
-              <p className="text-sm font-mono text-neutral-400 pt-0.5">
-                {education.period}
-              </p>
-            )}
-          </div>
+          {education && (
+            <div className="w-full min-w-0 pl-4 border-l border-white/10 lg:pl-0 lg:border-l-0 lg:pt-6 lg:border-t lg:border-white/10 space-y-2.5 sm:space-y-3 text-left">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400">
+                {education.title || "Education"}
+              </h2>
+              <div className="space-y-1 sm:space-y-1.5">
+                {education.degree && (
+                  <p className="text-xs sm:text-base font-medium text-white leading-snug">
+                    {education.degree}
+                  </p>
+                )}
+                {education.institution && (
+                  <p className="text-xs sm:text-base text-neutral-300 leading-snug">
+                    {education.institution}
+                  </p>
+                )}
+                {education.period && (
+                  <p className="text-[11px] sm:text-sm font-mono text-neutral-400 pt-0.5">
+                    {education.period}
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
         </div>
       )}
 

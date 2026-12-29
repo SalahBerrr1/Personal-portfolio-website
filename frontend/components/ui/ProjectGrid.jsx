@@ -77,16 +77,16 @@ export default function ProjectGrid({ projects, toolsMap }) {
     );
 
     return (
-        <main className="py-5 w-full">
+        <div className="py-5 w-full min-w-0">
             <ProjectFilter
                 categories={categories}
                 counts={categoryCounts}
                 selectedCategory={selectedCategory}
                 onCategoryChange={setSelectedCategory}
             />
-            <main className="py-5 grid md:flex md:flex-wrap items-center justify-center gap-5 px-0">
+            <div className="py-5 grid grid-cols-2 md:flex md:flex-wrap items-stretch md:items-center justify-center gap-3 sm:gap-4 md:gap-5 px-0 w-full">
                 {filteredProjects.map((project, index) => (
-                    <article key={project.id}>
+                    <article key={project.id} className="w-full min-w-0 md:w-auto flex justify-center">
                         <ProjectCard
                             project={project}
                             index={index}
@@ -103,12 +103,12 @@ export default function ProjectGrid({ projects, toolsMap }) {
                         />
                     </section>
                 )}
-            </main>
+            </div>
             <DotsIndicator
                 itemsList={categories}
                 goToSpecificItem={goToSelectedCategory}
                 currentIndex={currentCategoryIndex}
             />
-        </main>
+        </div>
     );
 }

@@ -64,10 +64,10 @@ const ProjectCard = memo(({ project, setExpandedProjectId, index = 0 }) => {
     }, []);
 
     return (
-        <div ref={cardRef} onClick={handleExpand} className={`w-[300px] h-[380px] group mx-auto relative bg-cover bg-center bg-transparent text-white flex flex-col rounded-2xl cursor-zoom-in transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-12 scale-95'}`} style={{ transitionDelay: `${index * 100}ms` }}>
-            <main className="relative bg-gradient-to-br h-full border-[1px] border-white/30 group-hover:border-white/60 from-emerald-500/10 via-black/80 to-black/5 backdrop-blur-md rounded-2xl overflow-hidden transform group-hover:scale-[1.03] group-hover:-translate-y-2 transition-all duration-300 group-hover:shadow-[0_16px_40px_rgba(255,255,255,0.12)]">
+        <div ref={cardRef} onClick={handleExpand} className={`w-full md:w-[300px] h-full md:h-[355px] group mx-auto relative bg-cover bg-center bg-transparent text-white flex flex-col rounded-xl md:rounded-2xl cursor-zoom-in transition-all duration-700 ease-out ${isVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-12 scale-95'}`} style={{ transitionDelay: `${index * 100}ms` }}>
+            <main className="relative bg-gradient-to-br h-full flex flex-col border-[1px] border-white/30 group-hover:border-white/60 from-emerald-500/10 via-black/80 to-black/5 backdrop-blur-md rounded-xl md:rounded-2xl overflow-hidden transform group-hover:scale-[1.03] group-hover:-translate-y-2 transition-all duration-300 group-hover:shadow-[0_16px_40px_rgba(255,255,255,0.12)]">
                 {/* Cover Image - Cached or Neutral Placeholder */}
-                <section role="img" aria-label="project image" className={`w-full h-[50%] relative overflow-hidden transition-all duration-500 ${isVisible ? 'opacity-100' : 'opacity-0'}`} style={{ transitionDelay: `${index * 100 + 200}ms` }}>
+                <section role="img" aria-label="project image" className={`w-full h-[155px] sm:h-[190px] md:h-[225px] shrink-0 relative overflow-hidden transition-all duration-500 ${isVisible ? 'opacity-100' : 'opacity-0'}`} style={{ transitionDelay: `${index * 100 + 200}ms` }}>
                     {!coverImageUrl ? (
                         <div className="w-full h-full bg-neutral-900/90 border-b border-white/10 flex flex-col items-center justify-center gap-2 text-neutral-500">
                             <ImageOff size={24} aria-hidden="true" />
@@ -90,12 +90,12 @@ const ProjectCard = memo(({ project, setExpandedProjectId, index = 0 }) => {
                     )}
                 </section>
 
-                <article className={`grid h-[50%] content-start gap-3 justify-items-start px-5 py-4 text-white overflow-hidden transition-all duration-600 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4'}`} style={{ transitionDelay: `${index * 100 + 300}ms` }}>
-                    {/* Project Title - Max 3 lines */}
-                    <h3 className="text-2xl font-bold text-white line-clamp-3 transition-colors duration-300 overflow-hidden" style={{ display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', lineHeight: '1.3em', maxHeight: '3.9em' }}>{project.projTitle}</h3>
+                <article className={`flex-1 flex flex-col justify-start gap-1.5 sm:gap-2 px-3 py-3 sm:px-4 sm:py-3.5 md:px-5 md:py-4 text-white overflow-hidden transition-all duration-600 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4'}`} style={{ transitionDelay: `${index * 100 + 300}ms` }}>
+                    {/* Project Title - Max 2 lines */}
+                    <h3 className="text-sm sm:text-lg md:text-xl font-bold text-white line-clamp-2 transition-colors duration-300 overflow-hidden leading-snug">{project.projTitle}</h3>
 
-                    {/* Project Tagline - Max 3 lines */}
-                    <span className="text-gray-400 text-sm leading-relaxed line-clamp-3 overflow-hidden" style={{ display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', lineHeight: '1.4em', maxHeight: '4.2em' }}>
+                    {/* Project Tagline - Max 2 lines */}
+                    <span className="text-gray-400 text-[11px] sm:text-xs md:text-sm leading-relaxed line-clamp-2 overflow-hidden">
                         {project.projTagLine}
                     </span>
                 </article>

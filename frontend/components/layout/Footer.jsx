@@ -69,7 +69,7 @@ export default function Footer() {
   }
 
   return (
-    <footer id="footer" className="w-full px-6 lg:px-28 grid content-center justify-items-center relative overflow-hidden bg-black/50 backdrop-blur-md border-t border-t-white pt-16 mt-10 pb-8">
+    <footer id="footer" className="w-full px-6 md:px-12 lg:px-28 xl:px-32 2xl:px-44 grid content-center justify-items-center relative overflow-hidden bg-black/50 backdrop-blur-md border-t border-t-white pt-16 mt-10 pb-8">
       <div className="relative z-10 w-full grid content-center justify-items-center px-2 sm:px-6 lg:px-8 ">
         {/* Main Footer Content */}
         <div className="flex flex-wrap items-center justify-around w-full lg:px-24 gap-12 mb-16">
@@ -78,7 +78,7 @@ export default function Footer() {
             {/* Brand Section */}
             <div className="flex items-center gap-4">
               <div className="relative w-12 h-12 shrink-0 rounded-md overflow-hidden border-[1px] border-white/40 shadow-lg shadow-emerald-900/30">
-                <Image width={128} height={128} src='/images/selfiezoom.webp' alt={`${personal.firstName} ${personal.lastName}`} className="w-full h-full object-cover group-hover:scale-110 transition-all duration-200" />
+                <Image width={128} height={128} src='/images/esaa/IMG_7714.webp' alt={`${personal.firstName} ${personal.lastName}`} className="w-full h-full object-cover group-hover:scale-110 transition-all duration-200" />
               </div>
               <h2 className="text-2xl sm:text-3xl uppercase font-bold text-white">
                 {personal.firstName} {personal.lastName}

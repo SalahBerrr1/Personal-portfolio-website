@@ -38,7 +38,7 @@ const LinkedInEmbedCard = memo(function LinkedInEmbedCard({ embedUrl, postUrl, i
   return (
     <article
       ref={containerRef}
-      className="group relative grid content-center justify-items-center w-full h-[540px] sm:h-[580px] rounded-2xl overflow-hidden border border-white/15 hover:border-white/60 bg-black/70 backdrop-blur-md shadow-[0_12px_36px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.8)] hover:-translate-y-1 transition-all duration-300"
+      className="group relative grid content-center justify-items-center w-full max-w-[450px] lg:max-w-full h-[540px] sm:h-[580px] rounded-2xl overflow-hidden border border-white/15 hover:border-white/60 bg-black/70 backdrop-blur-md shadow-[0_12px_36px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.8)] hover:-translate-y-1 transition-all duration-300"
     >
       {!isLoaded && (
         <div
@@ -147,7 +147,7 @@ export default function LinkedInSection() {
       </header>
 
       {/* 3 Columns on Desktop, 1 Column on Mobile */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 w-full">
+      <div className="grid content-center justify-items-center grid-cols-1 lg:grid-cols-3 gap-5 w-full">
         {posts.map((post, index) => (
           <LinkedInEmbedCard
             key={post.embedUrl}

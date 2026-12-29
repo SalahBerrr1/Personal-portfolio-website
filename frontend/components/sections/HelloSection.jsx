@@ -83,38 +83,40 @@ export default function Hello() {
         >
             <div className="relative z-10 w-full grid grid-cols-1 xl:grid-cols-12 gap-10 lg:gap-12 items-center">
                 {/* LEFT COLUMN */}
-                <div className="lg:col-span-7 flex flex-col gap-6 text-left">
-                    {/* Small tilted profile photo + Very large 2-line title & name */}
-                    <div className="grid justify-items-start lg:flex sm:items-center gap-5 sm:gap-6">
-                        <div className="shrink-0 p-1.5 group rounded-2xl bg-neutral-900/95 border border-white/20 shadow-[0_16px_40px_rgba(0,0,0,0.85)] -rotate-3 hover:rotate-0 transition-transform duration-300 motion-reduce:rotate-0 motion-reduce:transition-none">
-                            <div className="relative h-20 w-20 sm:h-48 sm:w-48 rounded-xl overflow-hidden bg-black">
-                                <Image src={profile.images.photo} alt={profile.name} fill sizes="(max-width: 640px) 80px, 192px" priority className="object-cover group-hover:scale-[1.2] transition-all duration-300" />
+                <div className="xl:col-span-7 min-w-0 flex flex-col gap-6 text-left">
+                    {/* Small tilted profile photo + 2-line title, name & Founder description */}
+                    <div className="grid grid-cols-[auto_1fr] items-center lg:items-start gap-x-4 sm:gap-x-6 gap-y-4">
+                        <div className="col-start-1 row-start-1 lg:row-span-2 lg:self-center shrink-0 p-1.5 group rounded-2xl bg-neutral-900/95 border border-white/20 shadow-[0_16px_40px_rgba(0,0,0,0.85)] -rotate-3 hover:rotate-0 transition-transform duration-300 motion-reduce:rotate-0 motion-reduce:transition-none">
+                            <div className="relative h-32 w-32 sm:h-48 sm:w-48 rounded-xl overflow-hidden bg-black">
+                                <Image src={profile.images.photo} alt={profile.name} fill sizes="(max-width: 640px) 80px, (max-width: 1024px) 112px, 192px" priority className="object-cover group-hover:scale-[1.2] transition-all duration-300" />
                             </div>
                         </div>
-                        <div className="min-w-0 w-full sm:w-auto space-y-2.5 sm:space-y-4">
-                            <h1 className="text-[clamp(1.75rem,8vw,2.5rem)] sm:text-[clamp(3rem,5vw,5rem)] lg:text-[clamp(2.4rem,5vw,6rem)] tracking-tight font-bold leading-[0.95] text-white">
-                                <span className="block sm:whitespace-nowrap">{profile.title1}</span>
-                                <span className="block sm:whitespace-nowrap">{profile.title2}</span>
+
+                        <div className="col-start-2 row-start-1 min-w-0 space-y-2 sm:space-y-3">
+                            <h1 className="text-[clamp(1.65rem,7vw,2.5rem)] sm:text-[clamp(2.5rem,5vw,4.5rem)] lg:text-[clamp(2.4rem,5vw,6rem)] tracking-tight font-bold leading-[0.95] text-white">
+                                <span className="block lg:whitespace-nowrap">{profile.title1}</span>
+                                <span className="block lg:whitespace-nowrap">{profile.title2}</span>
                             </h1>
                             {/* Name */}
-                            <p className="text-md sm:text-2xl lg:text-4xl font-bold bg-neutral-600 py-1 px-0 w-max tracking-tight text-white break-words">
+                            <p className="text-lg flex-1 sm:text-xl lg:text-3xl font-bold bg-neutral-600 py-1 px-2 w-max tracking-tight text-white break-words">
                                 {profile.name}
                             </p>
-                            <div className="flex flex-wrap items-center text-neutral-200 justify-start w-full max-w-2xl">
-                                <p className="text-sm sm:text-xl leading-relaxed">
-                                    Founder of
-                                    <Link href={profile.links.dashLive} target="_blank" rel="noopener noreferrer" className="group inline-flex ml-2 font-bold text-white items-center justify-center underline"
-                                    > DASH_
-                                        <ArrowUpRight size={15} strokeWidth={2.25} className="transition-transform duration-200 -translate-x-0.5 translate-y-0.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" aria-hidden="true" />
-                                    </Link>,
-                                    an AI reporting SaaS analytics Dashboard for marketing agencies. <strong>| </strong>
-                                    Final year as data science engineer at
-                                    <Link href={profile.links.university} target="_blank" rel="noopener noreferrer" className="group inline-flex ml-2 font-bold text-white items-center justify-center underline"
-                                    > UBMA
-                                        <ArrowUpRight size={15} strokeWidth={2.25} className="transition-transform duration-200 -translate-x-0.5 translate-y-0.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" aria-hidden="true" />
-                                    </Link>.
-                                </p>
-                            </div>
+                        </div>
+
+                        <div className="col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-2 flex flex-wrap items-center text-neutral-200 justify-start w-full max-w-2xl">
+                            <p className="text-sm sm:text-xl leading-relaxed">
+                                Founder of
+                                <Link href={profile.links.dashLive} target="_blank" rel="noopener noreferrer" className="group inline-flex ml-2 font-bold text-white items-center justify-center underline"
+                                > DASH_
+                                    <ArrowUpRight size={15} strokeWidth={2.25} className="transition-transform duration-200 -translate-x-0.5 translate-y-0.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" aria-hidden="true" />
+                                </Link>,
+                                an AI reporting SaaS analytics Dashboard for marketing agencies. <strong>| </strong>
+                                Final year as data science engineer at
+                                <Link href={profile.links.university} target="_blank" rel="noopener noreferrer" className="group inline-flex ml-2 font-bold text-white items-center justify-center underline"
+                                > UBMA
+                                    <ArrowUpRight size={15} strokeWidth={2.25} className="transition-transform duration-200 -translate-x-0.5 translate-y-0.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" aria-hidden="true" />
+                                </Link>.
+                            </p>
                         </div>
                     </div>
 
@@ -194,7 +196,7 @@ export default function Hello() {
                 </div>
 
                 {/* RIGHT COLUMN: Tilted Resume Paper + Tape + Overlapping OSCAR Phone */}
-                <div className="lg:col-span-5 w-full overflow-visible flex items-center justify-center lg:justify-end">
+                <div className="xl:col-span-5 min-w-0 w-full overflow-visible flex items-center justify-center xl:justify-end">
                     <div className="relative overflow-visible w-full max-w-[400px] sm:max-w-[500px] pt-5 pb-10 px-4 sm:px-6">
                         {/* Clickable Resume Paper Stack */}
                         <Link href={profile.links.resumePdf} target="_blank" rel="noopener noreferrer" aria-label="Open Resume PDF in a new tab" className="group relative block w-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-sm">

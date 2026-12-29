@@ -13,21 +13,21 @@ import { Suspense } from "react";
 
 export default function HomeContent() {
   return (
-    <main className="relative bg-transparent overflow-x-visible w-full min-h-screen overflow-visible z-10 grid content-star justify-items-center gap-0">
-      <div id="hero" className="w-full overflow-x-visible">
+    <div className="relative bg-transparent w-full min-w-0 min-h-screen overflow-x-clip z-10 flex flex-col items-stretch gap-0">
+      <div id="hero" className="w-full min-w-0">
         <ErrorBoundary componentName="Hello" fallback={<MediumPriorityFallback componentName="Hello Section" />}>
           <Hello />
         </ErrorBoundary>
       </div>
 
-      <div id="about" className="w-full grid content-center justify-items-center">
+      <div id="about" className="w-full min-w-0">
         <ErrorBoundary componentName="About" fallback={<MediumPriorityFallback componentName="About Section" />}>
           <About />
         </ErrorBoundary>
       </div>
       <Separator />
 
-      <div id="project" className="w-full grid content-center justify-items-center">
+      <div id="project" className="w-full min-w-0">
         <ErrorBoundary componentName="Projects Section" fallback={<MediumPriorityFallback componentName="Projects Section" />}>
           <Suspense fallback={<MediumPriorityFallback componentName="Project Section" />}>
             <Project />
@@ -36,13 +36,13 @@ export default function HomeContent() {
       </div>
       <Separator />
 
-      <div id="from-linkedin" className="w-full grid content-center justify-items-center">
+      <div id="from-linkedin" className="w-full min-w-0">
         <ErrorBoundary componentName="From LinkedIn" fallback={<MediumPriorityFallback componentName="From LinkedIn Section" />}>
           <LinkedInSection />
         </ErrorBoundary>
       </div>
 
-      <div id="media" className="w-full grid content-center justify-items-center">
+      <div id="media" className="w-full min-w-0">
         <ErrorBoundary componentName="Media" fallback={<MediumPriorityFallback componentName="Media Section" />}>
           <Suspense fallback={<MediaSkeleton />}>
             <Media />
@@ -51,17 +51,17 @@ export default function HomeContent() {
       </div>
       <Separator />
 
-      <div id="certificates" className="w-full grid content-center justify-items-center">
+      <div id="certificates" className="w-full min-w-0">
         <ErrorBoundary componentName="Certificates & Attestations" fallback={<MediumPriorityFallback componentName="Certificates & Attestations Section" />}>
           <CertificatesSection />
         </ErrorBoundary>
       </div>
 
-      <div id="contact" className="w-full grid content-center justify-items-center">
+      <div id="contact" className="w-full min-w-0">
         <ErrorBoundary componentName="Contact" fallback={<MediumPriorityFallback componentName="Contact Section" />}>
           <ContactSection />
         </ErrorBoundary>
       </div>
-    </main>
+    </div>
   );
 }

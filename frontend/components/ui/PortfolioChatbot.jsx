@@ -475,7 +475,7 @@ export default function PortfolioChatbot() {
         </div>
       )}
 
-      {/* Floating Assistant Trigger (Free-floating waving character when closed, round X when open) */}
+      {/* Floating Assistant Trigger (Animated character in black circle when closed, round X when open) */}
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
@@ -484,13 +484,13 @@ export default function PortfolioChatbot() {
         className={
           isOpen
             ? "fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-[70] h-12 w-12 rounded-full bg-black hover:bg-neutral-900 text-white border border-white/35 hover:border-white animate-box-flash flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
-            : "group fixed bottom-3 right-3 sm:bottom-4 sm:right-5 z-[70] w-24 h-24 sm:w-28 sm:h-28 bg-transparent border-0 p-0 flex items-end justify-center cursor-pointer transition-transform duration-200 hover:scale-110 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-2xl"
+            : "group fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-[70] w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-black border border-white/25 hover:border-white/60 overflow-hidden p-0 flex items-center justify-center cursor-pointer transition-all duration-200 hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
         }
       >
         {isOpen ? (
           <X size={20} strokeWidth={2.25} />
         ) : (
-          <SalaAnimatedAvatar sizes="112px" masked />
+          <SalaAnimatedAvatar sizes="112px" />
         )}
       </button>
     </>

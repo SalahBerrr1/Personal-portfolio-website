@@ -22,7 +22,7 @@ export default function Project() {
   }
 
   return (
-    <section id="project" className="relative w-full py-5 px-6 grid content-center gap-5" aria-label="Recent Projects Showcase">
+    <section id="project" className="relative w-full min-w-0 py-5 px-6 flex flex-col gap-5" aria-label="Recent Projects Showcase">
       {/* Header */}
       <header className="space-y-3 w-full pt-5 text-start">
         <FolderGit2 className="w-5 h-5 text-white/80" aria-hidden="true" />

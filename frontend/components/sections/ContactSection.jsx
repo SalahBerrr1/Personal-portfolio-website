@@ -56,7 +56,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact-section"
-      className="relative w-full px-6 py-16 grid max-w-6xl mx-auto content-center gap-10"
+      className="relative w-full px-6 py-16 grid content-center gap-10"
       aria-label="Contact Section"
     >
       {/* Title */}
