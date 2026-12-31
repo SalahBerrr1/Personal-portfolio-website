@@ -37,7 +37,7 @@ export const profile = {
     // When empty, a clean printed-paper resume preview is rendered automatically.
     resumePage1: "/images/resume.webp",
     // app screenshot shown inside the overlapping phone frame
-    appScreenshot: "/images/scr.webp",
+    appScreenshot: "/images/scren.png",
   },
 
   // Links

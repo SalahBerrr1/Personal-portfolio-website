@@ -20,23 +20,45 @@ const parseJsonField = (field, fieldName) => {
   }
 };
 
-// Helper to parse images (special case because we need priority numbers)
-const parseImages = (imagesField) => {
-  if (Array.isArray(imagesField)) {
-    return imagesField;
+// Normalize local image paths so "/images/...", "images/...", and "/public/images/..." all work
+const normalizeImageUrl = (rawUrl) => {
+  if (typeof rawUrl !== 'string') return '';
+  let url = rawUrl.trim();
+  if (!url) return '';
+  if (/^(https?:)?\/\//i.test(url) || url.startsWith('data:')) {
+    return url;
   }
+  url = url.replace(/^\/?public\//i, '/');
+  if (!url.startsWith('/')) {
+    url = `/${url}`;
+  }
+  return url;
+};
 
-  const imagesArray = parseJsonField(imagesField, 'images');
+// Helper to parse images (supports plain string URLs or { priority, url } objects)
+const parseImages = (imagesField) => {
+  const imagesArray = Array.isArray(imagesField)
+    ? imagesField
+    : parseJsonField(imagesField, 'images');
 
-  return imagesArray.map((img, index) => {
-    if (typeof img === 'string') {
-      return { priority: index + 1, url: img };
-    }
-    if (img && typeof img === 'object' && !img.priority) {
-      return { ...img, priority: index + 1 };
-    }
-    return img;
-  });
+  return imagesArray
+    .map((img, index) => {
+      if (typeof img === 'string') {
+        const url = normalizeImageUrl(img);
+        return url ? { priority: index + 1, url } : null;
+      }
+      if (img && typeof img === 'object') {
+        const url = normalizeImageUrl(img.url || img.src || '');
+        if (!url) return null;
+        return {
+          ...img,
+          priority: img.priority || index + 1,
+          url,
+        };
+      }
+      return null;
+    })
+    .filter(Boolean);
 };
 
 // Transform project data from profile.js to expected format

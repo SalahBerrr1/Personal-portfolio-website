@@ -24,7 +24,7 @@ export const projects = [
     projDescription:
       "Turns a CSV into a branded PDF report with charts, anomaly detection and an AI-written summary.",
     projImageUrls: [
-      { priority: 1, url: "/images/projects/dash/dashFiPost.png" },
+      { priority: 1, url: "/images/projects/dash/post.jpeg" },
       { priority: 2, url: "/images/projects/dash/post2.webp" },
       { priority: 4, url: "/images/projects/dash/post4.webp" },
       { priority: 5, url: "/images/projects/dash/post44.webp" },
@@ -52,7 +52,7 @@ export const projects = [
     projPeriod: "Dec 2026",
     projDescription:
       "Forecasts electronic payment volumes up to 7 days ahead, with an AI assistant for declaring events. 24h error (WAPE) is 9.85%, against 17.76% for a seasonal baseline.",
-    projImageUrls: [],
+    projImageUrls: ["/images/projects/satim/post1.jpeg"],
     projLinkedInLink: "",
     projLiveDemoLink: "",
     projSourceCodeLink: "",
